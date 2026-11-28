@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '2.8.3';
+const APP_VERSION = '2.9.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -86,11 +86,29 @@ const chById = {}, evIdx = {};
 
 const P = sid => { const p = prog[sid] || (prog[sid] = { reads: {}, ratings: {} }); if (!p.notes) p.notes = {}; return p; };
 const readCount = sid => Object.keys(P(sid).reads).length;
+/* twins: the same issue listed in both eras (data/twins.json, Pre-Modern side -> Modern side).
+   A twin pair shares one check mark, and stats count it once (on the Modern side). */
+const TWS = {}, TWP = new Set(); let twinPairs = 0;
+function setTwins(j) {
+  for (const s in j) for (const n in j[s]) { const [os, on] = j[s][n], a = +s, b = +n;
+    (TWS[a] = TWS[a] || []).push([b, os, on]); (TWS[os] = TWS[os] || []).push([on, a, b]); TWP.add(a + ':' + b); twinPairs++; }
+}
+const isDup = (sid, n) => TWP.has(sid + ':' + n);
+const twinOf = (sid, n) => { const t = (TWS[sid] || []).find(x => x[0] === n); return t ? chById[t[1]] : null; };
+function syncTwins(sid, raw) { // copy sid's state onto its twins; raw: don't requeue
+  for (const [n, os, on] of TWS[sid] || []) { const v = P(sid).reads[n], w = P(os).reads[on]; if (v === w) continue;
+    if (v === undefined) delete P(os).reads[on]; else P(os).reads[on] = v; if (!raw) queueRaw(os); }
+}
+function reconcileTwins() { // after a sync: an issue checked on either side counts as checked on both
+  for (const s in TWS) { const sid = +s; if (dirty[sid] || writing[sid]) continue;
+    for (const [n, os, on] of TWS[sid]) { const v = P(sid).reads[n], w = P(os).reads[on];
+      if (v === undefined && w !== undefined && !dirty[os] && !writing[os]) { P(sid).reads[n] = w; if (fb && canWrite) queueRaw(sid); } } }
+}
 const guideTotal = () => eraCh().reduce((a, c) => a + c.total, 0);
 const eraRead = () => eraCh().reduce((a, c) => a + readCount(c.id), 0);
-const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0);
+const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0) - [...TWP].filter(k => { const [a, b] = k.split(':'); return P(+a).reads[b] !== undefined; }).length;
 const isRead = (sid, n) => P(sid).reads[n] !== undefined;
-function allDays() { const m = {}; for (const sid in prog) for (const k in prog[sid].reads) { const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } return m; }
+function allDays() { const m = {}; for (const sid in prog) for (const k in prog[sid].reads) { if (TWP.has(sid + ':' + k)) continue; const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } return m; }
 function curChapter(e = era) { const L = eraCh(e); return L.find(c => readCount(c.id) > 0 && readCount(c.id) < c.total) || L.find(c => readCount(c.id) < c.total) || L[L.length - 1]; }
 const issues = sid => (cat[sid] || []).filter(r => r[0] === 'i');
 const charName = id => (meta && id !== '' && id != null) ? meta.characters[id] || '' : '';
@@ -154,7 +172,8 @@ let allLoaded = false;
 async function loadAll() { if (allLoaded) return; await Promise.all(chapters.map(c => loadCat(c.id))); allLoaded = chapters.every(c => cat[c.id]); }
 
 /* ================= saving ================= */
-function queue(sid) { dirty[sid] = true; clearTimeout(timers[sid]); timers[sid] = setTimeout(() => flush(sid), 500); }
+function queueRaw(sid) { dirty[sid] = true; clearTimeout(timers[sid]); timers[sid] = setTimeout(() => flush(sid), 500); }
+function queue(sid) { queueRaw(sid); syncTwins(sid); }
 async function flush(sid) {
   if (!fb || !canWrite || writing[sid] || !dirty[sid]) return;
   writing[sid] = true; dirty[sid] = false;
@@ -473,7 +492,7 @@ function chapterView(sid, focus) {
       const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(' · ');
       const k = sid + ':' + x[1];
       return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${esc(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}</span>
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${esc(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
         <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
@@ -541,8 +560,8 @@ function recentPace(m) {
 }
 function chapterForecast(m, list = eraCh()) { // projected finish date for every unfinished chapter, in order
   const { pace } = recentPace(m); if (!(pace > 0)) return [];
-  let left = 0; const out = [];
-  for (const c of list) { const l = c.total - readCount(c.id); if (l <= 0) continue; left += l; out.push({ c, left: l, date: iso(addDays(new Date(), Math.ceil(left / pace))) }); }
+  let left = 0; const out = [], seen = new Set(list.map(c => c.id));
+  for (const c of list) { let l = c.total - readCount(c.id); if (!isPre(c)) l -= (TWS[c.id] || []).filter(([n, os]) => seen.has(os) && P(c.id).reads[n] === undefined).length; if (l <= 0) continue; left += l; out.push({ c, left: l, date: iso(addDays(new Date(), Math.ceil(left / pace))) }); }
   return out;
 }
 const shortDate = d => { const x = parse(d); return APM[x.getMonth()] + ' ' + x.getDate() + (x.getFullYear() !== new Date().getFullYear() ? ', ' + x.getFullYear() : ''); };
@@ -558,6 +577,7 @@ function peopleStats() {
     for (const a of arcs(c.id).values()) {
       const v = rt[a.ai], wsA = new Set(), csA = new Set();
       for (const r of a.iss) {
+        if (isDup(c.id, r[1])) continue;
         const on = rd[r[1]] !== undefined;
         (r[6] || []).forEach(w => { wsA.add(w); bump(W, w, x => { x.total++; if (on) x.read++; }); });
         if (r[5] !== '' && r[5] != null) { csA.add(r[5]); bump(C, r[5], x => { x.total++; if (on) x.read++; }); }
@@ -588,7 +608,7 @@ function peopleView() {
 /* ================= STATS ================= */
 function computeStats() {
   const m = allDays(), days = Object.keys(m).sort(), t = today(), tot = totalRead(), guide = chapters.reduce((a, c) => a + c.total, 0);
-  const S = { m, days, tot, guide, etot: tot, today: m[t] || 0 };
+  const S = { m, days, tot, guide: guide - twinPairs, etot: tot, today: m[t] || 0 };
   S.eras = ERAS.map(([k, l]) => { const L = eraCh(k); return [l, L.reduce((a, c) => a + readCount(c.id), 0), L.reduce((a, c) => a + c.total, 0), L.filter(c => readCount(c.id) >= c.total).length, L.length]; }).filter(x => x[4]);
   S.streak = streakFrom(m);
   let best = 0, run = 0, prev = null;
@@ -626,7 +646,7 @@ function computeStats() {
   if (!allLoaded) return S;
   // characters, writers, events
   const ch = {}, wr = {};
-  for (const c of chapters) { const rd = P(c.id).reads; for (const r of issues(c.id)) if (rd[r[1]] !== undefined) { if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
+  for (const c of chapters) { const rd = P(c.id).reads; for (const r of issues(c.id)) if (rd[r[1]] !== undefined && !isDup(c.id, r[1])) { if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
   S.chars = Object.entries(ch).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [charName(+k), v]);
   S.writers = Object.entries(wr).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [meta.writers[+k], v]);
   const cn = cat[cur.id] && nextUp(cur.id); S.curWriter = cn ? writerNames(cn[6]).join(' and ') : '';
@@ -797,7 +817,7 @@ function settingsView() {
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
-  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv('Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0)) + ' issues')}
+  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv('Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - twinPairs) + ' issues')}${twinPairs ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
     <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel or the Continuity Guide.</p></section>`;
 }
@@ -939,7 +959,7 @@ function monthStats(mk) {
   const ch = {}, wr = {}, chap = {}; let arcsFin = [], chFin = [];
   for (const c of chapters) {
     const rd = P(c.id).reads; if (!cat[c.id]) continue;
-    for (const r of issues(c.id)) { const d = rd[r[1]]; if (d && d.startsWith(mk)) { chap[c.id] = (chap[c.id] || 0) + 1; if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
+    for (const r of issues(c.id)) { const d = rd[r[1]]; if (d && d.startsWith(mk) && !isDup(c.id, r[1])) { chap[c.id] = (chap[c.id] || 0) + 1; if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
     for (const a of arcs(c.id).values()) { if (!a.iss.length || !a.iss.every(r => rd[r[1]])) continue; const last = a.iss.map(r => rd[r[1]]).sort().pop(); if (last.startsWith(mk)) arcsFin.push({ ...a, v: P(c.id).ratings[a.ai] || 0 }); }
     if (readCount(c.id) >= c.total) { const last = Object.values(rd).sort().pop(); if (last && last.startsWith(mk)) chFin.push(c); }
   }
@@ -1226,6 +1246,7 @@ async function startFirebase() {
     if (!snap.metadata.fromCache) { clearTimeout(timer); note = ''; lastServer = new Date(); }
     let covCh = false; for (const d of snap.docs) { if (d.id.startsWith('cover-')) { const k = +d.id.slice(6), v = d.data() || {}; if (v.img) { if (!covers[k] || covers[k].img !== v.img || covers[k].pos !== v.pos) { covers[k] = { img: v.img, pos: v.pos || 'center' }; covCh = true; } } else if (covers[k]) { delete covers[k]; covCh = true; } continue; } if (d.id === 'settings') { if (!settingsDirty) { appSettings = { ...appSettings, ...(d.data() || {}) }; try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } continue; } const sid = +d.id.slice(1); if (!chById[sid]) continue; if (dirty[sid] || writing[sid]) continue; const v = d.data() || {}; prog[sid] = { reads: { ...(v.reads || {}) }, ratings: { ...(v.ratings || {}) }, notes: { ...(v.notes || {}) } }; }
     if (covCh) saveCoverCache();
+    reconcileTwins();
     if (!snap.metadata.fromCache) { serverEmpty = snap.empty; await maybeSeed(); }
     const cur = curChapter(); if (cat[cur.id] === undefined) loadCat(cur.id).then(() => render());
     if (!sheetOpen && document.activeElement?.id !== 'q') render();
@@ -1271,12 +1292,13 @@ if ('serviceWorker' in navigator) {
   try {
     const [c, m] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/meta.json').then(r => r.json()).catch(() => null)]);
     chapters = c; meta = m || { characters: [], writers: [], events: [] };
+    try { const tj = await fetch('data/twins.json'); if (tj.ok) setTwins(await tj.json()); } catch (e) { }
     fetch('data/recaps.json').then(r => r.ok ? r.json() : {}).then(j => { recaps = j || {}; render(); }).catch(() => { });
   } catch (e) { app.innerHTML = '<p class="status">Couldn’t load the chapter list. Check your connection.</p>'; return; }
   chapters.forEach(c => chById[c.id] = c);
   for (const e of meta.events) for (const sid in e.issues) for (const n of e.issues[sid]) { const k = sid + ':' + n; if (!evIdx[k]) evIdx[k] = e.name; }
   loaded = true;
-  if (!firebaseConfig) { mode = 'preview'; await loadSeed(); synced = true; }
+  if (!firebaseConfig) { mode = 'preview'; await loadSeed(); reconcileTwins(); synced = true; }
   route();
   const cur = curChapter(); loadCat(cur.id).then(() => render());
   if (firebaseConfig) { try { await startFirebase(); } catch (e) { synced = true; note = 'Couldn’t reach the sync service. Showing what’s saved on this device.'; render(); } }
