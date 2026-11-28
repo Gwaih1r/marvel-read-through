@@ -1,10 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone can read the progress (so Claude can pull stats); only Kyle's account can change it.
+    // Check marks, read dates, ratings and the daily goal. Anyone can read these (so Claude can pull
+    // stats); only Kyle's account can change them.
     match /progress/{chapter} {
       allow read: if true;
       allow write: if request.auth != null && request.auth.token.email == "kylefoleywrites@gmail.com";
+    }
+    // Arc notes and custom cover photos. Only Kyle's account can read or change them.
+    match /private/{doc} {
+      allow read, write: if request.auth != null && request.auth.token.email == "kylefoleywrites@gmail.com";
     }
   }
 }

@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '2.9.0';
+const APP_VERSION = '2.10.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -79,7 +79,7 @@ const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect w
 /* ================= state ================= */
 let recaps = {}, chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
 let mode = 'preview', user = null, canWrite = false, fb = null, lastServer = null;
-const dirty = {}, writing = {}, timers = {}, open = {};
+const dirty = {}, timers = {}, open = {};
 let sf = { w: '', c: '', e: '', r: '', s: '' };
 let lastUndo = null, popKey = '', filter = 'all', statTab = 'overview', q = '', authErr = '', importPending = null, swWaiting = null;
 const chById = {}, evIdx = {};
@@ -100,9 +100,11 @@ function syncTwins(sid, raw) { // copy sid's state onto its twins; raw: don't re
     if (v === undefined) delete P(os).reads[on]; else P(os).reads[on] = v; if (!raw) queueRaw(os); }
 }
 function reconcileTwins() { // after a sync: an issue checked on either side counts as checked on both
-  for (const s in TWS) { const sid = +s; if (dirty[sid] || writing[sid]) continue;
+  let ch = false;
+  for (const s in TWS) { const sid = +s; if (dirty[sid]) continue;
     for (const [n, os, on] of TWS[sid]) { const v = P(sid).reads[n], w = P(os).reads[on];
-      if (v === undefined && w !== undefined && !dirty[os] && !writing[os]) { P(sid).reads[n] = w; if (fb && canWrite) queueRaw(sid); } } }
+      if (v === undefined && w !== undefined && !dirty[os]) { P(sid).reads[n] = w; ch = true; if (fb && canWrite) queueRaw(sid); } } }
+  return ch;
 }
 const guideTotal = () => eraCh().reduce((a, c) => a + c.total, 0);
 const eraRead = () => eraCh().reduce((a, c) => a + readCount(c.id), 0);
@@ -171,21 +173,119 @@ loadCat.p = {};
 let allLoaded = false;
 async function loadAll() { if (allLoaded) return; await Promise.all(chapters.map(c => loadCat(c.id))); allLoaded = chapters.every(c => cat[c.id]); }
 
-/* ================= saving ================= */
+/* ================= saving =================
+   A save sends only the fields that changed and merges them into the chapter's document, so two devices
+   (or one that was offline) can't erase each other's check marks. Writes go to Firestore right away;
+   its offline queue keeps them, in order, until the server has them.
+   Check marks and ratings live in the public `progress` collection. Notes and cover photos live in
+   `private`, which only the signed-in owner can read. Until the database rules allow `private`,
+   notes and covers stay where they used to be, in `progress`. */
+const FIELDS = ['reads', 'ratings', 'notes'];
+const base = {}, held = {}, legacyNotes = {}, legacyCovers = {}, privNotes = {}, privCoverIds = new Set();
+let inflight = 0, privOK = false, privLive = false, privUnsub = null, migrating = false;
+const baseOf = sid => base[sid] || (base[sid] = { reads: {}, ratings: {}, notes: {} });
+const sameMap = (a = {}, b = {}) => { const ka = Object.keys(a); if (ka.length !== Object.keys(b).length) return false; for (const k of ka) if (a[k] !== b[k]) return false; return true; };
+function diffMap(from = {}, to = {}) { // what changed between the last synced copy and now; null if nothing did
+  const d = {}; let n = 0;
+  for (const k in to) if (from[k] !== to[k]) { d[k] = to[k]; n++; }
+  for (const k in from) if (!(k in to)) { d[k] = fb.deleteField(); n++; }
+  return n ? d : null;
+}
 function queueRaw(sid) { dirty[sid] = true; clearTimeout(timers[sid]); timers[sid] = setTimeout(() => flush(sid), 500); }
 function queue(sid) { queueRaw(sid); syncTwins(sid); }
-async function flush(sid) {
-  if (!fb || !canWrite || writing[sid] || !dirty[sid]) return;
-  writing[sid] = true; dirty[sid] = false;
-  const body = JSON.parse(JSON.stringify(P(sid)));
-  try { await fb.setDoc(fb.doc(fb.db, 'progress', 'c' + sid), body); }
-  catch (e) {
-    if (e && e.code === 'permission-denied') { canWrite = false; toast('This account can’t save changes. Check the Firestore rules.'); }
-    else { dirty[sid] = true; setTimeout(() => flush(sid), 3000); }
+function flush(sid) {
+  if (!dirty[sid]) return;
+  dirty[sid] = false; clearTimeout(timers[sid]);
+  let pub = null, prv = null;
+  if (fb && canWrite) {
+    const cur = P(sid), b = baseOf(sid);
+    for (const f of FIELDS) {
+      const d = diffMap(b[f], cur[f]); if (!d) continue;
+      if (f === 'notes' && privOK) (prv = prv || {})[f] = d; else (pub = pub || {})[f] = d;
+      b[f] = { ...cur[f] };
+    }
+    if (pub) send('progress', 'c' + sid, pub);
+    if (prv) send('private', 'c' + sid, prv);
   }
-  writing[sid] = false; if (dirty[sid]) flush(sid);
+  // A server update that came in during the half second this chapter had unsaved taps. If something was
+  // just sent, Firestore answers with a fresh copy on its own; if not, apply the one that was set aside.
+  const h = held[sid]; delete held[sid];
+  if (h) { let ch = false; if (h.pub && !pub) ch = adoptPub(sid, h.pub) || ch; if (h.prv && !prv) ch = adoptPrv(sid, h.prv) || ch; if (ch && !sheetOpen) render(); }
 }
-const pending = () => Object.keys(dirty).filter(k => dirty[k]).length + Object.keys(writing).filter(k => writing[k]).length;
+function send(col, id, patch, tries = 0) {
+  inflight++;
+  fb.setDoc(fb.doc(fb.db, col, id), patch, { merge: true }).then(() => { inflight--; if (view === 'settings' && !sheetOpen) render(); }, e => {
+    inflight--;
+    if (e && e.code === 'permission-denied') {
+      if (col === 'progress') { canWrite = false; toast('This account can’t save changes. Check the Firestore rules.'); }
+      else toast('That didn’t save. Try again in a moment.');
+    } else if (tries < 5) setTimeout(() => send(col, id, patch, tries + 1), 3000);
+    else toast('Some changes didn’t save. Check your connection.');
+  });
+}
+/* Take the server's copy of a chapter. Both return true when it changed what's on screen. */
+function adoptPub(sid, v) {
+  const p = P(sid), b = baseOf(sid), reads = { ...(v.reads || {}) }, ratings = { ...(v.ratings || {}) };
+  let ch = !sameMap(p.reads, reads) || !sameMap(p.ratings, ratings);
+  p.reads = reads; p.ratings = ratings; b.reads = { ...reads }; b.ratings = { ...ratings };
+  const ln = v.notes && Object.keys(v.notes).length ? v.notes : null; // notes still in the old, public spot
+  if (ln) legacyNotes[sid] = ln; else delete legacyNotes[sid];
+  if (!privOK) { const notes = { ...(ln || {}) }; if (!sameMap(p.notes, notes)) ch = true; p.notes = notes; b.notes = { ...notes }; }
+  else if (ln) for (const k in ln) if (!(k in p.notes)) { p.notes[k] = ln[k]; ch = true; }
+  return ch;
+}
+function adoptPrv(sid, v) { const p = P(sid), notes = { ...(v.notes || {}) }, ch = !sameMap(p.notes, notes); p.notes = notes; baseOf(sid).notes = { ...notes }; return ch; }
+function applyCover(k, v) {
+  if (v.img) { if (!covers[k] || covers[k].img !== v.img || covers[k].pos !== (v.pos || 'center')) { covers[k] = { img: v.img, pos: v.pos || 'center' }; return true; } }
+  else if (covers[k]) { delete covers[k]; return true; }
+  return false;
+}
+function startPrivate() {
+  if (privUnsub || !fb || !user) return;
+  privUnsub = fb.onSnapshot(fb.collection(fb.db, 'private'), { includeMetadataChanges: true }, snap => {
+    let ch = !privOK, covCh = false; privOK = true; if (!snap.metadata.fromCache) privLive = true;
+    for (const c of snap.docChanges()) {
+      const id = c.doc.id, gone = c.type === 'removed', v = gone ? {} : c.doc.data() || {};
+      if (id.startsWith('cover-')) { const k = +id.slice(6); if (gone) privCoverIds.delete(k); else privCoverIds.add(k); if (applyCover(k, v)) covCh = true; continue; }
+      const sid = +id.slice(1); if (!chById[sid]) continue;
+      privNotes[sid] = v.notes || {};
+      if (dirty[sid]) { (held[sid] = held[sid] || {}).prv = v; continue; }
+      if (adoptPrv(sid, v)) ch = true;
+    }
+    if (covCh) { saveCoverCache(); ch = true; }
+    migratePrivate();
+    if (ch && !sheetOpen && document.activeElement?.id !== 'q') render();
+  }, () => stopPrivate()); // refused: the database rules don't allow `private` yet, so the old spot stays in use
+}
+function stopPrivate() {
+  if (privUnsub) { try { privUnsub(); } catch (e) { } privUnsub = null; }
+  if (!privOK) return;
+  privOK = privLive = false; privCoverIds.clear();
+  for (const c of chapters) { const n = { ...(legacyNotes[c.id] || {}) }; P(c.id).notes = n; baseOf(c.id).notes = { ...n }; delete privNotes[c.id]; }
+  render();
+}
+/* One-time move of notes and cover photos out of the public collection. Each one is copied first and
+   removed from the public spot only after the server confirms the private copy. */
+async function migratePrivate() {
+  if (migrating || !privLive || !canWrite || !fb) return;
+  if (!Object.keys(legacyNotes).length && !Object.keys(legacyCovers).length) return;
+  migrating = true;
+  try {
+    for (const s of Object.keys(legacyNotes)) {
+      const old = legacyNotes[s], have = privNotes[s] || {}, add = {}; if (!old) continue;
+      for (const k in old) if (!(k in have)) add[k] = old[k];
+      if (Object.keys(add).length) await fb.setDoc(fb.doc(fb.db, 'private', 'c' + s), { notes: add }, { merge: true });
+      await fb.setDoc(fb.doc(fb.db, 'progress', 'c' + s), { notes: fb.deleteField() }, { merge: true });
+    }
+    for (const k of Object.keys(legacyCovers)) {
+      const v = legacyCovers[k]; if (!v) continue;
+      if (v.img && !privCoverIds.has(+k)) await fb.setDoc(fb.doc(fb.db, 'private', 'cover-' + k), v);
+      await fb.deleteDoc(fb.doc(fb.db, 'progress', 'cover-' + k));
+    }
+  } catch (e) { } // refused or interrupted: the old copies stay put and this runs again next time
+  migrating = false;
+}
+const pending = () => Object.keys(dirty).filter(k => dirty[k]).length + inflight;
 function guard() {
   if (canWrite) return true;
   toast(mode === 'preview' ? 'Preview mode. Saving turns on once sync is set up.' : 'Sign in from Settings to check off issues.');
@@ -197,9 +297,10 @@ function snapshot(sid, label) { lastUndo = { sid, reads: { ...P(sid).reads }, ra
 function toggle(sid, n) {
   if (!guard()) return;
   const b = beforeState(sid);
-  const rd = P(sid).reads, was = rd[n]; snapshot(sid);
+  const rd = P(sid).reads, was = rd[n], prev = cat[sid] ? nextUp(sid) : null; snapshot(sid);
   if (was !== undefined) delete rd[n]; else { rd[n] = today(); popKey = sid + ':' + n; buzz(10); }
-  queue(sid); render();
+  queue(sid);
+  if (!patchChapter(sid, (g, nx) => g.iss.some(x => x[1] === n || (prev && x[1] === prev[1]) || (nx && x[1] === nx[1])))) render();
   const r = issues(sid).find(x => x[1] === n);
   toast((was === undefined ? 'Read ' : 'Unmarked ') + (r ? r[2] : '#' + n), true);
   if (was === undefined) afterChange(sid, b);
@@ -219,7 +320,7 @@ function rate(sid, ai, k) {
   const rt = P(sid).ratings, cur = rt[ai];
   buzz(6);
   if (cur === k) rt[ai] = k - .5; else if (cur === k - .5) delete rt[ai]; else rt[ai] = k;
-  queue(sid); render();
+  queue(sid); if (!patchChapter(sid, g => g.ai === ai)) render();
 }
 function clearRating(sid, ai) { if (!guard()) return; snapshot(sid); delete P(sid).ratings[ai]; queue(sid); render(); toast('Rating cleared', true); }
 let tt;
@@ -327,7 +428,7 @@ async function saveCover(sid, data) {
   if (data) covers[sid] = { ...(covers[sid] || {}), ...data }; else delete covers[sid];
   saveCoverCache(); render();
   if (!fb || !canWrite) return;
-  try { await fb.setDoc(fb.doc(fb.db, 'progress', 'cover-' + sid), data ? { ...covers[sid], updated: Date.now() } : { img: '', updated: Date.now() }); }
+  try { await fb.setDoc(fb.doc(fb.db, privOK ? 'private' : 'progress', 'cover-' + sid), data ? { ...covers[sid], updated: Date.now() } : { img: '', updated: Date.now() }); }
   catch (e) { toast('The cover saved on this phone but didn’t sync. Try again when you’re online.'); }
 }
 async function pickCover(sid, file) {
@@ -450,21 +551,9 @@ function chaptersView() {
 }
 
 /* ================= CHAPTER DETAIL ================= */
-function chapterView(sid, focus) {
-  const c = chById[sid]; if (!c) return home();
-  const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
-  const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c, 'wide')}
-    <button class="back" data-act="nav" data-h="chapters">${I.back}Chapters</button>
-    <div class="k">${chNo(c)} · ${esc(c.years)}</div>
-    <h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
-    <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div>
-    <div class="acts">${r < c.total ? `<button class="btn prim" style="flex:0 1 auto" data-act="jump">${I.down}Jump to next issue</button>` : ''}<a class="btn ghost" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener">${I.ext}Guide page</a>${canWrite || mode === 'preview' ? `<button class="btn ghost" data-act="coversheet" data-s="${sid}">${I.photo}Cover</button>` : ''}</div>
-  </header>`;
-  const chips = `<div class="chips" role="tablist"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread">Unread only</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated">Needs rating</button><button class="chip" data-act="foldall" data-s="${sid}">Collapse finished</button></div>`;
-  if (rows === undefined) return head + banner() + '<p class="status">Loading issues…</p>';
-  if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
-  const rd = P(sid).reads, rt = P(sid).ratings, nx = nextUp(sid);
-  const body = groups(sid).map(g => {
+/* One arc card. The chapter page is these in a row, and a tap redraws only the cards it touched. */
+function arcHtml(sid, g, nx) {
+  const rd = P(sid).reads, rt = P(sid).ratings;
     const iss = g.iss, done = iss.length > 0 && iss.every(x => rd[x[1]] !== undefined);
     if (filter === 'unread' && done) return '';
     if (filter === 'unrated' && (!done || !g.a || rt[g.ai])) return '';
@@ -496,8 +585,38 @@ function chapterView(sid, focus) {
         <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
-    return `<section class="arc${justDone === key ? ' justdone' : ''}${pth ? ' path' : ''}${acc ? ' acc' : ''}"${acc ? ` style="--acc:${acc}"` : ''}>${hd}${items}</section>`;
-  }).join('');
+    return `<section id="g${g.gi}" class="arc${justDone === key ? ' justdone' : ''}${pth ? ' path' : ''}${acc ? ' acc' : ''}"${acc ? ` style="--acc:${acc}"` : ''}>${hd}${items}</section>`;
+}
+/* Redraw just the arc cards that `test` picks. Returns false when the whole page needs drawing instead. */
+function patchChapter(sid, test) {
+  if (view !== sid || filter !== 'all' || !cat[sid] || !synced) return false;
+  const c = chById[sid], r = readCount(sid), nx = nextUp(sid);
+  if (r >= c.total || !app.querySelector('[data-act=jump]')) return false;
+  const hit = groups(sid).filter(g => test(g, nx));
+  if (hit.some(g => !$('g' + g.gi))) return false;
+  const foc = document.activeElement && document.activeElement.id;
+  for (const g of hit) $('g' + g.gi).outerHTML = arcHtml(sid, g, nx);
+  const pr = app.querySelector('.chead .prog'), mt = app.querySelector('.chead .meter i'), p = r / c.total * 100;
+  if (pr) pr.innerHTML = `<span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span>`;
+  if (mt) mt.style.width = p + '%';
+  if (foc && $(foc)) $(foc).focus({ preventScroll: true });
+  popKey = ''; sticky(); return true;
+}
+function chapterView(sid, focus) {
+  const c = chById[sid]; if (!c) return home();
+  const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
+  const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c, 'wide')}
+    <button class="back" data-act="nav" data-h="chapters">${I.back}Chapters</button>
+    <div class="k">${chNo(c)} · ${esc(c.years)}</div>
+    <h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
+    <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div>
+    <div class="acts">${r < c.total ? `<button class="btn prim" style="flex:0 1 auto" data-act="jump">${I.down}Jump to next issue</button>` : ''}<a class="btn ghost" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener">${I.ext}Guide page</a>${canWrite || mode === 'preview' ? `<button class="btn ghost" data-act="coversheet" data-s="${sid}">${I.photo}Cover</button>` : ''}</div>
+  </header>`;
+  const chips = `<div class="chips" role="tablist"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread">Unread only</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated">Needs rating</button><button class="chip" data-act="foldall" data-s="${sid}">Collapse finished</button></div>`;
+  if (rows === undefined) return head + banner() + '<p class="status">Loading issues…</p>';
+  if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
+  const nx = nextUp(sid);
+  const body = groups(sid).map(g => arcHtml(sid, g, nx)).join('');
   return head + banner() + chips + (body || `<div class="empty">${filter === 'unrated' ? 'Every finished arc in this chapter has a rating.' : 'Nothing unread here. This chapter is finished.'}</div>`);
 }
 
@@ -814,7 +933,7 @@ function settingsView() {
   <section class="panel"><h3>Daily goal</h3>${kv('Issues per day', fmt(+appSettings.goal || 0))}<div class="row" style="margin-top:12px"><button class="btn line" data-act="goalset">Change goal</button></div></section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
     <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button></section>
-  <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
+  <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
   <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv('Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - twinPairs) + ' issues')}${twinPairs ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
@@ -855,7 +974,7 @@ function afterChange(sid, b) {
   for (const g of groups(sid)) if (g.a && !b.arcsDone.has(g.gi) && g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) { finished = g; break; }
   const chNow = readCount(sid) >= chById[sid].total;
   if (chNow && !b.chDone) { buzz([20, 60, 20, 60, 40]); chapterCelebration(sid); confetti(120); return; }
-  if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); render(); confetti(40); buzz([14, 50, 14]); setTimeout(() => toast('Arc finished: ' + (finished.a[2] || finished.a[1])), 50); }
+  if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); if (!patchChapter(sid, g => g === finished)) render(); confetti(40); buzz([14, 50, 14]); setTimeout(() => toast('Arc finished: ' + (finished.a[2] || finished.a[1])), 50); }
   if (goal && b.today < goal && t >= goal) { confetti(90); setTimeout(() => toast('Daily goal hit: ' + t + ' issues today.'), finished ? 2200 : 50); }
 }
 function chapterCelebration(sid) {
@@ -1115,7 +1234,7 @@ document.addEventListener('click', e => {
     case 'back': history.length > 1 ? history.back() : navTo('home'); break;
     case 'undo': undo(); break;
     case 'rate': rate(s, +b.dataset.a, +b.dataset.k); break;
-    case 'fold': open[b.dataset.k] = b.getAttribute('aria-expanded') !== 'true'; render(); break;
+    case 'fold': { open[b.dataset.k] = b.getAttribute('aria-expanded') !== 'true'; const [fs, fg] = b.dataset.k.split('-').map(Number); if (!patchChapter(fs, g => g.gi === fg)) render(); break; }
     case 'foldall': { const rd = P(s).reads; for (const g of groups(s)) if (g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) open[s + '-' + g.gi] = false; render(); toast('Finished arcs collapsed'); break; }
     case 'filter': filter = b.dataset.f; render(); break;
     case 'jump': { const el = app.querySelector('.is.nx'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
@@ -1236,22 +1355,34 @@ async function startFirebase() {
   catch (e) { db = F.getFirestore(fbApp); }
   const auth = Au.getAuth(fbApp);
   try { await Au.setPersistence(auth, Au.indexedDBLocalPersistence); } catch (e) { }
-  fb = { db, auth, doc: F.doc, setDoc: F.setDoc, signOut: Au.signOut, signInWithEmailAndPassword: Au.signInWithEmailAndPassword, createUserWithEmailAndPassword: Au.createUserWithEmailAndPassword };
+  fb = { db, auth, doc: F.doc, setDoc: F.setDoc, deleteDoc: F.deleteDoc, deleteField: F.deleteField, collection: F.collection, onSnapshot: F.onSnapshot, signOut: Au.signOut, signInWithEmailAndPassword: Au.signInWithEmailAndPassword, createUserWithEmailAndPassword: Au.createUserWithEmailAndPassword };
   mode = 'live';
   let seededCheck = false, serverEmpty = false;
   const maybeSeed = async () => { if (serverEmpty && canWrite && !seededCheck) { seededCheck = true; await importSeed(); } };
   const timer = setTimeout(() => { if (!synced) { synced = true; note = 'Still waiting on your saved progress. What you see may be out of date.'; render(); } }, 10000);
   F.onSnapshot(F.collection(db, 'progress'), { includeMetadataChanges: true }, async snap => {
-    synced = true;
-    if (!snap.metadata.fromCache) { clearTimeout(timer); note = ''; lastServer = new Date(); }
-    let covCh = false; for (const d of snap.docs) { if (d.id.startsWith('cover-')) { const k = +d.id.slice(6), v = d.data() || {}; if (v.img) { if (!covers[k] || covers[k].img !== v.img || covers[k].pos !== v.pos) { covers[k] = { img: v.img, pos: v.pos || 'center' }; covCh = true; } } else if (covers[k]) { delete covers[k]; covCh = true; } continue; } if (d.id === 'settings') { if (!settingsDirty) { appSettings = { ...appSettings, ...(d.data() || {}) }; try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } continue; } const sid = +d.id.slice(1); if (!chById[sid]) continue; if (dirty[sid] || writing[sid]) continue; const v = d.data() || {}; prog[sid] = { reads: { ...(v.reads || {}) }, ratings: { ...(v.ratings || {}) }, notes: { ...(v.notes || {}) } }; }
-    if (covCh) saveCoverCache();
-    reconcileTwins();
+    let ch = !synced, covCh = false; synced = true;
+    if (!snap.metadata.fromCache) { clearTimeout(timer); if (note || !lastServer) ch = true; note = ''; lastServer = new Date(); }
+    // Only the documents that really changed. Echoes of this device's own saves change nothing and don't redraw the screen.
+    for (const c of snap.docChanges()) {
+      const id = c.doc.id, gone = c.type === 'removed', v = gone ? {} : c.doc.data() || {};
+      if (id.startsWith('cover-')) { // covers still in the old, public spot
+        const k = +id.slice(6); if (gone) { delete legacyCovers[k]; continue; } legacyCovers[k] = v;
+        if (!privOK ? applyCover(k, v) : (v.img && !covers[k] && !privCoverIds.has(k) && applyCover(k, v))) covCh = true; continue;
+      }
+      if (id === 'settings') { if (!gone && !settingsDirty) { const nv = { ...appSettings, ...v }; if (JSON.stringify(nv) !== JSON.stringify(appSettings)) { appSettings = nv; ch = true; try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } } continue; }
+      const sid = +id.slice(1); if (gone || !chById[sid]) continue;
+      if (dirty[sid]) { (held[sid] = held[sid] || {}).pub = v; continue; }
+      if (adoptPub(sid, v)) ch = true;
+    }
+    if (covCh) { saveCoverCache(); ch = true; }
+    if (reconcileTwins()) ch = true;
     if (!snap.metadata.fromCache) { serverEmpty = snap.empty; await maybeSeed(); }
+    migratePrivate();
     const cur = curChapter(); if (cat[cur.id] === undefined) loadCat(cur.id).then(() => render());
-    if (!sheetOpen && document.activeElement?.id !== 'q') render();
+    if ((ch || view === 'settings') && !sheetOpen && document.activeElement?.id !== 'q') render();
   }, () => { synced = true; clearTimeout(timer); note = 'Your progress stopped syncing. Close and reopen the app to reconnect.'; render(); });
-  Au.onAuthStateChanged(fb.auth, u => { user = u; canWrite = !!u; render(); maybeSeed(); });
+  Au.onAuthStateChanged(fb.auth, u => { user = u; canWrite = !!u; if (u) startPrivate(); else stopPrivate(); render(); maybeSeed(); });
 }
 async function importSeed() {
   let s; try { const r = await fetch('data/seed.json'); if (!r.ok) return; s = await r.json(); } catch (e) { return; }

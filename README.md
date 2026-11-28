@@ -17,13 +17,17 @@ A reading tracker for the modern Marvel era, in [Continuity Guide](https://www.c
 
 ## Progress data
 
-Firestore collection `progress`, one document per chapter (`c100` to `c125`):
+Firestore collection `progress`, one document per chapter (`c100` to `c125`, `c201` on for Pre-Modern), readable by anyone:
 
 ```json
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one.
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds the daily goal.
+
+Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
+
+Saves are merges: the app sends only the fields that changed, so two devices never overwrite each other's check marks. Anything else that writes to these documents should merge too, never replace a whole document.
 
 ## Updating
 
