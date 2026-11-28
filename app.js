@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '2.8.2';
+const APP_VERSION = '2.8.3';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -761,7 +761,7 @@ function statsView() {
   } else if (statTab === 'universe') {
     const cmax = S.chars[0] ? S.chars[0][1] : 1, wmax = S.writers[0] ? S.writers[0][1] : 1;
     const evs = S.events.filter(e => e.read > 0).sort((a, b) => b.read / b.total - a.read / a.total), evDone = S.events.filter(e => e.read >= e.total).length;
-    body = `${timeline(true)}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
+    body = `${timeline(true, eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
     <section class="panel"><h3>Most-read characters</h3><div class="rows">${S.chars.map(([k, v]) => hbar(esc(k), v, cmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
     <section class="panel"><h3>Most-read writers</h3><p class="k">Writer credits cover part of the guide so far.</p><div class="rows">${S.writers.map(([k, v]) => hbar(esc(k), v, wmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
     <section class="panel"><h3>Events</h3><p class="k">${evDone} of ${S.events.length} finished.</p>${evs.map(e => `<div class="ev${e.read >= e.total ? ' done' : ''}"><b style="font-weight:500">${esc(e.name)}</b><span>${e.read} / ${e.total}</span><div class="meter"><i style="width:${e.read / e.total * 100}%"></i></div></div>`).join('')}
@@ -797,7 +797,7 @@ function settingsView() {
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
-  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${kv('Issues in the guide', fmt(guideTotal()))}${kv('Chapters', chapters.length)}
+  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv('Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0)) + ' issues')}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
     <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel or the Continuity Guide.</p></section>`;
 }
@@ -843,7 +843,7 @@ function chapterCelebration(sid) {
   const days = ds.length ? Math.round((parse(ds[ds.length - 1]) - parse(ds[0])) / 864e5) + 1 : 0;
   const rated = [...arcs(sid).values()].map(a => [a, P(sid).ratings[a.ai]]).filter(x => x[1]);
   const top = rated.sort((x, y) => y[1] - x[1])[0], av = avg(rated.map(x => x[1]));
-  const next = chapters[chapters.indexOf(c) + 1];
+  const L = planOrder(), next = L.slice(L.indexOf(c) + 1).find(x => readCount(x.id) < x.total) || L.find(x => x !== c && readCount(x.id) < x.total);
   openSheet(`<div class="celeb cover" style="${coverStyle(c)}">${coverArt(c)}
     <div class="ct"><span class="k">${chNo(c)} complete</span><h2>${esc(c.name)}</h2>
     <div class="cs"><div><b>${fmt(c.total)}</b><span>issues</span></div><div><b>${days}</b><span>${days === 1 ? 'day' : 'days'}</span></div><div><b>${av ? av.toFixed(1) : '—'}</b><span>avg stars</span></div></div>
@@ -874,8 +874,8 @@ function eventYears() {
     return { name: e.name, y: evYearMemo[e.name], read: r, total: e.total };
   }).filter(e => e.y).sort((a, b) => a.y - b.y);
 }
-function timeline(full) {
-  const now = marvelNow(), cur = curChapter(), other = era === 'pre' ? 'modern' : 'pre', hasPre = eraCh('pre').length > 0;
+function timeline(full, e = era) {
+  const now = marvelNow(e), cur = curChapter(e), other = e === 'pre' ? 'modern' : 'pre', hasPre = eraCh('pre').length > 0;
   const onow = hasPre ? marvelNow(other) : null;
   const mLab = v => FULLMON[Math.floor((v % 1) * 12 + .001)] + ' ' + Math.floor(v);
   const nowLabel = now ? mLab(now) : '';
@@ -968,7 +968,7 @@ function wrappedView() {
     ${W.topArc ? `<p><span>Top arc</span>${esc(W.topArc.name)} <em>${starTxt(W.topArc.v)}</em></p>` : ''}
     ${W.topWriter ? `<p><span>Most-read writer</span>${esc(W.topWriter[0])} <em>${W.topWriter[1]} issues</em></p>` : ''}
     ${W.topChar ? `<p><span>Most-read character</span>${esc(W.topChar[0])} <em>${W.topChar[1]} issues</em></p>` : ''}
-    ${W.chFin.length ? `<p><span>Chapters finished</span>${W.chFin.map(x => esc(x.name)).join(', ')}</p>` : ''}
+    ${W.chFin.length ? `<p><span>Chapters finished</span>${W.chFin.map(x => esc(chList(x))).join(', ')}</p>` : ''}
     </div></section>
   <button class="btn red" style="width:100%;margin-top:12px" data-act="wrapsave">Save as image</button>`;
 }
