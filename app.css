@@ -197,8 +197,12 @@ img.art{object-fit:cover}
 .chips{display:flex;align-items:center;gap:8px;margin:14px 0;overflow-x:auto;scrollbar-width:none}
 .chips::-webkit-scrollbar,.tabs2::-webkit-scrollbar{display:none}
 .chips .sp{flex:1}
-.chip{flex:none;min-height:40px;padding:0 16px;border-radius:var(--pill);background:var(--card);color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:var(--pill);background:var(--card);color:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
 .chip.on{background:var(--solid);color:var(--onsolid);font-weight:700}
+.chip svg{width:16px;height:16px;flex:none}
+.fline{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.fline .chip{flex:0 1 auto;white-space:normal;text-align:left;line-height:1.25;padding:8px 14px}
+.sheet .filters{margin:0 0 14px}
 .stickywrap{position:fixed;left:0;right:0;top:0;z-index:7;max-width:820px;margin:0 auto;pointer-events:none}
 .sticky{pointer-events:auto;padding:calc(var(--top) + 8px) 12px 8px;display:flex;align-items:center;gap:8px;transform:translateY(-110%);transition:transform .2s;border-width:0 0 1px}
 .sticky.show{transform:none}
@@ -246,7 +250,8 @@ img.art{object-fit:cover}
 .is .tt b{font-weight:500;display:block;overflow-wrap:break-word}
 .nb{white-space:nowrap}
 .is .tt small{display:block;color:var(--dim);font-size:12px}
-.is .dt{color:var(--dim);font-size:12px;white-space:nowrap;text-align:right;min-height:44px;display:flex;align-items:center}
+.is .dt{color:var(--dim);font-size:12px;white-space:nowrap;text-align:right;min-height:44px;display:flex;align-items:center;gap:2px;margin-right:-6px}
+.is .dt svg{width:16px;height:16px;flex:none;opacity:.8}
 .is.on .tt b{color:var(--dim)}
 .is.nx{background:var(--hi);border-color:var(--hib)}
 .is.nx .tt b{font-weight:700}
@@ -368,7 +373,7 @@ img.art{object-fit:cover}
 .tlbands i.cur{opacity:1;height:7px;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--ink)}
 .tllab{display:block;font-size:12px;color:var(--dim);line-height:1;margin:8px 0 5px}
 .tllane{position:relative;height:20px}
-.tldots{position:relative;height:14px;margin-top:2px}
+.tldots{position:relative;height:14px;margin-top:4px}
 .tldots i{position:absolute;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;border:2px solid var(--dim);background:var(--card)}
 .tldots i.part{border-color:var(--gold)}
 .tldots i.done{background:var(--gold);border-color:var(--gold)}
@@ -418,6 +423,7 @@ img.art{object-fit:cover}
 .banner{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);border-radius:var(--r2);padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.4}
 .banner span{flex:1 1 180px}
 .banner .btn{min-height:44px;font-size:14px}
+.banner.tip{border-color:var(--line);margin:0 0 10px}
 
 /* sheet + toast */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
@@ -480,6 +486,21 @@ body.hasnext .toast{bottom:calc(var(--nav) + var(--bot) + 112px)}
 .wrap p span{display:block;font-size:12px;font-weight:700;color:var(--gold)}
 :root[data-theme=light] .wrap p span,:root[data-theme=light] .celeb .k{color:#ffc83d}
 .wrap p em{font-style:normal;font-weight:500;color:#d6d6de;margin-left:4px}
+
+/* loading shapes */
+.skw{display:grid;gap:10px;padding-top:12px}
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sk{background:linear-gradient(100deg,var(--card) 30%,var(--card2) 50%,var(--card) 70%) 0 0/300% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{from{background-position:100% 0}to{background-position:-50% 0}}
+.chead+.skw,.chead+.banner+.skw{padding-top:14px}
+
+/* screen changes */
+.nav{view-transition-name:nav}
+#nextHost{view-transition-name:nextbar}
+::view-transition-old(root){animation:vt-out .12s ease-in both}
+::view-transition-new(root){animation:vt-in .2s ease-out both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
 
 @media(min-width:640px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.0.0';
+const APP_VERSION = '3.1.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -44,9 +44,11 @@ const eraOf = c => isPre(c) ? 'pre' : 'modern';
 const eraCh = (e = era) => chapters.filter(c => eraOf(c) === e);
 // Whole-guide reading plan for Stats: Pre-Modern first, then Modern (Kyle's plan as of Nov. 28, 2026).
 const planOrder = () => [...eraCh('pre'), ...eraCh('modern')];
+let eraTouched = false, followedServer = false, wantContinue = false;
+function followReading() { if (chapters.some(c => readCount(c.id))) era = eraOf(planCur()); } // open on the era you last read in
 function planCur() { // the unfinished chapter you read from most recently, else the first unfinished one in plan order
   let best = null, bd = '';
-  for (const c of chapters) { if (readCount(c.id) >= c.total) continue; for (const d of Object.values(P(c.id).reads)) if (d && d > bd) { bd = d; best = c; } }
+  for (const c of planOrder()) { if (readCount(c.id) >= c.total) continue; for (const d of Object.values(P(c.id).reads)) if (d && d > bd) { bd = d; best = c; } }
   const L = planOrder(); return best || L.find(c => readCount(c.id) < c.total) || L[L.length - 1];
 }
 const eraSwitch = () => eraCh('pre').length ? `<div class="seg erasw" role="radiogroup" aria-label="Era">${ERAS.map(([k, l]) => `<button role="radio" aria-checked="${era === k}" class="${era === k ? 'on' : ''}" data-act="era" data-v="${k}">${l}</button>`).join('')}</div>` : '';
@@ -71,6 +73,9 @@ const I = {
   star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  kebab: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
   chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
   fold: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>',
   mark: '<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="#fff"/><rect x="18" y="5" width="9" height="9" rx="1.5" fill="#fff"/><rect x="5" y="18" width="9" height="9" rx="1.5" fill="#fff"/><path d="M18.5 22.5l3 3 5.5-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -90,7 +95,7 @@ const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect w
 
 /* ================= state ================= */
 let recaps = {}, chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
-let mode = 'preview', user = null, canWrite = false, fb = null, lastServer = null;
+let user = null, canWrite = false, fb = null, lastServer = null;
 const dirty = {}, timers = {}, open = {};
 let sf = { w: '', c: '', e: '', r: '', s: '' };
 let lastUndo = null, popKey = '', filter = 'all', statTab = 'overview', q = '', authErr = '', importPending = null, swWaiting = null;
@@ -300,7 +305,7 @@ async function migratePrivate() {
 const pending = () => Object.keys(dirty).filter(k => dirty[k]).length + inflight;
 function guard() {
   if (canWrite) return true;
-  toast(mode === 'preview' ? 'Preview mode. Saving turns on once sync is set up.' : 'Sign in from Settings to check off issues.');
+  toast('Sign in from Settings to check off issues.');
   return false;
 }
 
@@ -478,8 +483,7 @@ const readBtn = (url, label = 'Read') => url ? `<a class="readbtn" href="${esc(u
 function banner() {
   let h = '';
   if (swWaiting) h += '<div class="banner"><span>A new version of the app is ready.</span><button class="btn red" data-act="update">Update</button></div>';
-  if (mode === 'preview') h += '<div class="banner"><span>Preview mode. You’re seeing progress from the last Google Sheet sync. Saving turns on once sync is set up.</span></div>';
-  else if (!user) h += '<div class="banner"><span>Sign in to check off issues and rate arcs.</span><button class="btn red" data-act="nav" data-h="settings">Sign in</button></div>';
+  if (!user) h += '<div class="banner"><span>Sign in to check off issues and rate arcs.</span><button class="btn red" data-act="nav" data-h="settings">Sign in</button></div>';
   if (note) h += `<div class="banner"><span>${esc(note)}</span></div>`;
   return h;
 }
@@ -497,6 +501,10 @@ function coverTile(c, cur) {
     <span class="cvb"><span class="lab">${esc(c.years)}</span><span class="nm">${esc(c.name)}</span>
     <span class="meter" style="display:block"><i style="width:${p}%"></i></span><span class="pc"><span>${done ? 'Complete' : r ? fmt(r) + ' of ' + fmt(c.total) : fmt(c.total) + ' issues'}</span><span>${p >= 99.95 || p === 0 ? Math.round(p) : p.toFixed(1)}%</span></span></span></button>`;
 }
+/* Placeholder shapes shown while something loads. */
+const sk = (h, r = 26, w = '100%') => `<div class="sk" style="height:${h}px;border-radius:${r}px;width:${w}"></div>`;
+const skHome = () => `<div class="skw" role="status" aria-label="Opening your longbox">${sk(34, 12, '150px')}${sk(480, 34)}<div class="skg">${sk(124)}${sk(124)}</div>${sk(56, 18)}</div>`;
+const skList = (label) => `<div class="skw" role="status" aria-label="${label}">${sk(190)}${sk(320)}${sk(190)}</div>`;
 function appbar(title, sub, isHome) {
   return `<header class="appbar${isHome ? ' home' : ''}">${isHome ? `<div class="brand">${logo(34)}<b>Longbox</b></div>${eraSwitch()}` : `<div class="ptitle"><h1>${esc(title)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`}
   <button class="ibtn ${isHome ? 'glass' : 'plain'}" data-act="nav" data-h="settings" aria-label="Settings">${I.gear}</button></header>`;
@@ -591,7 +599,7 @@ function arcHtml(sid, g, nx) {
       const k = sid + ':' + x[1];
       return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
         ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
-        <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}</span></button>`;
+        <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
     return `<section id="g${g.gi}" class="arc${justDone === key ? ' justdone' : ''}${pth ? ' path' : ''}${acc ? ' acc' : ''}"${acc ? ` style="--acc:${acc}"` : ''}>${hd}${items}</section>`;
@@ -622,16 +630,17 @@ function chapterView(sid, focus) {
   const c = chById[sid]; if (!c) return home();
   const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
   const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c)}
-    <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite || mode === 'preview' ? `<button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
-    <div class="cbody"><div class="k">${chNo(c)}, ${esc(c.years)}</div><h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
+    <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite ? `<button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
+    <div class="cbody"><div class="k">${c.num || isPre(c) ? chNo(c) + ', ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
     <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div></div>
   </header>`;
   const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated" aria-pressed="${filter === 'unrated'}">To rate</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
-  if (rows === undefined) return head + banner() + '<p class="status">Loading issues…</p>';
+  if (rows === undefined) return head + banner() + skList('Loading issues');
   if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
   const nx = nextUp(sid);
   const body = groups(sid).map(g => arcHtml(sid, g, nx)).join('');
-  return head + banner() + chips + (body || `<div class="empty">${filter === 'unrated' ? 'Every finished arc in this chapter has a rating.' : 'Nothing unread here. This chapter is finished.'}</div>`);
+  let tip = ''; try { if (canWrite && !localStorage.getItem('rt-tip-rows')) tip = `<div class="banner tip"><span>Tap a row to check it off, or swipe it right. Tap the dots on its right edge to set a read date or mark everything up to that issue.</span><button class="btn line" data-act="tipok">Got it</button></div>`; } catch (e) { }
+  return head + banner() + chips + tip + (body || `<div class="empty">${filter === 'unrated' ? 'Every finished arc in this chapter has a rating.' : 'Nothing unread here. This chapter is finished.'}</div>`);
 }
 
 /* ================= SEARCH ================= */
@@ -646,17 +655,25 @@ function buildSearch() {
     }
   }
 }
-function filterBar() {
+const RLBL = { 5: '5 stars', 4: '4 stars and up', 3: '3 stars and up', low: '2.5 stars or less', none: 'Not rated' };
+function filterVal(k) { const v = sf[k]; return !v ? '' : k === 'w' ? meta.writers[+v] || '' : k === 'c' ? charName(+v) : k === 'e' ? v : k === 'r' ? RLBL[v] || '' : v === 'read' ? 'Read' : 'Unread'; }
+function filterBar() { // one Filters button, plus a chip for each filter that's on
   if (!allLoaded) return '';
-  if (!searchIdx) buildSearch();
+  const on = Object.keys(sf).filter(k => sf[k]);
+  return `<div class="fline"><button class="chip" data-act="fopen">${I.filter}Filters${on.length ? ' (' + on.length + ')' : ''}</button>${on.map(k => `<button class="chip on" data-act="fdrop" data-k="${k}" aria-label="Remove filter: ${esc(filterVal(k))}"><span>${esc(filterVal(k))}</span>${I.x}</button>`).join('')}</div>`;
+}
+function filterSheet() {
+  if (!allLoaded) return; if (!searchIdx) buildSearch();
   const cw = {}, cc = {}; for (const x of searchIdx) { (x.r[6] || []).forEach(w => cw[w] = (cw[w] || 0) + 1); if (x.r[5] !== '' && x.r[5] != null) cc[x.r[5]] = (cc[x.r[5]] || 0) + 1; }
   const opts = (o, nm) => Object.keys(o).map(k => [k, nm(+k)]).filter(x => x[1]).sort((a, b) => a[1].localeCompare(b[1]));
   const sel = (key, label, list) => `<label class="fsel${sf[key] ? ' on' : ''}"><span>${label}</span><select data-filt="${key}"><option value="">Any</option>${list.map(([v, l]) => `<option value="${esc(v)}"${sf[key] === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
-  const any = Object.values(sf).some(Boolean);
-  return `<div class="filters">${sel('w', 'Writer', opts(cw, k => meta.writers[k]))}${sel('c', 'Character', opts(cc, k => charName(k)))}${sel('e', 'Event', meta.events.map(e => [e.name, e.name]))}
-    ${sel('r', 'Your rating', [['5', '5 stars'], ['4', '4 stars and up'], ['3', '3 stars and up'], ['low', '2.5 stars or less'], ['none', 'Not rated']])}${sel('s', 'Status', [['read', 'Read'], ['unread', 'Unread']])}
-    ${any ? '<button class="chip" data-act="fclear">Clear filters</button>' : ''}</div>`;
+  openSheet(`<h3>Filters</h3><p>Narrow the search by who wrote it, who it stars, the event it belongs to or how you rated it.</p>
+    <div class="filters">${sel('w', 'Writer', opts(cw, k => meta.writers[k]))}${sel('c', 'Character', opts(cc, k => charName(k)))}${sel('e', 'Event', meta.events.map(e => [e.name, e.name]))}
+    ${sel('r', 'Your rating', Object.entries(RLBL).sort((a, b) => (isNaN(a[0]) ? 1 : 0) - (isNaN(b[0]) ? 1 : 0) || b[0] - a[0]))}${sel('s', 'Status', [['read', 'Read'], ['unread', 'Unread']])}</div>
+    <button class="btn red" data-act="closesheet">Show results</button>
+    ${Object.values(sf).some(Boolean) ? `<button class="opt dan" data-act="fclear">${I.undo}Clear all filters</button>` : ''}`);
 }
+const refreshSearch = () => { const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); };
 function searchView() {
   return `<div class="search"><label>${I.search}<input id="q" type="search" placeholder="Series, arc, character or writer" value="${esc(q)}" autocomplete="off" enterkeyhint="search" aria-label="Search every issue"></label></div><div id="fbar">${filterBar()}</div><div id="results">${results()}</div>`;
 }
@@ -670,7 +687,7 @@ function passFilters(x) {
   return true;
 }
 function results() {
-  if (!allLoaded) return '<p class="hint">Loading every chapter so you can search the whole guide…</p>';
+  if (!allLoaded) return skList('Loading every chapter so you can search the whole guide');
   if (!searchIdx) buildSearch();
   const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean), anyF = Object.values(sf).some(Boolean);
   if (!terms.length && !anyF) return `<p class="hint">Search all ${fmt(searchIdx.length)} issues, or use the filters. Try “Schism,” “Ultimates” or “Bendis.”</p>`;
@@ -770,7 +787,7 @@ function computeStats() {
   S.guideFinish = pace > 0 && guide > S.etot ? iso(addDays(new Date(), Math.ceil((guide - S.etot) / pace))) : null;
   S.dow = [0, 0, 0, 0, 0, 0, 0]; for (const [d, v] of Object.entries(m)) S.dow[(parse(d).getDay() + 6) % 7] += v;
   // milestones
-  const all = []; for (const sid in prog) for (const k in prog[sid].reads) if (prog[sid].reads[k]) all.push(prog[sid].reads[k]); all.sort();
+  const all = []; for (const sid in prog) for (const k in prog[sid].reads) if (prog[sid].reads[k] && !TWP.has(sid + ':' + k)) all.push(prog[sid].reads[k]); all.sort();
   const marks = [1, 10, 25, 50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 750, 800, 900, 1000]; for (let x = 1250; x <= 12000; x += 250) marks.push(x);
   S.ms = marks.filter(x => x <= all.length).map(x => ({ label: 'Issue ' + fmt(x), date: all[x - 1], seq: x }));
   S.nextMs = marks.find(x => x > all.length);
@@ -854,7 +871,7 @@ function statsView() {
   const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['ratings', 'Ratings'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
   let body = '';
   const needAll = ['ratings', 'people', 'universe', 'wrapped'].includes(statTab) && !allLoaded;
-  if (needAll) body = '<p class="status">Crunching every chapter…</p>';
+  if (needAll) body = skList('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
     const diff = S.thisWeek - S.lastWeekSoFar;
@@ -931,16 +948,14 @@ function statsView() {
 /* ================= SETTINGS ================= */
 function settingsView() {
   const th = localStorage.getItem('theme') || 'system';
-  const acct = mode === 'preview'
-    ? '<p class="k" style="margin:0">Sync isn’t set up yet. Once the Firebase config is added, you’ll sign in here and every check mark saves to the cloud.</p>'
-    : user
+  const acct = user
       ? `${kv('Signed in as', esc(user.email))}${kv('Can save changes', canWrite ? 'Yes' : 'No')}<div class="row" style="margin-top:12px"><button class="btn line" data-act="signout">Sign out</button></div>`
       : `<p class="k" style="margin:0 0 12px">Use the same email and password on every device so they stay in sync. The first time, tap Create account.</p>
         <form id="auth"><div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="username" inputmode="email" required></div>
         <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
         <p class="err" role="alert">${esc(authErr)}</p>
         <div class="row"><button class="btn red" type="submit">Sign in</button><button class="btn line" type="button" data-act="signup">Create account</button></div></form>`;
-  const sync = mode === 'preview' ? 'Preview' : !navigator.onLine ? 'Offline, changes save when you reconnect' : pending() ? plural(pending(), 'change') + ' saving' : lastServer ? 'Up to date' : 'Connecting';
+  const sync = !navigator.onLine ? 'Offline, changes save when you reconnect' : pending() ? plural(pending(), 'change') + ' saving' : lastServer ? 'Up to date' : 'Connecting';
   return `<header class="appbar"><button class="ibtn plain" data-act="back" aria-label="Back">${I.back}</button><div class="ptitle"><h1>Settings</h1></div></header>
   ${banner()}
   <section class="panel"><h3>Account</h3>${acct}</section>
@@ -1007,7 +1022,7 @@ function chapterCelebration(sid) {
 /* ================= timeline ================= */
 const TL0 = 1961, TL1 = 2025;
 const tlx = y => Math.max(0, Math.min(100, (y - TL0) / (TL1 - TL0) * 100));
-function chYears(c) { const m = String(c.years).match(/(\d{4})s?\D+(\d{4})s?/); if (!m) return [TL0, TL0 + 1]; let a = +m[1], b = +m[2]; if (c.num === 0 && !isPre(c)) { a = 1961; b = 2001; } return [a, b + 1]; }
+function chYears(c) { const m = String(c.years).match(/(\d{4})s?\D+(\d{4})s?/); if (!m) { const y = /\d{4}/.exec(String(c.years)); return y ? [+y[0], +y[0] + 1] : [TL0, TL0 + 1]; } let a = +m[1], b = +m[2]; if (c.num === 0 && !isPre(c)) { a = 1961; b = 2001; } return [a, b + 1]; }
 function dateYear(s) { const m = /(\d{1,2})?\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/.exec(s || ''); if (!m) return null; const mo = MON.indexOf(m[2].slice(0, 1).toUpperCase() + m[2].slice(1, 3).toLowerCase()); return +m[3] + (mo < 0 ? 0 : mo / 12); }
 function marvelNow(e = era) {
   const cur = curChapter(e); if (!cur || !cat[cur.id]) return null; if (!eraCh(e).some(c => readCount(c.id) > 0) && e !== era) return null; const nx = nextUp(cur.id); let y = null;
@@ -1032,16 +1047,18 @@ function timeline(full, e = era) {
   const onow = hasPre ? marvelNow(other) : null;
   const mLab = v => FULLMON[Math.floor((v % 1) * 12 + .001)] + ' ' + Math.floor(v);
   const nowLabel = now ? mLab(now) : '';
-  const lane = e => eraCh(e).map((c, i) => { const [a, b] = chYears(c); return `<i class="${c === cur ? 'cur' : readCount(c.id) >= c.total ? 'done' : ''}" style="left:${tlx(a)}%;width:${Math.max(1.2, tlx(b) - tlx(a))}%;top:${(i % 3) * 7}px;background:${c.colors[1]}" title="${esc(chLabel(c))}"></i>`; }).join('');
+  const lane = e => eraCh(e).filter(c => isPre(c) || c.num !== 0).map((c, i) => { // the Prologue is a history lesson, not a stretch of publishing
+    const [a, b] = chYears(c); return `<i class="${c === cur ? 'cur' : readCount(c.id) >= c.total ? 'done' : ''}" style="left:${tlx(a)}%;width:${Math.max(1.2, tlx(b) - tlx(a))}%;top:${(i % 3) * 7}px;background:${c.colors[1]}" title="${esc(chLabel(c))}"></i>`; }).join('');
   const bands = hasPre ? `<span class="tllab">Pre-Modern</span><div class="tllane">${lane('pre')}</div><span class="tllab">Modern</span><div class="tllane m">${lane('modern')}</div>` : lane('modern');
   const evs = full ? eventYears() : [];
-  const dots = evs.map(e => `<i class="${e.read >= e.total ? 'done' : e.read ? 'part' : ''}" style="left:${tlx(e.y)}%" title="${esc(e.name)}"></i>`).join('');
+  const drows = []; // events drop to a lower row when they would sit on top of a neighbour
+  const dots = evs.map(e => { const x = tlx(e.y); let r = drows.findIndex(l => x - l >= 3.4); if (r < 0) r = drows.length; drows[r] = x; return `<i class="${e.read >= e.total ? 'done' : e.read ? 'part' : ''}" style="left:${x}%;top:${r * 12}px" title="${esc(e.name)}"></i>`; }).join('');
   const ticks = [1960, 1970, 1980, 1990, 2000, 2010, 2020].map(y => `<span style="left:${tlx(y)}%">${y}</span>`).join('');
   return `<section class="tl${full ? ' full' : ''}" ${full ? '' : 'data-act="tlopen" role="button" tabindex="0"'}>
     <div class="tlh"><h3>Marvel time</h3><span>${now ? 'You’re in <b>' + esc(nowLabel) + '</b>' : ''}${onow ? `<small class="tlo">${other === 'pre' ? 'Pre-Modern' : 'Modern'}: ${esc(mLab(onow))}</small>` : ''}</span></div>
     <div class="tltrack"><div class="tlfill" style="width:${now ? tlx(now) : 0}%"></div>${onow ? `<div class="tlnow alt" style="left:${tlx(onow)}%"></div>` : ''}${now ? `<div class="tlnow" style="left:${tlx(now)}%"></div>` : ''}</div>
     <div class="tlbands${hasPre ? ' two' : ''}">${bands}</div>
-    ${full ? `<div class="tldots">${dots}</div>` : ''}
+    ${full ? `<div class="tldots" style="height:${Math.max(1, drows.length) * 12 + 2}px">${dots}</div>` : ''}
     <div class="tlticks">${ticks}</div>
     ${full ? `<div class="tlev">${evs.map(e => `<div class="${e.read >= e.total ? 'done' : ''}"><span>${Math.floor(e.y)}</span><b>${esc(e.name)}</b><em>${e.read >= e.total ? 'Done' : e.read ? fmt(e.read) + ' / ' + fmt(e.total) : 'Ahead'}</em></div>`).join('')}</div>` : ''}
   </section>`;
@@ -1101,7 +1118,7 @@ function monthStats(mk) {
 }
 const monthName = mk => { const [y, m] = mk.split('-'); return FULLMON[+m - 1] + ' ' + y; };
 function wrappedView() {
-  if (!allLoaded) return '<p class="status">Gathering the month…</p>';
+  if (!allLoaded) return skList('Gathering the month');
   const months = [...new Set(Object.keys(allDays()).map(d => d.slice(0, 7)))].sort().reverse();
   if (!months.length) return '<div class="empty">Your first Wrapped card appears after you read something.</div>';
   if (!months.includes(wrapMonth)) wrapMonth = months[0];
@@ -1177,7 +1194,8 @@ function navTo(h) { if (location.hash.slice(1) === h) route(); else location.has
 function route() {
   scrollMem[view + (focus ? '/' + focus : '')] = window.scrollY;
   let h = location.hash.slice(1) || 'home';
-  if (h === 'continue') { const c = curChapter(); loadCat(c.id).then(() => { const n = nextUp(c.id); history.replaceState(null, '', '#ch-' + c.id + (n ? '/' + n[1] : '')); route(); }); return; }
+  if (h === 'continue' && !synced) { wantContinue = true; h = 'home'; }
+  if (h === 'continue') { const c = planCur(); era = eraOf(c); loadCat(c.id).then(() => { const n = nextUp(c.id); history.replaceState(null, '', '#ch-' + c.id + (n ? '/' + n[1] : '')); route(); }); return; }
   focus = null; flashN = null;
   const mm = /^ch-(\d{3})(?:\/(\d+))?$/.exec(h);
   if (mm) { view = +mm[1]; focus = flashN = mm[2] ? +mm[2] : null; }
@@ -1185,12 +1203,14 @@ function route() {
   if (typeof view === 'number') { if (!cat[view]) loadCat(view).then(() => render(true)); }
   if (view === 'stats' || view === 'search') loadAll().then(() => { if (view === 'stats' || view === 'search') { if (view === 'search') { const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); } else render(); } });
   if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; }
+  // Moving between screens cross-fades where the browser supports it.
+  if (document.startViewTransition && synced && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.startViewTransition(() => render(true)); return; } catch (e) { } }
   render(true);
 }
 function render(fresh) {
   if (!loaded) return;
   navHost.innerHTML = navBar();
-  if (!synced) { app.innerHTML = '<p class="status">Opening your longbox…</p>'; return; }
+  if (!synced) { app.innerHTML = skHome(); return; }
   const y = window.scrollY, foc = document.activeElement && document.activeElement.id;
   const em = $('em')?.value, pw = $('pw')?.value, rx = $('rail')?.scrollLeft;
   app.innerHTML = view === 'home' ? home() : view === 'chapters' ? chaptersView() : view === 'stats' ? statsView() : view === 'search' ? searchView() : view === 'settings' ? settingsView() : chapterView(view, focus);
@@ -1254,9 +1274,12 @@ document.addEventListener('click', e => {
       if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
     case 'stattab': statTab = b.dataset.t; render(); window.scrollTo(0, 0); break;
     case 'psort': peopleSort = b.dataset.v; render(); break;
-    case 'era': era = b.dataset.v === 'pre' ? 'pre' : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
+    case 'era': eraTouched = true; era = b.dataset.v === 'pre' ? 'pre' : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
     case 'pfilter': sf = { w: '', c: '', e: '', r: '', s: '' }; sf[b.dataset.kind] = b.dataset.k; q = ''; navTo('search'); break;
-    case 'fclear': sf = { w: '', c: '', e: '', r: '', s: '' }; { const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); } break;
+    case 'fclear': sf = { w: '', c: '', e: '', r: '', s: '' }; refreshSearch(); if (sheetOpen) filterSheet(); break;
+    case 'fopen': filterSheet(); break;
+    case 'fdrop': sf[b.dataset.k] = ''; refreshSearch(); break;
+    case 'tipok': try { localStorage.setItem('rt-tip-rows', '1'); } catch (e) { } render(); break;
     case 'arcsheet': arcSheet(s, +b.dataset.a); break;
     case 'day': daySheet(b.dataset.d); break;
     case 'coversheet': coverSheet(s); break;
@@ -1296,7 +1319,7 @@ let qt;
 document.addEventListener('input', e => {
   if (e.target.id === 'q') { q = e.target.value; clearTimeout(qt); qt = setTimeout(() => { const r = $('results'); if (r) r.innerHTML = results(); }, 120); }
 });
-document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.filt !== undefined) { sf[e.target.dataset.filt] = e.target.value; const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); return; } if (e.target.id === 'imp' && e.target.files[0]) readImport(e.target.files[0]); if (e.target.dataset && e.target.dataset.cover && e.target.files[0]) pickCover(+e.target.dataset.cover, e.target.files[0]); });
+document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.filt !== undefined) { sf[e.target.dataset.filt] = e.target.value; refreshSearch(); if (sheetOpen) filterSheet(); return; } if (e.target.id === 'imp' && e.target.files[0]) readImport(e.target.files[0]); if (e.target.dataset && e.target.dataset.cover && e.target.files[0]) pickCover(+e.target.dataset.cover, e.target.files[0]); });
 window.addEventListener('hashchange', route);
 window.addEventListener('online', () => render());
 window.addEventListener('offline', () => render());
@@ -1358,9 +1381,6 @@ async function authSubmit(create) {
 }
 
 /* ================= data sources ================= */
-async function loadSeed() {
-  try { const s = await (await fetch('data/seed.json')).json(); for (const k in s) prog[+k.slice(1)] = { reads: { ...s[k].reads }, ratings: { ...s[k].ratings } }; } catch (e) { }
-}
 async function startFirebase() {
   const [A, Au, F] = await Promise.all([import(FB + 'firebase-app.js'), import(FB + 'firebase-auth.js'), import(FB + 'firebase-firestore.js')]);
   const fbApp = A.initializeApp(firebaseConfig);
@@ -1370,12 +1390,9 @@ async function startFirebase() {
   const auth = Au.getAuth(fbApp);
   try { await Au.setPersistence(auth, Au.indexedDBLocalPersistence); } catch (e) { }
   fb = { db, auth, doc: F.doc, setDoc: F.setDoc, deleteDoc: F.deleteDoc, deleteField: F.deleteField, collection: F.collection, onSnapshot: F.onSnapshot, signOut: Au.signOut, signInWithEmailAndPassword: Au.signInWithEmailAndPassword, createUserWithEmailAndPassword: Au.createUserWithEmailAndPassword };
-  mode = 'live';
-  let seededCheck = false, serverEmpty = false;
-  const maybeSeed = async () => { if (serverEmpty && canWrite && !seededCheck) { seededCheck = true; await importSeed(); } };
   const timer = setTimeout(() => { if (!synced) { synced = true; note = 'Still waiting on your saved progress. What you see may be out of date.'; render(); } }, 10000);
   F.onSnapshot(F.collection(db, 'progress'), { includeMetadataChanges: true }, async snap => {
-    let ch = !synced, covCh = false; synced = true;
+    const first = !synced; let ch = first, covCh = false; synced = true;
     if (!snap.metadata.fromCache) { clearTimeout(timer); if (note || !lastServer) ch = true; note = ''; lastServer = new Date(); }
     // Only the documents that really changed. Echoes of this device's own saves change nothing and don't redraw the screen.
     for (const c of snap.docChanges()) {
@@ -1391,22 +1408,15 @@ async function startFirebase() {
     }
     if (covCh) { saveCoverCache(); ch = true; }
     if (reconcileTwins()) ch = true;
-    if (!snap.metadata.fromCache) { serverEmpty = snap.empty; await maybeSeed(); }
+    if ((first || (!snap.metadata.fromCache && !followedServer)) && !eraTouched) { const e0 = era; followReading(); if (era !== e0) ch = true; }
+    if (!snap.metadata.fromCache) followedServer = true;
+    if (first && wantContinue) { wantContinue = false; route(); return; }
     migratePrivate();
     const cur = curChapter(); if (cat[cur.id] === undefined) loadCat(cur.id).then(() => render());
     if ((ch || view === 'settings') && !sheetOpen && document.activeElement?.id !== 'q') render();
   }, () => { synced = true; clearTimeout(timer); note = 'Your progress stopped syncing. Close and reopen the app to reconnect.'; render(); });
-  Au.onAuthStateChanged(fb.auth, u => { user = u; canWrite = !!u; if (u) startPrivate(); else stopPrivate(); render(); maybeSeed(); });
+  Au.onAuthStateChanged(fb.auth, u => { user = u; canWrite = !!u; if (u) startPrivate(); else stopPrivate(); render(); });
 }
-async function importSeed() {
-  let s; try { const r = await fetch('data/seed.json'); if (!r.ok) return; s = await r.json(); } catch (e) { return; }
-  for (const k in s) {
-    const sid = +k.slice(1); if (!Object.keys(s[k].reads).length && !Object.keys(s[k].ratings).length) continue;
-    prog[sid] = { reads: { ...s[k].reads }, ratings: { ...s[k].ratings } }; dirty[sid] = true; await flush(sid);
-  }
-  render(); toast('Imported your progress from the Google Sheet.');
-}
-
 /* ================= service worker updates ================= */
 let reg = null;
 const bootAt = Date.now();
@@ -1443,9 +1453,8 @@ if ('serviceWorker' in navigator) {
   chapters.forEach(c => chById[c.id] = c);
   for (const e of meta.events) for (const sid in e.issues) for (const n of e.issues[sid]) { const k = sid + ':' + n; if (!evIdx[k]) evIdx[k] = e.name; }
   loaded = true;
-  if (!firebaseConfig) { mode = 'preview'; await loadSeed(); reconcileTwins(); synced = true; }
   route();
   const cur = curChapter(); loadCat(cur.id).then(() => render());
-  if (firebaseConfig) { try { await startFirebase(); } catch (e) { synced = true; note = 'Couldn’t reach the sync service. Showing what’s saved on this device.'; render(); } }
+  { try { await startFirebase(); } catch (e) { synced = true; note = 'Couldn’t reach the sync service. Showing what’s saved on this device.'; render(); } }
   setTimeout(() => loadAll().then(() => { if (view === 'home' && !sheetOpen) render(); }), 1500);
 })();

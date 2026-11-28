@@ -8,12 +8,10 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
 - `data/chapters.json`: chapter list, years and summaries
 - `data/c100.json` to `data/c125.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
-- `data/seed.json`: progress copied from the old Google Sheet, imported once on first sign-in
 - `firestore.rules`: database rules to paste into the Firebase console
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
 - `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)
 - `art.js`: original chapter cover art, drawn as SVG
-- `tools/build_data.py`: rebuilds the data files from a Google Sheets export
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
 
@@ -33,4 +31,4 @@ Saves are merges: the app sends only the fields that changed, so two devices nev
 
 ## Updating
 
-Change files, bump `VERSION` in `sw.js` and `APP_VERSION` in `app.js`, then push to `main`. Installed copies pick up the update the next time they open.
+Change files, bump `VERSION` in `sw.js` and `APP_VERSION` in `app.js`, then push to `main`. Data-only changes (chapter files, recaps, writers) don't need a version bump. Installed copies pick up the update the next time they open.
