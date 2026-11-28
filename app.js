@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.1.0';
+const APP_VERSION = '3.2.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -48,7 +48,7 @@ let eraTouched = false, followedServer = false, wantContinue = false;
 function followReading() { if (chapters.some(c => readCount(c.id))) era = eraOf(planCur()); } // open on the era you last read in
 function planCur() { // the unfinished chapter you read from most recently, else the first unfinished one in plan order
   let best = null, bd = '';
-  for (const c of planOrder()) { if (readCount(c.id) >= c.total) continue; for (const d of Object.values(P(c.id).reads)) if (d && d > bd) { bd = d; best = c; } }
+  for (const c of planOrder()) { if (readCount(c.id) >= c.total) continue; for (const [n, d] of Object.entries(P(c.id).reads)) if (d && d > bd && !hid(c.id, n)) { bd = d; best = c; } }
   const L = planOrder(); return best || L.find(c => readCount(c.id) < c.total) || L[L.length - 1];
 }
 const eraSwitch = () => eraCh('pre').length ? `<div class="seg erasw" role="radiogroup" aria-label="Era">${ERAS.map(([k, l]) => `<button role="radio" aria-checked="${era === k}" class="${era === k ? 'on' : ''}" data-act="era" data-v="${k}">${l}</button>`).join('')}</div>` : '';
@@ -102,10 +102,15 @@ let lastUndo = null, popKey = '', filter = 'all', statTab = 'overview', q = '', 
 const chById = {}, evIdx = {};
 
 const P = sid => { const p = prog[sid] || (prog[sid] = { reads: {}, ratings: {} }); if (!p.notes) p.notes = {}; return p; };
-const readCount = sid => Object.keys(P(sid).reads).length;
+const readCount = sid => { const k = Object.keys(P(sid).reads); return HIDE_TWINS.has(+sid) ? k.filter(n => !TWP.has(sid + ':' + n)).length : k.length; };
 /* twins: the same issue listed in both eras (data/twins.json, Pre-Modern side -> Modern side).
    A twin pair shares one check mark, and stats count it once (on the Modern side). */
 const TWS = {}, TWP = new Set(); let twinPairs = 0;
+/* Pre-Modern chapters that leave out the issues they share with a Modern chapter. Kyle's call (Nov. 28, 2026):
+   he had already read them in the Prologue and Planet X, so Maximum Security and Kang Dynasty skip them.
+   Check marks still mirror between the two listings, so taking a chapter off this list brings its issues back as they were. */
+const HIDE_TWINS = new Set([213, 214]);
+const hid = (sid, n) => HIDE_TWINS.has(+sid) && TWP.has(sid + ':' + n);
 function setTwins(j) {
   for (const s in j) for (const n in j[s]) { const [os, on] = j[s][n], a = +s, b = +n;
     (TWS[a] = TWS[a] || []).push([b, os, on]); (TWS[os] = TWS[os] || []).push([on, a, b]); TWP.add(a + ':' + b); twinPairs++; }
@@ -125,11 +130,11 @@ function reconcileTwins() { // after a sync: an issue checked on either side cou
 }
 const guideTotal = () => eraCh().reduce((a, c) => a + c.total, 0);
 const eraRead = () => eraCh().reduce((a, c) => a + readCount(c.id), 0);
-const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0) - [...TWP].filter(k => { const [a, b] = k.split(':'); return P(+a).reads[b] !== undefined; }).length;
+const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0) - [...TWP].filter(k => { const [a, b] = k.split(':'); return !HIDE_TWINS.has(+a) && P(+a).reads[b] !== undefined; }).length;
 const isRead = (sid, n) => P(sid).reads[n] !== undefined;
 function allDays() { const m = {}; for (const sid in prog) for (const k in prog[sid].reads) { if (TWP.has(sid + ':' + k)) continue; const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } return m; }
 function curChapter(e = era) { const L = eraCh(e); return L.find(c => readCount(c.id) > 0 && readCount(c.id) < c.total) || L.find(c => readCount(c.id) < c.total) || L[L.length - 1]; }
-const issues = sid => (cat[sid] || []).filter(r => r[0] === 'i');
+const issues = sid => (cat[sid] || []).filter(r => r[0] === 'i' && !hid(sid, r[1]));
 const charName = id => (meta && id !== '' && id != null) ? meta.characters[id] || '' : '';
 const writerNames = ids => (meta && ids) ? ids.map(i => meta.writers[i]).filter(Boolean) : [];
 function nextUp(sid) {
@@ -153,10 +158,18 @@ function groups(sid) {
       if (g && g.a && nm && g.a[2] === nm) { g.items.push(['s', row]); continue; }
       if (g && g.a && !nm && !row[3]) { g.items.push(['s', row]); continue; }
       g = { a: row, ai: nm ? first[nm] : ai, items: [], gi: out.length }; out.push(g);
-    } else { if (!g) { g = { a: null, ai: -1, items: [], gi: out.length }; out.push(g); } g.items.push(row); }
+    } else {
+      if (row[0] === 'i' && hid(sid, row[1])) { if (g) g.hid = true; continue; } // left out of this chapter; the arc number above still counts, so ratings and recaps keep their places
+      if (!g) { g = { a: null, ai: -1, items: [], gi: out.length }; out.push(g); } g.items.push(row); }
+  }
+  for (const x of out) if (x.hid) { // drop a series line (and its notes) once every issue under it has been left out
+    const keep = []; let seg = [], sub = false;
+    const close = () => { if (!sub || seg.some(r => r[0] === 'i')) keep.push(...seg); seg = []; };
+    for (const r of x.items) { if (r[0] === 's') { close(); sub = true; } seg.push(r); }
+    close(); x.items = keep;
   }
   for (const x of out) x.iss = x.items.filter(r => r[0] === 'i');
-  return groupMemo[sid] = out;
+  return groupMemo[sid] = out.filter(x => !(x.hid && !x.iss.length));
 }
 /* All arcs of a chapter keyed by rating key, with every issue that shares the key. */
 const arcMemo = {};
@@ -598,7 +611,7 @@ function arcHtml(sid, g, nx) {
       const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(', ');
       const k = sid + ':' + x[1];
       return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
         <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
@@ -711,7 +724,7 @@ function recentPace(m) {
 function chapterForecast(m, list = eraCh()) { // projected finish date for every unfinished chapter, in order
   const { pace } = recentPace(m); if (!(pace > 0)) return [];
   let left = 0; const out = [], seen = new Set(list.map(c => c.id));
-  for (const c of list) { let l = c.total - readCount(c.id); if (!isPre(c)) l -= (TWS[c.id] || []).filter(([n, os]) => seen.has(os) && P(c.id).reads[n] === undefined).length; if (l <= 0) continue; left += l; out.push({ c, left: l, date: iso(addDays(new Date(), Math.ceil(left / pace))) }); }
+  for (const c of list) { let l = c.total - readCount(c.id); if (!isPre(c)) l -= (TWS[c.id] || []).filter(([n, os]) => seen.has(os) && !HIDE_TWINS.has(os) && P(c.id).reads[n] === undefined).length; if (l <= 0) continue; left += l; out.push({ c, left: l, date: iso(addDays(new Date(), Math.ceil(left / pace))) }); }
   return out;
 }
 const shortDate = d => { const x = parse(d); return APM[x.getMonth()] + ' ' + x.getDate() + (x.getFullYear() !== new Date().getFullYear() ? ', ' + x.getFullYear() : ''); };
@@ -854,7 +867,7 @@ function heatmap(m) {
 }
 function daySheet(d) {
   const list = [];
-  for (const sid in prog) for (const n in prog[sid].reads) if (prog[sid].reads[n] === d) {
+  for (const sid in prog) for (const n in prog[sid].reads) if (prog[sid].reads[n] === d && !TWP.has(sid + ':' + n)) {
     const r = cat[sid] && issues(sid).find(x => x[1] === +n), c = chById[sid];
     list.push({ sid: +sid, n: +n, t: r ? r[2] : 'Issue #' + n, c: c ? chAbbr(c) : '' });
   }
@@ -1451,6 +1464,7 @@ if ('serviceWorker' in navigator) {
     fetch('data/recaps.json').then(r => r.ok ? r.json() : {}).then(j => { recaps = j || {}; render(); }).catch(() => { });
   } catch (e) { app.innerHTML = '<p class="status">Couldn’t load the chapter list. Check your connection.</p>'; return; }
   chapters.forEach(c => chById[c.id] = c);
+  for (const sid of HIDE_TWINS) if (chById[sid]) { const k = (TWS[sid] || []).length; chById[sid].total -= k; twinPairs -= k; } // those issues now live in one chapter only
   for (const e of meta.events) for (const sid in e.issues) for (const n of e.issues[sid]) { const k = sid + ':' + n; if (!evIdx[k]) evIdx[k] = e.name; }
   loaded = true;
   route();
