@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '2.10.0';
+const APP_VERSION = '3.0.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -71,8 +71,20 @@ const I = {
   star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  fold: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l5 5 5-5M7 9l5-5 5 5"/></svg>',
   mark: '<svg viewBox="0 0 32 32" fill="none"><rect x="5" y="5" width="9" height="9" rx="1.5" fill="#fff"/><rect x="18" y="5" width="9" height="9" rx="1.5" fill="#fff"/><rect x="5" y="18" width="9" height="9" rx="1.5" fill="#fff"/><path d="M18.5 22.5l3 3 5.5-6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
+/* The Longbox mark: a white longbox with issues standing in it and the next one pulled up. n = 6 for the full icon. */
+function logo(k, n = 3) {
+  const cols = n === 6 ? ['#B36BFF', '#FF8A3D', '#3DDC84', '#FF3B4E', '#FFC83D', '#4F8BFF'] : ['#B36BFF', '#FF3B4E', '#4F8BFF'], st = 30 / (cols.length - 1);
+  return `<svg class="lg" width="${k}" height="${k}" viewBox="0 0 100 100" aria-hidden="true">${cols.map((c, j) => { const i = cols.length - 1 - j, up = c === '#FF3B4E' ? 14 : 0; return `<rect class="lg-i" x="${14 + st * i}" y="${37 - st * 2 / 3 * i - up}" width="42" height="${18 + up}" rx="1.5" fill="${c}"/>`; }).join('')}<path class="lg-s" d="M56 48 90 25.3V67.3L56 90Z"/><rect class="lg-b" x="12" y="48" width="46" height="42" rx="3"/><rect class="lg-h" x="25" y="62" width="20" height="8" rx="4"/></svg>`;
+}
+/* "Amazing Spider-Man (1999) #52" -> series, volume year and issue number, so the number can be set big on its own. */
+function splitIssue(t) { const m = /^(.*?)(?:\s*\((\d{4})\))?\s+#(.+)$/.exec(t || ''); return m ? { series: m[1], year: m[2] || '', num: '#' + m[3] } : { series: t || '', year: '', num: '' }; }
+/* Issue title with the volume year and number kept together, so a wrapped line never strands a lone number. */
+function titleHtml(t) { const si = splitIssue(t); return si.num ? `${esc(si.series)} <span class="nb">${si.year ? '(' + si.year + ') ' : ''}${esc(si.num)}</span>` : esc(t); }
+const numCls = n => n.length > 5 ? ' xlong' : n.length > 3 ? ' long' : '';
 const STAR = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z';
 const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect width="12" height="24"/></clipPath></defs><path class="bg" d="${STAR}"/>${fill === 1 ? `<path class="fg" d="${STAR}"/>` : fill === .5 ? `<path class="fg" d="${STAR}" clip-path="url(#h)"/>` : ''}</svg>`;
 
@@ -482,72 +494,69 @@ function coverTile(c, cur) {
   return `<button class="cv cover${c === cur ? ' cur' : ''}" style="${coverStyle(c)}" data-act="nav" data-h="ch-${c.id}" aria-label="${esc(chLabel(c))}, ${fmt(r)} of ${fmt(c.total)} read">${coverArt(c)}
     ${done ? '<span class="badge">Done</span>' : c === cur ? '<span class="badge">Reading</span>' : ''}
     <span class="num">${c.num || 'P'}</span>
-    <span><span class="lab">${c.num ? chNo(c) + ' · ' : ''}${esc(c.years)}</span><span class="nm" style="display:block">${esc(c.name)}</span>
-    <span class="meter" style="display:block"><i style="width:${p}%"></i></span><span class="pc"><span>${done ? 'Complete' : fmt(r) + ' / ' + fmt(c.total)}</span><span>${p >= 99.95 || p === 0 ? Math.round(p) : p.toFixed(1)}%</span></span></span></button>`;
+    <span class="cvb"><span class="lab">${esc(c.years)}</span><span class="nm">${esc(c.name)}</span>
+    <span class="meter" style="display:block"><i style="width:${p}%"></i></span><span class="pc"><span>${done ? 'Complete' : r ? fmt(r) + ' of ' + fmt(c.total) : fmt(c.total) + ' issues'}</span><span>${p >= 99.95 || p === 0 ? Math.round(p) : p.toFixed(1)}%</span></span></span></button>`;
 }
-function appbar(title, sub) {
-  return `<header class="appbar"><div class="brand"><span class="mark" aria-hidden="true">${I.mark}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></div>
-  <button class="ibtn" data-act="nav" data-h="settings" aria-label="Settings">${I.gear}</button></header>`;
+function appbar(title, sub, isHome) {
+  return `<header class="appbar${isHome ? ' home' : ''}">${isHome ? `<div class="brand">${logo(34)}<b>Longbox</b></div>${eraSwitch()}` : `<div class="ptitle"><h1>${esc(title)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`}
+  <button class="ibtn ${isHome ? 'glass' : 'plain'}" data-act="nav" data-h="settings" aria-label="Settings">${I.gear}</button></header>`;
 }
 
 /* ================= HOME ================= */
 function home() {
-  const m = allDays(), t = today(), tot = totalRead(), guide = guideTotal(), etot = eraRead();
+  const m = allDays(), guide = guideTotal(), etot = eraRead();
   const cur = curChapter(), ready = !!cat[cur.id], nx = ready ? nextUp(cur.id) : null;
+  const cpct = Math.round(readCount(cur.id) / cur.total * 100);
   let hero;
-  if (!ready) hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur, 'wide')}<div class="eyebrow"><span>${esc(chLabel(cur))}</span></div><h1>${cat[cur.id] === null ? 'Couldn’t load this chapter' : 'Loading…'}</h1></section>`;
-  else if (!nx) hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur, 'wide')}<div class="eyebrow"><span>${esc(chLabel(cur))}</span></div><h1>All caught up</h1><p class="arcline">Every issue in the guide is checked off.</p></section>`;
+  if (!ready || !nx) hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur)}<div class="htop"><span class="pill glass">${esc(chLabel(cur))}</span></div>
+    <div class="hpanel glass plain"><h1>${!ready ? (cat[cur.id] === null ? 'Couldn’t load this chapter' : 'Loading…') : 'All caught up'}</h1>${ready ? '<p>Every issue in the guide is checked off.</p>' : ''}</div></section>`;
   else {
     const g = arcOfIssue(cur.id, nx[1]), list = g ? g.iss : [nx], pos = list.findIndex(r => r[1] === nx[1]);
-    const rdc = list.filter(r => isRead(cur.id, r[1])).length;
-    const who = [charName(nx[5]), writerNames(nx[6])[0]].filter(Boolean).join(' · ');
-    hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur, 'wide')}
-      <div class="eyebrow"><span>Up next · ${esc(chLabel(cur))}</span><span>${fmt(readCount(cur.id))} / ${fmt(cur.total)}</span></div>
-      <h1>${esc(nx[2])}</h1>
-      <p class="arcline">${g && g.a ? esc(g.a[2] || g.a[1]) : ''}${who ? ' <span style="opacity:.75">· ' + esc(who) + '</span>' : ''}</p>
-      ${list.length > 1 ? (list.length <= 24 ? `<div class="arcbar">${list.map(r => `<i class="${isRead(cur.id, r[1]) ? 'on' : ''}"></i>`).join('')}</div>`
-        : `<div class="meter" style="margin:14px 0 4px;background:rgba(255,255,255,.28)"><i style="width:${rdc / list.length * 100}%;background:#fff"></i></div>`)
-        + `<div class="arcmeta">Issue ${pos + 1} of ${list.length} in this arc</div>` : ''}
-      <div class="acts"><button class="btn prim" data-act="read" data-s="${cur.id}" data-n="${nx[1]}">${I.checkDark}Mark as read</button>${(() => { const u = viewUrl(seriesOf(cur.id)[nx[1]]); return u ? `<a class="btn ghost" href="${esc(u)}" target="_blank" rel="noopener">${I.book}Read</a>` : ''; })()}<button class="btn ghost" data-act="nav" data-h="ch-${cur.id}/${nx[1]}">Open</button></div>
-    </section>`;
+    const rdc = list.filter(r => isRead(cur.id, r[1])).length, si = splitIssue(nx[2]);
+    const arcN = g && g.a && g.a[2] ? g.a[2] : '', by = [si.year ? si.year + ' series' : '', writerNames(nx[6])[0]].filter(Boolean).join(', ');
+    const u = viewUrl(seriesOf(cur.id)[nx[1]]);
+    hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur)}
+      <div class="htop"><span class="pill solid"><i></i>Up next</span><button class="pill glass" data-act="nav" data-h="ch-${cur.id}/${nx[1]}">${esc(cur.name)}, ${cpct}%</button></div>
+      <div class="hpanel glass">
+        <div class="hrow"><div class="htitle"><h1>${esc(si.series)}</h1>${arcN || by ? `<p>${esc(arcN)}${arcN && by ? '<br>' : ''}${esc(by)}</p>` : ''}</div>${si.num ? `<div class="hnum${numCls(si.num)}">${esc(si.num)}</div>` : ''}</div>
+        ${list.length > 1 ? `<div class="hprog">${list.length <= 24 ? `<div class="arcbar">${list.map(r => `<i class="${isRead(cur.id, r[1]) ? 'on' : r[1] === nx[1] ? 'nx' : ''}"></i>`).join('')}</div>` : `<div class="meter"><i style="width:${rdc / list.length * 100}%"></i></div>`}<span>${pos + 1} of ${list.length}</span></div>` : ''}
+        <div class="acts"><button class="btn prim" data-act="read" data-s="${cur.id}" data-n="${nx[1]}">${I.checkDark}Mark as read</button>${u ? `<a class="btn sq" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Read in the Marvel Comics app">${I.book}</a>` : ''}</div>
+      </div></section>`;
   }
-  // queue: next five unread after the hero issue, in guide order
+  // coming up: the next eight unread after the hero issue, in guide order
   let qh = '';
   if (nx) {
     const list = issues(cur.id), i0 = list.findIndex(r => r[1] === nx[1]), rd = P(cur.id).reads, nxt = [];
-    for (let i = i0 + 1; i < list.length && nxt.length < 5; i++) if (rd[list[i][1]] === undefined) nxt.push(list[i]);
-    if (nxt.length) qh = `<div class="sec"><h2>Coming up</h2><button data-act="nav" data-h="ch-${cur.id}/${nx[1]}">See chapter</button></div><div class="queue">${nxt.map(r => {
-      const g = arcOfIssue(cur.id, r[1]);
-      return `<div class="qi"><span class="no">${r[1]}</span><button class="qb" data-act="nav" data-h="ch-${cur.id}/${r[1]}"><b>${esc(r[2])}</b><small>${g && g.a ? esc(g.a[2] || g.a[1]) : ''}</small></button><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
+    for (let i = i0 + 1; i < list.length && nxt.length < 8; i++) if (rd[list[i][1]] === undefined) nxt.push(list[i]);
+    if (nxt.length) qh = `<div class="sec"><h2>Coming up</h2><button data-act="nav" data-h="ch-${cur.id}/${nx[1]}">See chapter</button></div><div class="rail">${nxt.map(r => {
+      const g = arcOfIssue(cur.id, r[1]), si = splitIssue(r[2]);
+      return `<div class="it" style="--h:${charHue(r[5]) || cur.colors[1]}"><button class="itb" data-act="nav" data-h="ch-${cur.id}/${r[1]}"><span class="its">${esc(si.series)}</span><span><span class="itn${numCls(si.num)}">${esc(si.num)}</span><span class="ita">${esc(g && g.a && g.a[2] ? g.a[2] : si.year ? si.year + ' series' : '')}</span></span></button><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
     }).join('')}</div>`;
   }
   // this week, Monday to Sunday
   const mon = monday(new Date()), wk = [];
   for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); wk.push([k, m[k] || 0]); }
-  const wmax = Math.max(1, ...wk.map(x => x[1])), wsum = wk.reduce((a, x) => a + x[1], 0);
-  let last7 = 0; for (let i = 0; i < 7; i++) last7 += m[iso(addDays(new Date(), -i))] || 0;
-  return `${appbar('Read-Through', (era === 'pre' ? 'Pre-Modern' : 'Modern-era') + ' Marvel · Continuity Guide order')}
-  ${banner()}${eraSwitch()}${hero}
-  ${goalCard(m)}
-  ${(() => { const u = allLoaded ? unratedArcs().length : 0; return u ? `<button class="nudge" data-act="unratednav">${I.star}<span><b>${plural(u, 'finished arc')}</b> ${u === 1 ? 'needs' : 'need'} a rating</span><em>Rate</em></button>` : ''; })()}
-  <div class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-    <div class="fig"><b>${fmt(tot)}</b><span>issues read</span></div>
-    <div class="fig"><b>${fmt(wsum)}</b><span>this week</span></div>
-    <div class="fig"><b>${(last7 / 7).toFixed(1)}</b><span>7-day average</span></div>
+  const wsum = wk.reduce((a, x) => a + x[1], 0), goal = +appSettings.goal || 0, s = streakFrom(m);
+  let last7 = 0, hit = 0; for (let i = 0; i < 7; i++) { const v = m[iso(addDays(new Date(), -i))] || 0; last7 += v; if (goal && v >= goal) hit++; }
+  const ep = etot / guide * 100, u = allLoaded ? unratedArcs().length : 0, f = chapterForecast(m)[0];
+  return `<div class="amb" style="--c:${cur.colors[1]}"></div>${appbar('', '', true)}
+  ${banner()}${hero}
+  <div class="bento">${goalCard(m, wk, wsum)}
+    <div class="tile streak"><span class="flame">${I.flame}</span><div><b>${fmt(s)}</b><span class="lbl">day streak</span>${goal ? `<small>Goal met ${hit} of the last 7 days</small>` : ''}</div></div>
+    <button class="tile era" data-act="nav" data-h="stats"><span class="trow"><span>${era === 'pre' ? 'Pre-Modern era' : 'Modern era'}</span><span>${(last7 / 7).toFixed(1)} a day</span></span><span><b>${ep.toFixed(1)}%</b><span class="meter" style="display:block"><i style="width:${Math.min(100, ep)}%"></i></span><small>${fmt(etot)} of ${fmt(guide)} issues</small></span></button>
+    ${u ? `<button class="nudge" data-act="unratednav">${I.star}<span>${plural(u, 'finished arc')} to rate</span>${I.chev}</button>` : ''}
   </div>
-  <div class="guide"><div class="top"><span>Through the ${era === 'pre' ? 'Pre-Modern era' : 'Modern era'}</span><span><b>${(etot / guide * 100).toFixed(1)}%</b> of ${fmt(guide)}</span></div><div class="meter"><i style="width:${Math.min(100, etot / guide * 100)}%"></i></div></div>
+  ${f ? `<p class="fc">At your pace, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
   ${timeline(false)}
   ${qh}
-  <div class="sec"><h2>This week</h2><button data-act="nav" data-h="stats">${plural(wsum, 'issue')} · All stats</button></div>
-  <div class="week" role="img" aria-label="Issues read each day this week">${wk.map(([k, v], i) => `<div class="${k === t ? 't' : ''}"><strong>${v || ''}</strong><span class="b"><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(6, v / wmax * 100) : 3}%"></i></span><span>${DOW[i].slice(0, 1)}</span></div>`).join('')}</div>
-  <div class="sec"><h2>Chapters</h2><button data-act="nav" data-h="chapters">See all</button></div>
+  <div class="sec"><h2>Chapters</h2><button data-act="nav" data-h="chapters">See all ${eraCh().length}</button></div>
   <div class="rail" id="rail">${eraCh().map(c => coverTile(c, cur)).join('')}</div>`;
 }
 
 /* ================= CHAPTERS ================= */
 function chaptersView() {
   const cur = curChapter(), L = eraCh(), done = L.filter(c => readCount(c.id) >= c.total).length;
-  return `${appbar('Chapters', `${era === 'pre' ? 'Pre-Modern' : 'Modern'} · ${done} of ${L.length} finished`)}${banner()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
+  return `${appbar('Chapters', `${done} of ${L.length} finished`)}${banner()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
 }
 
 /* ================= CHAPTER DETAIL ================= */
@@ -566,22 +575,22 @@ function arcHtml(sid, g, nx) {
       const tags = [...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
       hd = `${A.event ? `<div class="evbar"><span>Event</span>${esc(A.event)}</div>` : ''}<div class="ah"><div class="t${done ? ' done-t' : ''}">${esc(g.a[2] || g.a[1])}</div>
         <div class="hbtns">${readBtn(readLink(sid, iss, g.a))}<button class="more" data-act="arcsheet" data-s="${sid}" data-a="${g.ai}" aria-label="Arc options">${I.dots}</button></div>
-        <span class="s">${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ' · ' : ''}${esc(pubRange(g.a[3]))}</span>
+        <span class="s">${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
         ${(() => { const rc = recaps[sid] && recaps[sid][g.ai], nt = P(sid).notes[g.ai]; if (!done && !nt) return ''; return (done ? (rc ? `<p class="recap"><span>Recap</span>${esc(rc)}</p>` : `<p class="recap pending"><span>Recap</span>Still being researched. It will show up here once it's verified.</p>`) : '') + (nt ? `<button class="mynote" data-act="note" data-s="${sid}" data-a="${g.ai}"><span>Your note</span>${esc(nt)}</button>` : ''); })()}
         <div class="arow"><div class="stars" role="group" aria-label="Rate this arc">${[1, 2, 3, 4, 5].map(k => `<button aria-label="${k} star${k > 1 ? 's' : ''}" data-act="rate" data-s="${sid}" data-a="${g.ai}" data-k="${k}">${starSvg(v >= k ? 1 : v === k - .5 ? .5 : 0)}</button>`).join('')}</div>
-        <button class="fold" data-act="fold" data-k="${key}" aria-expanded="${isOpen}">${isOpen ? 'Hide issues' : `${fmt(rdn)} / ${plural(iss.length, 'issue')}`}</button></div></div>`;
+        <button class="fold" data-act="fold" data-k="${key}" aria-expanded="${isOpen}">${isOpen ? 'Hide issues' : `${fmt(rdn)} of ${fmt(iss.length)} read`}</button></div></div>`;
     }
     const pth = pathInfo(g); let curS = g.a ? seriesName(g.a[1]) : '';
     const items = isOpen ? (pth ? `<div class="pkey">${pth.names.map(n => `<span style="--sc:${pth.color[n]}">${esc(n)}</span>`).join('')}</div>` : '') + g.items.map(x => {
-      if (x[0] === 's') { curS = seriesName(x[1][1]); if (pth) return ''; return `<p class="sub">${esc(x[1][1])}${x[1][3] ? ' · ' + esc(pubRange(x[1][3])) : ''}</p>`; }
+      if (x[0] === 's') { curS = seriesName(x[1][1]); if (pth) return ''; return `<p class="sub">${esc(x[1][1])}${x[1][3] ? ', ' + esc(pubRange(x[1][3])) : ''}</p>`; }
       if (x[0] === 'n') return `<p class="note">${esc(x[1])}</p>`;
       const on = rd[x[1]] !== undefined, isNx = nx && x[1] === nx[1];
       if (filter === 'unread' && on) return '';
-      const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(' · ');
+      const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(', ');
       const k = sid + ':' + x[1];
       return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${esc(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
         <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
@@ -591,7 +600,7 @@ function arcHtml(sid, g, nx) {
 function patchChapter(sid, test) {
   if (view !== sid || filter !== 'all' || !cat[sid] || !synced) return false;
   const c = chById[sid], r = readCount(sid), nx = nextUp(sid);
-  if (r >= c.total || !app.querySelector('[data-act=jump]')) return false;
+  if (r >= c.total) return false;
   const hit = groups(sid).filter(g => test(g, nx));
   if (hit.some(g => !$('g' + g.gi))) return false;
   const foc = document.activeElement && document.activeElement.id;
@@ -600,19 +609,24 @@ function patchChapter(sid, test) {
   if (pr) pr.innerHTML = `<span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span>`;
   if (mt) mt.style.width = p + '%';
   if (foc && $(foc)) $(foc).focus({ preventScroll: true });
-  popKey = ''; sticky(); return true;
+  popKey = ''; sticky(); nextBar(); return true;
+}
+/* The bar floating above the nav on a chapter page: what's next, and a button to check it off from anywhere. */
+function nextBar() {
+  const host = $('nextHost'); if (!host) return;
+  const nx = typeof view === 'number' && synced && cat[view] ? nextUp(view) : null;
+  host.innerHTML = nx ? `<div class="nextbar glass"><button class="nbt" data-act="jump" aria-label="Jump to ${esc(nx[2])}"><small>Next up</small><b>${titleHtml(nx[2])}</b></button><button class="btn" data-act="read" data-s="${view}" data-n="${nx[1]}">${I.checkDark}Read</button></div>` : '';
+  document.body.classList.toggle('hasnext', !!nx);
 }
 function chapterView(sid, focus) {
   const c = chById[sid]; if (!c) return home();
   const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
-  const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c, 'wide')}
-    <button class="back" data-act="nav" data-h="chapters">${I.back}Chapters</button>
-    <div class="k">${chNo(c)} · ${esc(c.years)}</div>
-    <h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
-    <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div>
-    <div class="acts">${r < c.total ? `<button class="btn prim" style="flex:0 1 auto" data-act="jump">${I.down}Jump to next issue</button>` : ''}<a class="btn ghost" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener">${I.ext}Guide page</a>${canWrite || mode === 'preview' ? `<button class="btn ghost" data-act="coversheet" data-s="${sid}">${I.photo}Cover</button>` : ''}</div>
+  const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c)}
+    <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite || mode === 'preview' ? `<button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
+    <div class="cbody"><div class="k">${chNo(c)}, ${esc(c.years)}</div><h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
+    <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div></div>
   </header>`;
-  const chips = `<div class="chips" role="tablist"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread">Unread only</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated">Needs rating</button><button class="chip" data-act="foldall" data-s="${sid}">Collapse finished</button></div>`;
+  const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated" aria-pressed="${filter === 'unrated'}">To rate</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
   if (rows === undefined) return head + banner() + '<p class="status">Loading issues…</p>';
   if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
   const nx = nextUp(sid);
@@ -833,7 +847,7 @@ function daySheet(d) {
     <button class="opt" data-act="closesheet">Close</button>`);
   if (list.some(x => !cat[x.sid])) loadAll().then(() => { if (sheetOpen) daySheet(d); });
 }
-function arcLine(a) { return `<button class="kv" style="width:100%;text-align:left" data-act="nav" data-h="ch-${a.sid}/${a.iss[0] ? a.iss[0][1] : ''}"><span>${esc(a.name)}<br><small style="color:var(--dim)">${chAbbr(a.ch)} · ${plural(a.iss.length, 'issue')}</small></span><span style="color:var(--gold);white-space:nowrap">${a.v ? starTxt(a.v) : 'Rate'}</span></button>`; }
+function arcLine(a) { return `<button class="kv" style="width:100%;text-align:left" data-act="nav" data-h="ch-${a.sid}/${a.iss[0] ? a.iss[0][1] : ''}"><span>${esc(a.name)}<br><small style="color:var(--dim)">${chAbbr(a.ch)} · ${plural(a.iss.length, 'issue')}</small></span><span style="color:var(--gold);white-space:nowrap;flex:none">${a.v ? starTxt(a.v) : 'Rate'}</span></button>`; }
 
 function statsView() {
   const S = computeStats();
@@ -883,7 +897,7 @@ function statsView() {
     <section class="panel"><h3>By weekday</h3><div class="rows">${S.dow.map((v, i) => hbar(DOW[i], v, dmax)).join('')}</div></section>`;
   } else if (statTab === 'ratings') {
     const smax = Math.max(1, ...S.spread.map(x => x[1]));
-    body = `<div class="figs" style="margin-bottom:10px;grid-template-columns:repeat(3,minmax(0,1fr))">
+    body = `<div class="figs three" style="margin-bottom:10px">
       <div class="fig"><b>${S.rated.length}</b><span>arcs rated</span></div>
       <div class="fig"><b>${S.avgRating ? S.avgRating.toFixed(2) : '—'}</b><span>average stars</span></div>
       <div class="fig"><b>${S.unrated.length}</b><span>finished, not rated</span></div></div>
@@ -927,7 +941,7 @@ function settingsView() {
         <p class="err" role="alert">${esc(authErr)}</p>
         <div class="row"><button class="btn red" type="submit">Sign in</button><button class="btn line" type="button" data-act="signup">Create account</button></div></form>`;
   const sync = mode === 'preview' ? 'Preview' : !navigator.onLine ? 'Offline, changes save when you reconnect' : pending() ? plural(pending(), 'change') + ' saving' : lastServer ? 'Up to date' : 'Connecting';
-  return `<header class="appbar"><button class="back ibtn" data-act="back" aria-label="Back">${I.back}</button><div class="brand" style="flex:1"><b>Settings</b></div></header>
+  return `<header class="appbar"><button class="ibtn plain" data-act="back" aria-label="Back">${I.back}</button><div class="ptitle"><h1>Settings</h1></div></header>
   ${banner()}
   <section class="panel"><h3>Account</h3>${acct}</section>
   <section class="panel"><h3>Daily goal</h3>${kv('Issues per day', fmt(+appSettings.goal || 0))}<div class="row" style="margin-top:12px"><button class="btn line" data-act="goalset">Change goal</button></div></section>
@@ -1041,15 +1055,13 @@ function unratedArcs() {
   return out.sort((x, y) => (x.fin < y.fin ? 1 : x.fin > y.fin ? -1 : 0));
 }
 /* ================= goal card ================= */
-function goalCard(m) {
-  const goal = +appSettings.goal || 0, t = m[today()] || 0, s = streakFrom(m);
-  let hit = 0; for (let i = 0; i < 7; i++) if ((m[iso(addDays(new Date(), -i))] || 0) >= goal) hit++;
-  const pct = goal ? Math.min(1, t / goal) : 0, R = 34, C = 2 * Math.PI * R;
-  return `<section class="goalc${goal && t >= goal ? ' met' : ''}">
-    <button class="ring" data-act="goalset" aria-label="Today ${t} of ${goal} issues. Change goal"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${R}" class="rb"/><circle cx="42" cy="42" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><span><b>${t}</b><small>of ${goal}</small></span></button>
-    <div class="gt"><b>${goal && t >= goal ? 'Goal hit' : goal ? fmt(Math.max(0, goal - t)) + ' to go today' : 'No daily goal set'}</b>
-      <span class="fl">${I.flame}<b>${s}</b> day streak</span>
-      <span>Goal met ${hit} of the last 7 days</span>${(() => { const f = chapterForecast(m)[0]; return f ? `<span class="fc">At your pace, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}</span>` : ''; })()}</div>
+function goalCard(m, wk, wsum) {
+  const goal = +appSettings.goal || 0, td = today(), t = m[td] || 0;
+  const pct = goal ? Math.min(1, t / goal) : 0, R = 38, C = 2 * Math.PI * R, wmax = Math.max(1, ...wk.map(x => x[1]));
+  return `<section class="tile today${goal && t >= goal ? ' met' : ''}">
+    <button class="ring" data-act="goalset" aria-label="Today ${t} of ${goal} issues. Change goal"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" class="rb"/><circle cx="46" cy="46" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><span><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></button>
+    <div class="tbody"><div class="thead"><b>${goal && t >= goal ? 'Goal hit' : goal ? fmt(goal - t) + ' to go today' : 'No daily goal set'}</b><button data-act="nav" data-h="stats">${fmt(wsum)} this week</button></div>
+    <div class="week" role="img" aria-label="Issues read each day this week">${wk.map(([k, v], i) => `<div class="${k === td ? 't' : ''}"><strong>${v || ''}</strong><span class="b"><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(12, v / wmax * 100) : 12}%"></i></span><span class="d">${DOW[i].slice(0, 1)}</span></div>`).join('')}</div></div>
   </section>`;
 }
 function goalSheet() {
@@ -1096,7 +1108,7 @@ function wrappedView() {
   const W = monthStats(wrapMonth), c = W.mainCh, diff = W.tot - W.prev;
   return `<div class="tabs2">${months.map(k => `<button class="chip${k === wrapMonth ? ' on' : ''}" data-act="wrapm" data-m="${k}">${monthName(k)}</button>`).join('')}</div>
   <section class="wrap cover" id="wrapcard" style="${coverStyle(c)}">${coverArt(c)}
-    <div class="wi"><span class="k">Read-Through Wrapped</span><h2>${monthName(wrapMonth)}</h2>
+    <div class="wi"><span class="k">Longbox Wrapped</span><h2>${monthName(wrapMonth)}</h2>
     <div class="big"><b>${fmt(W.tot)}</b><span>issues read${W.prev ? ` · ${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last month` : ''}</span></div>
     <div class="wg">
       <div><b>${W.readingDays}</b><span>reading days</span></div>
@@ -1122,19 +1134,19 @@ async function saveWrapped() {
   } catch (e) { }
   const sh = x.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(0,0,0,.15)'); sh.addColorStop(.45, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,.88)'); x.fillStyle = sh; x.fillRect(0, 0, w, h);
   x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
-  x.font = '600 34px Inter, sans-serif'; x.globalAlpha = .85; x.fillText('READ-THROUGH WRAPPED', 80, 120); x.globalAlpha = 1;
-  x.font = 'italic 800 110px "Barlow Condensed", sans-serif'; x.fillText(monthName(wrapMonth), 80, 230);
-  x.font = '800 300px "Barlow Condensed", sans-serif'; x.fillText(fmt(W.tot), 72, 540);
-  x.font = '500 40px Inter, sans-serif'; x.globalAlpha = .9; x.fillText('issues read', 84, 600); x.globalAlpha = 1;
+  x.font = '600 34px "Instrument Sans", sans-serif'; x.globalAlpha = .85; x.fillText('LONGBOX WRAPPED', 80, 120); x.globalAlpha = 1;
+  x.font = '800 104px "Bricolage Grotesque", sans-serif'; x.fillText(monthName(wrapMonth), 80, 230);
+  x.font = '800 300px "Bricolage Grotesque", sans-serif'; x.fillText(fmt(W.tot), 72, 540);
+  x.font = '500 40px "Instrument Sans", sans-serif'; x.globalAlpha = .9; x.fillText('issues read', 84, 600); x.globalAlpha = 1;
   const cells = [[W.readingDays, 'reading days'], [W.longest, 'longest streak'], [W.best ? W.best[1] : 0, 'best day'], [W.arcsFin, 'arcs finished']];
-  cells.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 720 + Math.floor(i / 2) * 150; x.font = '800 96px "Barlow Condensed", sans-serif'; x.fillText(String(v), cx, cy); x.font = '500 32px Inter, sans-serif'; x.globalAlpha = .85; x.fillText(l, cx, cy + 44); x.globalAlpha = 1; });
-  let y = 1060; const line = (k, v) => { if (!v) return; x.font = '700 26px Inter, sans-serif'; x.fillStyle = '#f5b51b'; x.fillText(k.toUpperCase(), 80, y); x.fillStyle = '#fff'; x.font = '600 40px Inter, sans-serif'; x.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 80, y + 48); y += 110; };
+  cells.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 720 + Math.floor(i / 2) * 150; x.font = '800 96px "Bricolage Grotesque", sans-serif'; x.fillText(String(v), cx, cy); x.font = '500 32px "Instrument Sans", sans-serif'; x.globalAlpha = .85; x.fillText(l, cx, cy + 44); x.globalAlpha = 1; });
+  let y = 1060; const line = (k, v) => { if (!v) return; x.font = '700 26px "Instrument Sans", sans-serif'; x.fillStyle = '#f5b51b'; x.fillText(k.toUpperCase(), 80, y); x.fillStyle = '#fff'; x.font = '600 40px "Instrument Sans", sans-serif'; x.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 80, y + 48); y += 110; };
   line('Top arc', W.topArc ? W.topArc.name + '  ' + starTxt(W.topArc.v) : '');
   line('Most-read writer', W.topWriter ? W.topWriter[0] : '');
   if (y < 1250) line('Most-read character', W.topChar ? W.topChar[0] : '');
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) { toast('Couldn’t make the image.'); return; }
-  const file = new File([blob], 'read-through-' + wrapMonth + '.png', { type: 'image/png' });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Read-Through Wrapped: ' + monthName(wrapMonth) }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+  const file = new File([blob], 'longbox-' + wrapMonth + '.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Longbox Wrapped: ' + monthName(wrapMonth) }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast('Image saved');
 }
 
@@ -1178,7 +1190,7 @@ function route() {
 function render(fresh) {
   if (!loaded) return;
   navHost.innerHTML = navBar();
-  if (!synced) { app.innerHTML = '<p class="status">Loading your read-through…</p>'; return; }
+  if (!synced) { app.innerHTML = '<p class="status">Opening your longbox…</p>'; return; }
   const y = window.scrollY, foc = document.activeElement && document.activeElement.id;
   const em = $('em')?.value, pw = $('pw')?.value, rx = $('rail')?.scrollLeft;
   app.innerHTML = view === 'home' ? home() : view === 'chapters' ? chaptersView() : view === 'stats' ? statsView() : view === 'search' ? searchView() : view === 'settings' ? settingsView() : chapterView(view, focus);
@@ -1193,21 +1205,21 @@ function render(fresh) {
     if (view === 'home' && $('rail')) { const rl = $('rail'), c = rl.querySelector('.cur'); if (c) rl.scrollLeft += c.getBoundingClientRect().left - rl.getBoundingClientRect().left - 16; }
     if (view === 'search' && $('q') && !q) $('q').focus();
   } else window.scrollTo(0, y);
-  sticky();
+  sticky(); nextBar();
 }
 function navBar() {
   const on = k => (view === k || (k === 'chapters' && typeof view === 'number')) ? ' on' : '';
   const b = (k, l, ic) => `<button class="${on(k).trim()}" data-act="nav" data-h="${k}" aria-label="${l}"${on(k) ? ' aria-current="page"' : ''}>${ic}<span>${l}</span></button>`;
-  return `<div>${b('home', 'Home', I.home)}${b('chapters', 'Chapters', I.books)}${b('stats', 'Stats', I.stats)}${b('search', 'Search', I.search)}</div>`;
+  return `<div class="glass">${b('home', 'Home', I.home)}${b('chapters', 'Chapters', I.books)}${b('stats', 'Stats', I.stats)}${b('search', 'Search', I.search)}</div>`;
 }
 function sticky() {
   if (typeof view !== 'number') { stickyHost.innerHTML = ''; return; }
   const c = chById[view], hd = app.querySelector('.chead'); if (!c || !hd) return;
   const show = window.scrollY > hd.offsetHeight - 20;
-  if (!stickyHost.firstChild) stickyHost.innerHTML = `<div class="sticky"><button class="ibtn" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><b></b><span></span></div>`;
+  if (!stickyHost.firstChild) stickyHost.innerHTML = `<div class="sticky glass"><button class="ibtn" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><b></b><span></span></div>`;
   const s = stickyHost.firstChild; s.classList.toggle('show', show);
   s.querySelector('b').textContent = chList(c);
-  s.querySelector('span').textContent = fmt(readCount(view)) + ' / ' + fmt(c.total);
+  s.querySelector('span').textContent = fmt(readCount(view)) + ' of ' + fmt(c.total);
 }
 window.addEventListener('scroll', () => { if (typeof view === 'number') sticky(); }, { passive: true });
 
@@ -1237,7 +1249,9 @@ document.addEventListener('click', e => {
     case 'fold': { open[b.dataset.k] = b.getAttribute('aria-expanded') !== 'true'; const [fs, fg] = b.dataset.k.split('-').map(Number); if (!patchChapter(fs, g => g.gi === fg)) render(); break; }
     case 'foldall': { const rd = P(s).reads; for (const g of groups(s)) if (g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) open[s + '-' + g.gi] = false; render(); toast('Finished arcs collapsed'); break; }
     case 'filter': filter = b.dataset.f; render(); break;
-    case 'jump': { const el = app.querySelector('.is.nx'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
+    case 'jump': { let el = app.querySelector('.is.nx');
+      if (!el && typeof view === 'number' && cat[view]) { const nx = nextUp(view), g = nx && arcOfIssue(view, nx[1]); if (g) { if (filter !== 'all') filter = 'all'; open[view + '-' + g.gi] = true; render(); el = app.querySelector('.is.nx'); } }
+      if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
     case 'stattab': statTab = b.dataset.t; render(); window.scrollTo(0, 0); break;
     case 'psort': peopleSort = b.dataset.v; render(); break;
     case 'era': era = b.dataset.v === 'pre' ? 'pre' : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
@@ -1293,7 +1307,7 @@ function applyTheme() {
   const t = localStorage.getItem('theme') || 'system', light = t === 'light' || (t === 'system' && mq.matches), black = t === 'black';
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
   if (black) document.documentElement.dataset.black = '1'; else delete document.documentElement.dataset.black;
-  document.querySelector('meta[name=theme-color]').setAttribute('content', light ? '#f3f3f5' : black ? '#000000' : '#0b0b0e');
+  document.querySelector('meta[name=theme-color]').setAttribute('content', light ? '#f3f3f6' : black ? '#000000' : '#07070a');
 }
 mq.addEventListener?.('change', applyTheme);
 applyTheme();
@@ -1301,7 +1315,7 @@ applyTheme();
 /* ================= backup ================= */
 function exportBackup() {
   const blob = new Blob([JSON.stringify({ app: 'marvel-read-through', version: APP_VERSION, exported: new Date().toISOString(), progress: prog }, null, 1)], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'marvel-read-through-' + today() + '.json';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'longbox-backup-' + today() + '.json';
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   toast('Backup downloaded');
 }
@@ -1317,7 +1331,7 @@ async function readImport(file) {
     importPending = clean;
     openSheet(`<h3>Restore this backup?</h3><p>It has ${plural(n, 'read issue')}${j.exported ? ' and was saved ' + esc(longDate(j.exported.slice(0, 10))) : ''}. It replaces what’s in the app now, on every device.</p>
       <button class="btn red" style="width:100%;margin-bottom:8px" data-act="doimport">Replace my progress</button><button class="opt" data-act="closesheet">Cancel</button>`);
-  } catch (e) { toast('That file isn’t a Read-Through backup.'); }
+  } catch (e) { toast('That file isn’t a Longbox backup.'); }
   const f = $('imp'); if (f) f.value = '';
 }
 function doImport() {

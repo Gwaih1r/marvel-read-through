@@ -1,6 +1,6 @@
-# Marvel Read-Through
+# Longbox
 
-A reading tracker for the modern Marvel era, in [Continuity Guide](https://www.continuityguide.net) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
+A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
 
 ## Files
 
@@ -11,6 +11,8 @@ A reading tracker for the modern Marvel era, in [Continuity Guide](https://www.c
 - `data/seed.json`: progress copied from the old Google Sheet, imported once on first sign-in
 - `firestore.rules`: database rules to paste into the Firebase console
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
+- `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)
+- `art.js`: original chapter cover art, drawn as SVG
 - `tools/build_data.py`: rebuilds the data files from a Google Sheets export
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
