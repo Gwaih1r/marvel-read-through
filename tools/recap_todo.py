@@ -4,8 +4,8 @@ Usage: python3 tools/recap_todo.py [chapter_id ...]
        python3 tools/recap_todo.py --flagged
   chapter_id is 201-215 (Pre-Modern Chapters 1-15, as many as exist) or 100 (Prologue)
   through 125 (Chapter 25). With no ids, prints a per-chapter count of arcs still to do
-  and arcs flagged, in priority order: Pre-Modern first (Kyle is reading it first as of
-  Nov. 28, 2026), then Modern.
+  and arcs flagged, in priority order: Pre-Modern 3 onward, then Modern, then Pre-Modern 1 and 2
+  last (Kyle skipped those two on Nov. 28, 2026).
   --flagged lists every flagged arc, oldest and least-tried first.
 
 Recaps live in data/recaps.json as {"<chapter_id>": {"<arc_key>": "One sentence."}}.
@@ -60,7 +60,10 @@ def arcs(sid):
 
 CH = json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))
 NAME = {c['id']: ('Pre-Modern Chapter %d: %s' % (c['num'], c['name'])) if c.get('era') == 'pre' else ('Chapter %d: %s' % (c['num'], c['name']) if c['num'] else c['name']) for c in CH}
-ids = [int(x) for x in sys.argv[1:]] or [c['id'] for c in CH if c.get('era') == 'pre'] + [c['id'] for c in CH if c.get('era') != 'pre']
+# Kyle skipped Pre-Modern 1 and 2 (Assemble, Kree/Skrull War) on Nov. 28, 2026, so they go last,
+# after every Modern chapter.
+LAST = [201, 202]
+ids = [int(x) for x in sys.argv[1:]] or [c['id'] for c in CH if c.get('era') == 'pre' and c['id'] not in LAST] + [c['id'] for c in CH if c.get('era') != 'pre'] + [i for i in LAST if any(c['id'] == i for c in CH)]
 for sid in ids:
     have = recaps.get(str(sid), {})
     skip = {} if RETRY else skipped.get(str(sid), {})
