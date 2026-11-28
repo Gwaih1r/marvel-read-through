@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.2.0';
+const APP_VERSION = '3.2.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -107,9 +107,10 @@ const readCount = sid => { const k = Object.keys(P(sid).reads); return HIDE_TWIN
    A twin pair shares one check mark, and stats count it once (on the Modern side). */
 const TWS = {}, TWP = new Set(); let twinPairs = 0;
 /* Pre-Modern chapters that leave out the issues they share with a Modern chapter. Kyle's call (Nov. 28, 2026):
-   he had already read them in the Prologue and Planet X, so Maximum Security and Kang Dynasty skip them.
+   he had already read them in the Prologue and Planet X, so Heroes Reborn, Maximum Security and Kang Dynasty skip them.
+   Age of Apocalypse keeps its two shared issues: their Modern chapter is still ahead of him.
    Check marks still mirror between the two listings, so taking a chapter off this list brings its issues back as they were. */
-const HIDE_TWINS = new Set([213, 214]);
+const HIDE_TWINS = new Set([212, 213, 214]);
 const hid = (sid, n) => HIDE_TWINS.has(+sid) && TWP.has(sid + ':' + n);
 function setTwins(j) {
   for (const s in j) for (const n in j[s]) { const [os, on] = j[s][n], a = +s, b = +n;
