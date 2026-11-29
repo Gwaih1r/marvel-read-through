@@ -431,3 +431,34 @@ Object.assign(ART, {
     <g stroke="#2a0a1a" stroke-width="3" fill="none" opacity=".6"><path d="M50 300l40 10 30-20 40 16 50-12M70 350l50-10 40 14 50-6"/></g>
     <g transform="translate(200 120) rotate(-30)"><path d="M-12 0h20l6 4-6 4h-20z" fill="#ffd6e8"/><path d="M-12 4h-30" stroke="#ff5fa2" stroke-width="2" opacity=".7"/></g>`
 });
+
+// Ultimate Universe chapters (501 to 504): original scenes, same rules as above.
+Object.assign(ART, {
+  // Launch: a walled city sealed under a dome, the rest of the world dark around it
+  501: () => `<defs>${grad('u1', '#030812', '#0a1a2e')}${glow('u1g', '#3fb6ff', .9)}</defs><rect width="300" height="400" fill="url(#u1)"/>${stars(60, 501, 200, .6)}
+    <circle cx="150" cy="250" r="150" fill="url(#u1g)" opacity=".5"/>
+    <path d="M40 300a110 110 0 0 1 220 0z" fill="#3fb6ff" opacity=".12"/><path d="M40 300a110 110 0 0 1 220 0" fill="none" stroke="#9fdcff" stroke-width="2.5" opacity=".8"/>
+    <g stroke="#9fdcff" stroke-width="1" opacity=".3" fill="none"><path d="M150 190v110M95 205q15 50 15 95M205 205q-15 50-15 95M62 250h176"/></g>
+    ${skyline(501, 300, '#06121f', { min: 30, max: 90, lit: '#bfe9ff', litOp: .6 })}
+    <path d="M0 300h300v100H0z" fill="#040a14"/><path d="M0 300h300" stroke="#3fb6ff" stroke-width="2" opacity=".6"/>`,
+
+  // Year One: morning breaking over the skyline, a year on
+  502: () => `<defs>${grad('u2', '#1f0d02', '#7a3410')}${glow('u2g', '#ffd08a', 1)}</defs><rect width="300" height="400" fill="url(#u2)"/>
+    <circle cx="150" cy="290" r="170" fill="url(#u2g)" opacity=".6"/><circle cx="150" cy="290" r="56" fill="#ffc46b"/>${rays(150, 290, 20, 240, '#ffd9a0', .14, 6)}
+    ${skyline(502, 330, '#1a0902', { min: 40, max: 150, lit: '#ffb35c', litOp: .5 })}
+    <path d="M0 330h300v70H0z" fill="#120601"/>`,
+
+  // Incursion: two worlds overlapping, a rift of light where they touch
+  503: () => `<defs>${grad('u3', '#08020c', '#1a0624')}${glow('u3g', '#e05cff', 1)}${glow('u3h', '#5cc8ff', .9)}</defs><rect width="300" height="400" fill="url(#u3)"/>${stars(90, 503, 400, .7)}
+    <circle cx="110" cy="190" r="110" fill="url(#u3g)" opacity=".55"/><circle cx="190" cy="210" r="110" fill="url(#u3h)" opacity=".45"/>
+    ${planet('u3a', 110, 190, 70, '#f2b8ff', '#5a1470', .55)}${planet('u3b', 190, 210, 70, '#b8e8ff', '#103a5a', .55)}
+    <path d="M150 140q-8 30 4 52t-6 58" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>
+    ${embers(503, 40, '#f4c8ff', 120, 300)}`,
+
+  // Endgame: a world cracking apart, shards drifting off into the dark
+  504: () => `<defs>${grad('u4', '#0a0102', '#240406')}${glow('u4g', '#ff3b3b', 1)}</defs><rect width="300" height="400" fill="url(#u4)"/>${stars(70, 504, 400, .6)}
+    <circle cx="150" cy="200" r="150" fill="url(#u4g)" opacity=".45"/>${planet('u4p', 150, 200, 86, '#ff8a6b', '#4a0808', .6)}
+    <g stroke="#ffd0b8" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".95"><path d="M108 140l30 40-14 30 30 24 10 46"/><path d="M138 180l46-20 20-36"/><path d="M154 234l40-4 22 22"/></g>
+    <g fill="#5a1010"><path d="M244 120l18-8 6 16-16 6z"/><path d="M40 260l14-10 10 12-14 8z"/><path d="M230 300l12-4 2 12-12 2z"/><path d="M58 110l10-6 6 10-10 4z"/></g>
+    ${embers(504, 60, '#ff7a5c', 80, 340)}`
+});
