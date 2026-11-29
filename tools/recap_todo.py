@@ -3,7 +3,7 @@
 Usage: python3 tools/recap_todo.py [chapter_id ...]
        python3 tools/recap_todo.py --flagged
   chapter_id is 201-215 (Pre-Modern Chapters 1-15, as many as exist) or 100 (Prologue)
-  through 125 (Chapter 25). With no ids, prints a per-chapter count of arcs still to do
+  through 126 (Chapter 26). With no ids, prints a per-chapter count of arcs still to do
   and arcs flagged, in priority order: Modern first, then Pre-Modern 3 onward, then Pre-Modern 1
   and 2 last (Kyle hid the Pre-Modern era in the app on Nov. 29, 2026 and went back to Modern).
   --flagged lists every flagged arc, oldest and least-tried first.

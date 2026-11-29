@@ -206,7 +206,14 @@ export const ART = {
     <g transform="translate(0 -70)"><path d="M20 320q40-80 130-80t130 80z" fill="#1a0000"/>
     <g fill="#d50000" opacity=".85">${[[90, 270, 30, 30], [150, 248, 40, -20], [210, 272, 28, 50]].map(([x, y, r, t]) => `<g transform="translate(${x} ${y}) rotate(${t})">${[0, 1, 2, 3, 4].map(i => `<ellipse rx="${r * .36}" ry="${r * .9}" transform="rotate(${i * 72 + 20}) translate(0 ${-r * .6})"/>`).join('')}</g>`).join('')}</g>
     <g fill="#ff6d00"><path d="M80 260c-6-24 8-32 4-54 16 18 18 36 8 54z"/><path d="M170 240c-6-24 10-34 6-58 16 18 18 40 6 58z"/></g>
-    </g>${embers(71, 60, '#ffab40', 40, 330)}<path d="M0 250q150 20 300 0V400H0z" fill="#0a0000"/>`
+    </g>${embers(71, 60, '#ffab40', 40, 330)}<path d="M0 250q150 20 300 0V400H0z" fill="#0a0000"/>`,
+
+  // Blood Hunt: the sun swallowed by darkness at midday, a blood-red sky and bats pouring over the city
+  126: () => `<defs>${grad('p26', '#0a0206', '#7a0c16')}${glow('p26g', '#ff5252', 1)}</defs><rect width="300" height="400" fill="url(#p26)"/>
+    <circle cx="150" cy="105" r="120" fill="url(#p26g)" opacity=".55"/>${rays(150, 105, 36, 150, '#ff8a80', .12, 5)}
+    <circle cx="150" cy="105" r="48" fill="#ffcdd2" opacity=".9"/><circle cx="150" cy="105" r="44" fill="#050003"/>
+    <g fill="#050003">${[[70, 70, 1], [230, 60, .8], [205, 120, .6], [95, 150, .7], [40, 200, .9], [260, 175, .75], [128, 205, .55], [180, 230, .65], [75, 245, .5], [240, 250, .5]].map(([x, y, s]) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0c-6-8-16-10-26-6 6 2 8 6 8 10-6-4-12-2-16 2 8 0 12 4 14 10 6-6 14-8 20-6 6-2 14 0 20 6 2-6 6-10 14-10-4-4-10-6-16-2 0-4 2-8 8-10-10-4-20-2-26 6z"/>`).join('')}</g>
+    ${skyline(126, 400, '#050003', { max: 120, min: 30, lit: '#ff5252', litOp: .45 })}`
 };
 
 // Second pass: more literal scenes for the chapters whose first drawings were too abstract.

@@ -7,7 +7,8 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `index.html`, `app.js`, `app.css`: the app
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
 - `data/chapters.json`: chapter list, years and summaries
-- `data/c100.json` to `data/c125.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
+- `data/c100.json` to `data/c126.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
+- `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page, and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
 - `data/c401.json` to `data/c407.json`: Star Wars Legends, one chapter per era on the [Dark Horse order](https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/), built by `tools/build_starwars_legends.py` from `tools/starwars_legends_cbro.txt` in the same row format. Marvel's original Star Wars series (1977-86, #108 from 2019), its Annuals and the 1983 Return of the Jedi adaptation are woven in by Wookieepedia's Timeline of Legends media (`tools/starwars_legends_wookieepedia.txt`)
 - `data/c501.json` to `data/c504.json`: the 2023 Ultimate Universe (Marvel's Ultimate tab), built by `tools/build_ultimate.py` from `tools/ultimate_cbh.txt`, [Comic Book Herald's issue-by-issue order](https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/). Four chapters (Launch, Year One, Incursion, Endgame) split by Longbox. Arc cards are named for each issue's collected edition, so a trade shares one rating. Issue rows carry `null` as the Marvel app id until links are filled in
@@ -20,7 +21,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 
 ## Progress data
 
-Firestore collection `progress`, one document per chapter (`c100` to `c125`, `c201` on for Pre-Modern), readable by anyone:
+Firestore collection `progress`, one document per chapter (`c100` to `c126`, `c201` on for Pre-Modern), readable by anyone:
 
 ```json
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
