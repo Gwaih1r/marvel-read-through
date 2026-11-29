@@ -6,7 +6,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 
 - `index.html`, `app.js`, `app.css`: the app
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
-- `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap
+- `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap. An optional `skippable` list names arcs that get a Skippable tag on their card (Kyle's picks of arcs he can pass on; they still count and check off like any other)
 - `data/c100.json` to `data/c126.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
 - `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page, and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
