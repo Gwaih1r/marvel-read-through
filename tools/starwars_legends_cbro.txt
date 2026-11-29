@@ -1,0 +1,772 @@
+N|BBY and ABY refer to Before the Battle of Yavin and After the Battle of Yavin respectively. The Battle of Yavin is the destruction of the Death Star in Star Wars: A New Hope.
+S|Before the Republic
+I|Dawn of the Jedi: Force Storm #1||2012|25,793 BBY|11770|
+I|Dawn of the Jedi: Force Storm #2||2012||11771|
+I|Dawn of the Jedi: Force Storm #3||2012||11772|
+I|Dawn of the Jedi: Force Storm #4||2012||11773|
+I|Dawn of the Jedi: Force Storm #5||2012||11774|
+I|Dawn of the Jedi: Prisoner of Bogan #1||2012||11822|g
+I|Dawn of the Jedi: Prisoner of Bogan #2||2012||11823|
+I|Dawn of the Jedi: Prisoner of Bogan #3||2013||11824|
+I|Dawn of the Jedi: Prisoner of Bogan #4||2013||11826|
+I|Dawn of the Jedi: Prisoner of Bogan #5||2013||11825|
+I|Dawn of the Jedi: Force War #1||2013||35608|g
+I|Dawn of the Jedi: Force War #2||2013||35609|
+I|Dawn of the Jedi: Force War #3||2014||11927|
+I|Dawn of the Jedi: Force War #4||2014||35610|
+I|Dawn of the Jedi: Force War #5||2014||35611|
+S|Old Republic Era
+I|Tales of the Jedi: The Golden Age of the Sith #0||1996|5000 BBY||
+I|Tales of the Jedi: The Golden Age of the Sith #1||1996||11134|
+I|Tales of the Jedi: The Golden Age of the Sith #2||1996||11131|
+I|Tales of the Jedi: The Golden Age of the Sith #3||1996||11132|
+I|Tales of the Jedi: The Golden Age of the Sith #4||1997||11136|
+I|Tales of the Jedi: The Golden Age of the Sith #5||1997||11137|
+I|Tales of the Jedi: The Fall of the Sith Empire #1||1997||11192|g
+I|Tales of the Jedi: The Fall of the Sith Empire #2||1997||11193|
+I|Tales of the Jedi: The Fall of the Sith Empire #3||1997||11194|
+I|Tales of the Jedi: The Fall of the Sith Empire #4||1997||11195|
+I|Tales of the Jedi: The Fall of the Sith Empire #5||1997||11196|
+I|Tales of the Jedi: Knights of the Old Republic #1||1993|4000 BBY|10896|g
+I|Tales of the Jedi: Knights of the Old Republic #2||||10894|
+I|Tales of the Jedi: Knights of the Old Republic #3||||10898|
+I|Tales of the Jedi: Knights of the Old Republic #4||1994||10899|
+I|Tales of the Jedi: Knights of the Old Republic #5||1994||10900|
+I|Tales of the Jedi: The Freedon Nadd Uprising #1||1994|3998 BBY|10966|g
+I|Tales of the Jedi: The Freedon Nadd Uprising #2||1994||10967|
+I|Tales of the Jedi: Dark Lords of the Sith #1||1994|3997 BBY|10978|g
+I|Tales of the Jedi: Dark Lords of the Sith #2||1994||10977|
+I|Tales of the Jedi: Dark Lords of the Sith #3||1994||10981|
+I|Tales of the Jedi: Dark Lords of the Sith #4||1995||10984|
+I|Tales of the Jedi: Dark Lords of the Sith #5||1995||10979|
+I|Tales of the Jedi: Dark Lords of the Sith #6||1995||10983|
+I|Tales of the Jedi: The Sith War #1||1995|3996 BBY|11029|g
+I|Tales of the Jedi: The Sith War #2||1995||11030|
+I|Tales of the Jedi: The Sith War #3||1995||11037|
+I|Tales of the Jedi: The Sith War #4||1995||11035|
+I|Tales of the Jedi: The Sith War #5||1995||11036|
+I|Tales of the Jedi: The Sith War #6||1996||11042|
+I|Tales of the Jedi: Redemption #1||1998|3986 BBY|11263|g
+I|Tales of the Jedi: Redemption #2||1998||11260|
+I|Tales of the Jedi: Redemption #3||1998||11261|
+I|Tales of the Jedi: Redemption #4||1998||11262|
+I|Tales of the Jedi: Redemption #5||1998||11264|
+I|Knights of the Old Republic #0||2006|3964 BBY||g
+I|Knights of the Old Republic #1||2006||11544|
+I|Knights of the Old Republic #2||2006||11546|
+I|Knights of the Old Republic #3||2006||11545|
+I|Knights of the Old Republic #4||2006||11547|
+I|Knights of the Old Republic #5||2006||11548|
+I|Knights of the Old Republic #6||2006||11549|
+I|Knights of the Old Republic #7||2006||11550|
+I|Knights of the Old Republic #8||2006||11551|
+I|Knights of the Old Republic #9||2006||11553|
+I|Knights of the Old Republic #10||2006||11552|
+I|Knights of the Old Republic #11||2006|3963 BBY|11556|
+I|Knights of the Old Republic #12||2007||11554|
+I|Knights of the Old Republic #13||2007||11555|
+I|Knights of the Old Republic #14||2007||11557|
+I|Knights of the Old Republic #15||2007||11558|
+I|Knights of the Old Republic #16||2007||11560|
+I|Knights of the Old Republic #17||2007||11559|
+I|Knights of the Old Republic #18||2007||11562|
+I|Knights of the Old Republic #19||2007||11561|
+I|Knights of the Old Republic #20||2007||11563|
+I|Knights of the Old Republic #21||2007||11565|
+I|Knights of the Old Republic #22||2007||11564|
+I|Knights of the Old Republic #23||2007||11566|
+I|Knights of the Old Republic #24||2007||11567|
+I|Knights of the Old Republic #25||2008||11568|
+I|Knights of the Old Republic #26||2008||11570|
+I|Knights of the Old Republic #27||2008||11569|
+I|Knights of the Old Republic #28||2008||11572|
+I|Knights of the Old Republic #29||2008||11574|
+I|Knights of the Old Republic #30||2008||11571|
+I|Knights of the Old Republic #31||2008||11573|
+I|Knights of the Old Republic #32||2008||11575|
+I|Knights of the Old Republic #33||2008||11578|
+I|Knights of the Old Republic #34||2008||11576|
+I|Knights of the Old Republic #35||2008||11577|
+I|Knights of the Old Republic #36||2008||11579|
+I|Knights of the Old Republic #37||2009||11582|
+I|Knights of the Old Republic #38||2009||11580|
+I|Knights of the Old Republic #39||2009||11581|
+I|Knights of the Old Republic #40||2009||11583|
+I|Knights of the Old Republic #41||2009||11584|
+I|Knights of the Old Republic #42||2009||11588|
+I|Knights of the Old Republic #43||2009||11585|
+I|Knights of the Old Republic #44||2009||11586|
+I|Knights of the Old Republic #45||2009||11587|
+I|Knights of the Old Republic #46||2009||11589|
+I|Knights of the Old Republic #47||2009||11590|
+I|Knights of the Old Republic #48||2009||11591|
+I|Knights of the Old Republic #49||2010||11592|
+I|Knights of the Old Republic #50||2010||11593|
+I|Knights of the Old Republic: War #1|limited|2012|3962 BBY|11764|g
+I|Knights of the Old Republic: War #2|limited|2012||11766|
+I|Knights of the Old Republic: War #3|limited|2012||11765|
+I|Knights of the Old Republic: War #4|limited|2012||11767|
+I|Knights of the Old Republic: War #5|limited|2012||11768|
+I|The Old Republic: Blood of the Empire #1|limited|2010|3678 BBY||g
+I|The Old Republic: Blood of the Empire #2|limited||||
+I|The Old Republic: Blood of the Empire #3|limited||||
+I|The Old Republic: Threat of Peace #1|limited|2010|3653 BBY||g
+I|The Old Republic: Threat of Peace #2|limited||||
+I|The Old Republic: Threat of Peace #3|limited||||
+I|The Old Republic: The Lost Suns #1|limited|2011|3643 BBY|11733|g
+I|The Old Republic: The Lost Suns #2|limited|2011||11734|
+I|The Old Republic: The Lost Suns #3|limited|2011||11735|
+I|The Old Republic: The Lost Suns #4|limited|2011||11736|
+I|The Old Republic: The Lost Suns #5|limited|2011||11737|
+I|Lost Tribe of the Sith: Spiral #1|limited|2012|2974 BBY|11793|g
+I|Lost Tribe of the Sith: Spiral #2|limited|2012||11796|
+I|Lost Tribe of the Sith: Spiral #3|limited|2012||11797|
+I|Lost Tribe of the Sith: Spiral #4|limited|2012||11794|
+I|Lost Tribe of the Sith: Spiral #5|limited|2012||11795|
+I|Knight Errant #1||2010|1032 BBY|11710|g
+I|Knight Errant #2||2010||11712|
+I|Knight Errant #3||2010||11713|
+I|Knight Errant #4||2011||11711|
+I|Knight Errant #5||2011||11714|
+I|Knight Errant: Deluge #1||2011||11748|g
+I|Knight Errant: Deluge #2||2011||11749|
+I|Knight Errant: Deluge #3||2011||11750|
+I|Knight Errant: Deluge #4||2011||11751|
+I|Knight Errant: Deluge #5||2011||11752|
+I|Knight Errant: Escape #1||2012||11784|g
+I|Knight Errant: Escape #2||2012||11786|
+I|Knight Errant: Escape #3||2012||11785|
+I|Knight Errant: Escape #4||2012||11788|
+I|Knight Errant: Escape #5||2012||11787|
+I|Jedi vs. Sith #1|limited|2001|1000 BBY|11436|g
+I|Jedi vs. Sith #2|limited|2001||11437|
+I|Jedi vs. Sith #3|limited|2001||11438|
+I|Jedi vs. Sith #4|limited|2001||11439|
+I|Jedi vs. Sith #5|limited|2001||11441|
+I|Jedi vs. Sith #6|limited|2001||11440|
+S|Rise of the Empire Era
+I|Jedi: The Dark Side #1|limited|2011|53 BBY|11731|
+I|Jedi: The Dark Side #2|limited|2011||11728|
+I|Jedi: The Dark Side #3|limited|2011||11729|
+I|Jedi: The Dark Side #4|limited|2011||11730|
+I|Jedi: The Dark Side #5|limited|2011||11732|
+I|Qui-Gon and Obi-Wan: The Aurorient Express #1|limited|2002|38 BBY|11455|g
+I|Qui-Gon and Obi-Wan: The Aurorient Express #2|limited|2002||11456|
+I|Qui-Gon and Obi-Wan: Last Stand on Ord Mantell #1|limited|2000|37 BBY|11432|g
+I|Qui-Gon and Obi-Wan: Last Stand on Ord Mantell #2|limited|2001||11433|
+I|Qui-Gon and Obi-Wan: Last Stand on Ord Mantell #3|limited|2001||11434|
+I|Jedi Council: Acts of War #1|limited|2000|33 BBY|11415|g
+I|Jedi Council: Acts of War #2|limited|2000||11416|
+I|Jedi Council: Acts of War #3|limited|2000||11414|
+I|Jedi Council: Acts of War #4|limited|2000||11417|
+I|Star Wars: Republic #0||1998||11293|g
+I|Star Wars: Republic #1||||11284|
+I|Star Wars: Republic #2||1999||11285|
+I|Star Wars: Republic #3||1999||11286|
+I|Star Wars: Republic #4||1999||11287|
+I|Star Wars: Republic #5||1999||11288|
+I|Star Wars: Republic #6||1999||11289|
+I|Darth Maul #1|limited|2000||11418|g
+I|Darth Maul #2|limited|2000||11419|
+I|Darth Maul #3|limited|2000||11421|
+I|Darth Maul #4|limited|2000||11420|
+N|Star Wars Episode I: The Phantom Menace takes place here.
+I|Jango Fett: Open Season #1|limited|2002|32 BBY||
+I|Jango Fett: Open Season #2|limited||||
+I|Jango Fett: Open Season #3|limited||||
+I|Jango Fett: Open Season #4|limited||||
+I|Star Wars: Republic #7||1999||11291|g
+I|Star Wars: Republic #8||1999||11290|
+I|Star Wars: Republic #9||1999||11295|
+I|Star Wars: Republic #10||||11292|
+I|Star Wars: Republic #11||||11294|
+I|Star Wars: Republic #12||||11296|
+I|Star Wars: Republic #13||||11297|
+I|Star Wars: Republic #14||2000||11298|
+I|Star Wars: Republic #15||2000||11301|
+I|Star Wars: Republic #16||2000||11299|
+I|Star Wars: Republic #17||2000||11302|
+I|Star Wars: Republic #18||2000||11300|
+I|Star Wars: Republic #19||2000|31 BBY|11303|
+I|Star Wars: Republic #20||2000||11304|
+I|Star Wars: Republic #21||2000||11305|
+I|Star Wars: Republic #22||||11306|
+I|Star Wars: Republic #23||||11309|
+I|Star Wars: Republic #24||||11307|
+I|Star Wars: Republic #25||||11308|
+I|Star Wars: Republic #26||2001||11312|
+I|Star Wars: Republic #27||2001||11310|
+I|Star Wars: Republic #28||2001|30 BBY|11311|
+I|Star Wars: Republic #29||2001||11314|
+I|Star Wars: Republic #30||2001||11313|
+I|Star Wars: Republic #31||2001||11315|
+I|Star Wars: Republic #32||2001||11316|
+I|Star Wars: Republic #33||2001||11317|
+I|Star Wars: Republic #34||||11319|
+I|Star Wars: Republic #35||||11318|
+I|Star Wars: Republic #36||||11321|
+I|Star Wars: Republic #37||||11320|
+I|Star Wars: Republic #38||2002||11322|
+I|Star Wars: Republic #39||2002||11324|
+I|Star Wars: Republic #40||2002||11323|
+I|Star Wars: Republic #41||2002||11325|
+I|Star Wars: Republic #42||2002||11326|
+I|Star Wars: Republic #43||2002||11329|
+I|Star Wars: Republic #44||2002||11330|
+I|Star Wars: Republic #45||2002||11327|
+I|Jedi Quest #1|limited|2001|28 BBY|11446|g
+I|Jedi Quest #2|limited|2001||11447|
+I|Jedi Quest #3|limited|2001||11450|
+I|Jedi Quest #4|limited|2001||11448|
+I|The Bounty Hunters #1|limited|1999|27 BBY||g
+I|Jango Fett #1|limited|2002|||g
+I|Zam Wesell #1|oneshot|2002|||g
+I|Starfighter: Crossbones #1|limited|2002|24 BBY|11453|g
+I|Starfighter: Crossbones #2|limited|2002||11452|
+I|Starfighter: Crossbones #3|limited|2002||11454|
+I|Star Wars: Republic #46||2002||27132|g
+I|Star Wars: Republic #47||2002||27133|
+I|Star Wars: Republic #48||2003||27135|
+I|Blood Ties #1|limited|2010|22 BBY|11704|g
+I|Blood Ties #2|limited|2010||11706|
+I|Blood Ties #3|limited|2010||11707|
+I|Blood Ties #4|limited|2010||11705|
+N|Star Wars Episode II: Attack of the Clones takes place here.
+I|Star Wars: Republic #49||2003||27136|
+I|Star Wars: Republic #50||2003||27134|
+I|Star Wars: Republic #51||2003||27137|
+I|Star Wars: Republic #52||2003||27138|
+I|Jedi: Mace Windu #1|oneshot|2003||11516|g
+I|Star Wars: Republic #53||2003||27139|g
+I|Jedi: Shaak Ti #1|oneshot|2003||11517|g
+I|Clone Wars Adventures #1||2004|||g
+I|Clone Wars Adventures #2||2004|||
+I|Star Wars: Republic #54||2003||27142|g
+I|Jedi: Aayla Secura #1|oneshot|2003||11518|g
+I|Jedi: Count Dooku #1|oneshot|2003||11523|g
+I|The Clone Wars #1||2008|21 BBY||g
+I|The Clone Wars #2||2008|||
+I|The Clone Wars #3||2008|||
+I|The Clone Wars #4||2009|||
+I|The Clone Wars #5||2009|||
+I|The Clone Wars #6||2009|||
+I|The Clone Wars #7||2009|||
+I|The Clone Wars #8||2009|||
+I|The Clone Wars #9||2009|||
+I|The Clone Wars #10||2009|||
+I|The Clone Wars #11||2009|||
+I|The Clone Wars #12||2010|||
+I|The Clone Wars: Shipyards of Doom #1|oneshot|2008|||g
+I|The Clone Wars: Crash Course #1|oneshot|2008|||g
+I|The Clone Wars: The Wind Raiders of Taloraan #1|oneshot|2009|||g
+I|The Clone Wars: The Colossus of Destiny #1|oneshot|2009|||g
+I|The Clone Wars: Deadly Hands of Shon-Ju #1|oneshot|2010|||g
+I|The Clone Wars: The Starcrusher Trap #1|oneshot|2011|||g
+I|The Clone Wars: Strange Allies #1|oneshot|2011|||g
+I|The Clone Wars: The Enemy Within #1|oneshot|2012|||g
+I|The Clone Wars: The Sith Hunters #1|oneshot|2012|||g
+I|The Clone Wars: The Defenders of the Lost Temple #1|oneshot|2013|||g
+I|The Clone Wars: The Smuggler’s Code #1|oneshot|2013|||g
+I|Star Wars: Republic #55||2003||27141|g
+I|Star Wars: Republic #56||2003||27140|
+I|Star Wars: Republic #57||2003||27144|
+I|Star Wars: Republic #58||2003||27145|
+I|Star Wars: Republic #59||2003||27146|
+I|Clone Wars Adventures #3||2005|||g
+I|Star Wars: Republic #60||2004||27143|g
+I|Star Wars: Republic #61||2004||27148|
+I|Star Wars: Republic #62||2004||27149|
+I|Star Wars: Republic #63||2004||27147|
+I|Star Wars: Republic #64||2004||27150|
+I|Jedi: Yoda #1|oneshot|2004||11524|g
+I|Darth Maul: Death Sentence #1|limited|2012|20 BBY|11789|g
+I|Darth Maul: Death Sentence #2|limited|2012||11790|
+I|Darth Maul: Death Sentence #3|limited|2012||11791|
+I|Darth Maul: Death Sentence #4|limited|2012||11792|
+I|General Grievous #1|limited|2005||11536|g
+I|General Grievous #2|limited|2005||11534|
+I|General Grievous #3|limited|2005||11535|
+I|General Grievous #4|limited|2005||11537|
+I|Star Wars: Republic #65||2004||27152|g
+I|Star Wars: Republic #66||2004||27153|
+I|Star Wars: Republic #67||2004||27151|
+I|Star Wars: Republic #68||2004||27156|
+I|Star Wars: Republic #69||2004||27154|
+I|Star Wars: Republic #70||2004||27155|
+I|Star Wars: Republic #71||2004||27158|
+I|Star Wars: Republic #72||2004||27159|
+I|Star Wars: Republic #73||2005||27157|
+I|Darth Maul: Son of Dathomir #1|limited|2014|20 BBY. This is a Dark Horse limited series that remains canon. It is the only canon Dark Horse comic series.|12024|g
+I|Darth Maul: Son of Dathomir #2|limited|2014||12027|
+I|Darth Maul: Son of Dathomir #3|limited|2014||12025|
+I|Darth Maul: Son of Dathomir #4|limited|2014||12026|
+I|Obsession #1|limited|2004||11525|g
+I|Obsession #2|limited|2004||11528|
+I|Obsession #3|limited|2005||11527|
+I|Obsession #4|limited|2005||11526|
+I|Obsession #5|limited|2005||11529|
+I|Star Wars: Republic #74||2005|19 BBY|27160|g
+I|Star Wars: Republic #75||2005||27161|
+I|Star Wars: Republic #76||2005||27162|
+I|Star Wars: Republic #77||2005||27163|
+I|Clone Wars Adventures #4||2005|||g
+I|Clone Wars Adventures #5||2006|||
+I|Clone Wars Adventures #6||2006|||
+I|Clone Wars Adventures #7||2007|||
+I|Clone Wars Adventures #8||2007|||
+I|Clone Wars Adventures #9||2007|||
+I|Clone Wars Adventures #10||2007|||
+N|Star Wars Episode III: Revenge of the Sith takes place here.
+I|Star Wars: Republic #78||2005||27164|
+I|Star Wars: Republic #79||2005||27167|
+I|Star Wars: Republic #80||2005||27165|
+I|Star Wars: Republic #81||2006||27166|
+I|Star Wars: Republic #82||2006||27169|
+I|Star Wars: Republic #83||2006||27170|
+I|Purge #1|oneshot|2005||11543|g
+I|Purge: Seconds to Die #1|oneshot|2009||11690|g
+I|Purge: The Hidden Blade #1|oneshot|2010||11691|g
+I|Purge: The Tyrant’s Fist #1|limited|2012||11829|g
+I|Purge: The Tyrant’s Fist #2|limited|2013||11831|
+I|Darth Vader and the Lost Command #1|limited|2011||11722|g
+I|Darth Vader and the Lost Command #2|limited|2011||11723|
+I|Darth Vader and the Lost Command #3|limited|2011||11724|
+I|Darth Vader and the Lost Command #4|limited|2011||11725|
+I|Darth Vader and the Lost Command #5|limited|2011||11726|
+I|Dark Times #1||2006||11665|g
+I|Dark Times #2||2007||11666|
+I|Dark Times #3||2007||11669|
+I|Dark Times #4||2007||11667|
+I|Dark Times #5||2007||11668|
+I|Dark Times #6||2007||11670|
+I|Dark Times #7||2007||11671|
+I|Dark Times #8||2008||11672|
+I|Dark Times #9||2008||11673|
+I|Dark Times #10||2008||11674|
+I|Dark Times #11||2008||11676|
+I|Dark Times #12||2008||11677|
+I|Darth Vader and the Ghost Prison #1|limited|2012||11779|g
+I|Darth Vader and the Ghost Prison #2|limited|2012||11781|
+I|Darth Vader and the Ghost Prison #3|limited|2012||11782|
+I|Darth Vader and the Ghost Prison #4|limited|2012||11783|
+I|Darth Vader and the Ghost Prison #5|limited|2012||11780|
+I|Dark Time: Blue Harvest #0|oneshot|2009|||g
+I|Dark Times #13||2009||11675|g
+I|Dark Times #14||2009||11678|
+I|Dark Times #15||2010||11679|
+I|Dark Times #16||2010||11680|
+I|Dark Times #17||2010||11681|
+I|Dark Times #18|||||
+I|Dark Times #19|||||
+I|Dark Times #20|||||
+I|Dark Times #21|||||
+I|Dark Times #22|||||
+I|Dark Times #23|||||
+I|Dark Times #24|||||
+I|Dark Times #25|||||
+I|Dark Times #26|||||
+I|Dark Times #27|||||
+I|Dark Times #28|||||
+I|Dark Times #29|||||
+I|Dark Times #30|||||
+I|Dark Times #31|||||
+I|Dark Times #32|||||
+I|Darth Vader and the Ninth Assassin #1|limited|2013||11888|g
+I|Darth Vader and the Ninth Assassin #2|limited|2013||11891|
+I|Darth Vader and the Ninth Assassin #3|limited|2013||11893|
+I|Darth Vader and the Ninth Assassin #4|limited|2013||35606|
+I|Darth Vader and the Ninth Assassin #5|limited|2013||11890|
+I|Darth Vader and the Cry of Shadows #1|limited|2013|18 BBY|11929|g
+I|Darth Vader and the Cry of Shadows #2|limited|2014||11928|
+I|Darth Vader and the Cry of Shadows #3|limited|2014||11931|
+I|Darth Vader and the Cry of Shadows #4|limited|2014||11932|
+I|Darth Vader and the Cry of Shadows #5|limited|2014||11930|
+I|Droids: The Kalarba Adventures #1|limited|1994|5 BBY|10922|g
+I|Droids: The Kalarba Adventures #2|limited|1994||10926|
+I|Droids: The Kalarba Adventures #3|limited|1994||10923|
+I|Droids: The Kalarba Adventures #4|limited|1994||10930|
+I|Droids: The Kalarba Adventures #5|limited|1994||10932|
+I|Droids: The Kalarba Adventures #6|limited|||10929|
+I|Droids #1||1995|||g
+I|Droids #2||1995|||
+I|Droids #3||1995|||
+I|Droids #4||1995|||
+I|Droids #5||1995|||
+I|Droids #6||1995|||
+I|Droids #7||1995||11006|
+I|Droids #8||1995||11001|
+I|Droids Special #1|oneshot|1995||10995|g
+I|Droids: Artoo’s Day Out #1|oneshot|1994|||g
+I|Droids: The Protocol Offensive #1|oneshot|1997|||g
+I|Jabba the Hutt: The Art of the Deal #1|oneshot|1998|||g
+I|Boba Fett: Enemy of the Empire #1|limited|1999|3 BBY|11331|g
+I|Boba Fett: Enemy of the Empire #2|limited|1999||11332|
+I|Boba Fett: Enemy of the Empire #3|limited|1999||11333|
+I|Boba Fett: Enemy of the Empire #4|limited|1999||11335|
+I|Agent of the Empire: Iron Eclipse #1|limited|2011||11760|g
+I|Agent of the Empire: Iron Eclipse #2|limited|2012||11759|
+I|Agent of the Empire: Iron Eclipse #3|limited|2012||11761|
+I|Agent of the Empire: Iron Eclipse #4|limited|2012||11762|
+I|Agent of the Empire: Iron Eclipse #5|limited|2012||11763|
+I|Agent of the Empire: Hard Targets #1|limited|2012||11798|g
+I|Agent of the Empire: Hard Targets #2|limited|2012||11799|
+I|Agent of the Empire: Hard Targets #3|limited|2012||11800|
+I|Agent of the Empire: Hard Targets #4|limited|2013||11802|
+I|Agent of the Empire: Hard Targets #5|limited|2013||11801|
+I|The Force Unleashed #1|oneshot|2008|2 BBY||g
+I|The Force Unleashed II #1|oneshot|2010|1 BBY||g
+I|Blood Ties: Boba Fett is Dead #1|limited|2012||11776|g
+I|Blood Ties: Boba Fett is Dead #2|limited|2012||11775|
+I|Blood Ties: Boba Fett is Dead #3|limited|2012||11777|
+I|Blood Ties: Boba Fett is Dead #4|limited|2012||11778|
+N|Empire had an erratic schedule and timeline so the issues are out of order.
+I|Empire #1||2002||11478|
+I|Empire #2||2002||11477|
+I|Empire #3||2002||11475|
+I|Empire #4||2003||11476|
+I|Underworld: The Yavin Vassilika #1|limited|2000||11427|g
+I|Underworld: The Yavin Vassilika #2|limited|2001||11428|
+I|Underworld: The Yavin Vassilika #3|limited|2001||11429|
+I|Underworld: The Yavin Vassilika #4|limited|2001||11430|
+I|Underworld: The Yavin Vassilika #5|limited|2001||11431|
+I|Empire #8||2003||11484|g
+I|Empire #9||2003||11482|
+I|Empire #12||2003||11485|g
+I|Empire #15||2003||11489|g
+I|Star Wars Adventures: Han Solo and the Hollow Moon of Khorya #1|oneshot|2009|||g
+I|Empire #10||2003||11483|g
+I|Empire #11||2003||11487|
+S|Rebellion Era
+I|Empire #5||2003|0 BBY|11479|
+I|Empire #6||2003||11480|
+N|Star Wars Episode IV: A New Hope takes place here.
+I|The Star Wars #1|limited|2013||11912|
+I|The Star Wars #2|limited|2013||11914|
+I|The Star Wars #3|limited|2013||11915|
+I|The Star Wars #4|limited|||11913|
+I|The Star Wars #5|limited|2014||11917|
+I|The Star Wars #6|limited|2014||35607|
+I|The Star Wars #7|limited|2014||11918|
+I|The Star Wars #8|limited|2014||11919|
+I|Star Wars Infinities: A New Hope #1|limited|2001||11442|g
+I|Star Wars Infinities: A New Hope #2|limited|2001||11444|
+I|Star Wars Infinities: A New Hope #3|limited|2001||11445|
+I|Star Wars Infinities: A New Hope #4|limited|2001||11443|
+I|Empire #13||2003||11486|g
+I|Empire #14||2003||11488|
+I|Empire #16||2004||11490|g
+I|Empire #17||2004||11491|
+I|Empire #18||2004||11492|
+I|Empire #19||2004||11494|
+I|Empire #7||2003||11481|g
+I|Empire #20||2004||11493|g
+I|Empire #21||2004||11495|
+I|Empire #22||2004||11497|
+I|Vader’s Quest #1|limited|1999||11338|g
+I|Vader’s Quest #2|limited|1999||11336|
+I|Vader’s Quest #3|limited|1999||11337|
+I|Vader’s Quest #4|limited|1999||11339|
+I|Shadow Stalker #1|oneshot|1997||11227|g
+I|Star Wars Adventures: Chewbacca and the Slavers of the Shadowlands #1|oneshot|2011|||g
+I|River of Chaos #1|limited|1995||11004|g
+I|River of Chaos #2|limited|1995||11002|
+I|River of Chaos #3|limited|1995||11007|
+I|River of Chaos #4|limited|1995||11009|
+I|Empire #23||2004||11496|g
+I|Empire #24||2004||11498|
+I|Empire #25||2004||11500|
+I|Empire #26||2004||11499|
+I|Empire #27||2004||11501|
+I|Empire #28||2004||11504|
+I|Empire #29||2005||11502|
+I|Empire #30||2005||11503|
+I|Empire #31||2005||11505|
+I|Empire #32||2005||11506|
+I|Empire #33||2005||11508|
+I|Empire #34||2005||11507|
+I|Empire #35||2005||11509|
+I|Empire #36||2005||11511|
+I|Empire #37||2005||11510|
+I|Empire #38||2005||11512|
+I|Empire #39||2006||11513|
+I|Empire #40||2006||11514|
+I|Rebellion #0||2006|||g
+I|Rebellion #1||2006||11598|
+I|Rebellion #2||2006||11599|
+I|Rebellion #3||2006||11600|
+I|Rebellion #4||2006||11601|
+I|Rebellion #5||2006||11602|
+I|Boba Fett: Overkill #1|oneshot|2006||11597|g
+I|Rebellion #6||2007||11603|g
+I|Rebellion #7||2007||11604|
+I|Rebellion #8||2007||11606|
+I|Rebellion #9||2007||11605|
+I|Rebellion #10||2007||11607|
+I|Rebellion #11||2008||11608|
+I|Rebellion #12||2008||11610|
+I|Rebellion #13||2008||11609|
+I|Rebellion #14||2008||11611|
+I|Rebellion #15||2008||11613|
+I|Rebellion #16||2008||11612|
+I|Rebel Heist #1|limited|2014||12010|g
+I|Rebel Heist #2|limited|2014||12011|
+I|Rebel Heist #3|limited|2014||12012|
+I|Rebel Heist #4|limited|2014||12013|
+I|Star Wars #1||2013||35593|g
+I|Star Wars #2||2013||35591|
+I|Star Wars #3||2013||35592|
+I|Star Wars #4||2013||11841|
+I|Star Wars #5||2013||35594|
+I|Star Wars #6||2013||35595|
+I|Star Wars #7||2013||11846|
+I|Star Wars #8||2013||11842|
+I|Star Wars #9||2013||11843|
+I|Star Wars #10||2013||11844|
+I|Star Wars #11||2013||11849|
+I|Star Wars #12||2013||11848|
+I|Star Wars #13||2014||35597|
+I|Star Wars #14||2014||35596|
+I|Star Wars #15||2014||35598|
+I|Star Wars #16||2014||11850|
+I|Star Wars #17||2014||11851|
+I|Star Wars #18||2014||11853|
+I|Star Wars #19||2014||11852|
+I|Star Wars #20||2014||35599|
+I|Splinter of the Mind’s Eye #1|limited|1995|2 ABY|11087|g
+I|Splinter of the Mind’s Eye #2|limited|1996||11083|
+I|Splinter of the Mind’s Eye #3|limited|1996||11088|
+I|Splinter of the Mind’s Eye #4|limited|1996||11092|
+I|Star Wars Adventures: Princess Leia and the Royal Ransom #1|oneshot|2009|||g
+I|Star Wars Adventures: Boba Fett and the Ship of Fear #1|oneshot|2011|||g
+I|Star Wars Adventures: The Will of Darth Vader #1|oneshot|2010|3 ABY||g
+N|Star Wars Episode V: The Empire Strikes Back takes place here.
+I|Star Wars Infinities: The Empire Strikes Back #1|limited|2002||11468|
+I|Star Wars Infinities: The Empire Strikes Back #2|limited|2002||11467|
+I|Star Wars Infinities: The Empire Strikes Back #3|limited|2002||11469|
+I|Star Wars Infinities: The Empire Strikes Back #4|limited|2002||11470|
+I|Star Wars Adventures: Luke Skywalker and the Treasure of the Dragonsnakes #1|oneshot|2010|||g
+I|Tales from Mos Eisley #1|oneshot|1996||11125|g
+I|Shadows of the Empire #1|limited|1996||11127|g
+I|Shadows of the Empire #2|limited|1996||11126|
+I|Shadows of the Empire #3|limited|1996||35584|
+I|Shadows of the Empire #4|limited|1996||11130|
+I|Shadows of the Empire #5|limited|1996||11128|
+I|Shadows of the Empire #6|limited|1996||11129|
+I|The Bounty Hunters #2|limited|||11356|g
+I|Ewoks: Shadows of Endor #1|oneshot|2013|4 ABY||g
+N|Star Wars Episode VI: Return of the Jedi takes place here.
+I|Star Wars Infinities: Return of the Jedi #1|limited|2003||11519|
+I|Star Wars Infinities: Return of the Jedi #2|limited|2004||11522|
+I|Star Wars Infinities: Return of the Jedi #3|limited|2004||11520|
+I|Star Wars Infinities: Return of the Jedi #4|limited|2004||11521|
+I|Mara Jade: By the Emperor’s Hand #0|limited|1998|||g
+I|Mara Jade: By the Emperor’s Hand #1|limited|1998||11268|
+I|Mara Jade: By the Emperor’s Hand #2|limited|||11266|
+I|Mara Jade: By the Emperor’s Hand #3|limited|||11267|
+I|Mara Jade: By the Emperor’s Hand #4|limited|||11271|
+I|Mara Jade: By the Emperor’s Hand #5|limited|||11269|
+I|Mara Jade: By the Emperor’s Hand #6|limited|1999||11270|
+I|X-Wing: Rogue Leader #1|limited|2005||11542|g
+I|X-Wing: Rogue Leader #2|limited|||11540|
+I|X-Wing: Rogue Leader #3|limited|||11541|
+I|X-Wing: Rogue Squadron #1||1995||11008|g
+I|X-Wing: Rogue Squadron #2||1995||11011|
+I|X-Wing: Rogue Squadron #3||1995||11012|
+I|X-Wing: Rogue Squadron #4||1995||11010|
+I|X-Wing: Rogue Squadron #5||1996||11013|
+I|X-Wing: Rogue Squadron #6||1996||11014|
+I|X-Wing: Rogue Squadron #7||1996||11015|
+I|X-Wing: Rogue Squadron #8||1996||11017|
+I|X-Wing: Rogue Squadron Special #1|oneshot|1995||11020|g
+I|X-Wing: Rogue Squadron #9||1996||11018|g
+I|X-Wing: Rogue Squadron #10||1996||11019|
+I|X-Wing: Rogue Squadron #11||1996||11023|
+I|X-Wing: Rogue Squadron #12||1997||11025|
+I|Shadows of the Empire: Evolution #1|limited|1998||11246|g
+I|Shadows of the Empire: Evolution #2|limited|1998||11247|
+I|Shadows of the Empire: Evolution #3|limited|1998||11248|
+I|Shadows of the Empire: Evolution #4|limited|1998||11249|
+I|Shadows of the Empire: Evolution #5|limited|1998||11250|
+I|X-Wing: Rogue Squadron #13||1996||11022|g
+I|X-Wing: Rogue Squadron #14||1996||11024|
+I|X-Wing: Rogue Squadron #15||1997||11026|
+I|X-Wing: Rogue Squadron #16||1997||11027|
+I|X-Wing: Rogue Squadron #17||1997||11031|
+I|X-Wing: Rogue Squadron #18||1997||11028|
+I|X-Wing: Rogue Squadron #19||1997||11032|
+I|X-Wing: Rogue Squadron #20||1997||11033|
+I|X-Wing: Rogue Squadron #21||1997||11034|
+I|X-Wing: Rogue Squadron #22||1997||11038|
+I|X-Wing: Rogue Squadron #23||1997||11039|
+I|X-Wing: Rogue Squadron #24||1997||11041|
+I|X-Wing: Rogue Squadron #25||1997||11043|
+I|X-Wing: Rogue Squadron #26||1998||11040|
+I|X-Wing: Rogue Squadron #27||1998||11045|
+I|X-Wing: Rogue Squadron #28||1998||11046|
+I|X-Wing: Rogue Squadron #29||1998||11044|
+I|X-Wing: Rogue Squadron #30||1998||11048|
+I|X-Wing: Rogue Squadron #31||1998||11049|
+I|X-Wing: Rogue Squadron #32||1998||11047|
+I|X-Wing: Rogue Squadron #33||1998||11050|
+I|X-Wing: Rogue Squadron #34||1998||11052|
+I|X-Wing: Rogue Squadron #35||1998||11051|
+S|New Republic Era
+I|The Thrawn Trilogy: Heir to the Empire #1|limited|1995|9 ABY|11059|
+I|The Thrawn Trilogy: Heir to the Empire #2|limited|||11066|
+I|The Thrawn Trilogy: Heir to the Empire #3|limited|||11060|
+I|The Thrawn Trilogy: Heir to the Empire #4|limited|1996||11064|
+I|The Thrawn Trilogy: Heir to the Empire #5|limited|1996||11067|
+I|The Thrawn Trilogy: Heir to the Empire #6|limited|1996||11068|
+I|The Thrawn Trilogy: Dark Force Rising #1|limited|1997||11188|g
+I|The Thrawn Trilogy: Dark Force Rising #2|limited|1997||11186|
+I|The Thrawn Trilogy: Dark Force Rising #3|limited|1997||11187|
+I|The Thrawn Trilogy: Dark Force Rising #4|limited|1997||11190|
+I|The Thrawn Trilogy: Dark Force Rising #5|limited|||11189|
+I|The Thrawn Trilogy: Dark Force Rising #6|limited|||11191|
+I|The Thrawn Trilogy: The Last Command #1|limited|1997||11228|g
+I|The Thrawn Trilogy: The Last Command #2|limited|||11229|
+I|The Thrawn Trilogy: The Last Command #3|limited|1998||11230|
+I|The Thrawn Trilogy: The Last Command #4|limited|1998||11233|
+I|The Thrawn Trilogy: The Last Command #5|limited|1998||11235|
+I|The Thrawn Trilogy: The Last Command #6|limited|1998||11234|
+I|Dark Empire #1|limited|1991|10 ABY|10768|g
+I|Dark Empire #2|limited|1992||10767|
+I|Dark Empire #3|limited|1992||10769|
+I|Dark Empire #4|limited|1992||10770|
+I|Dark Empire #5|limited|1992||10771|
+I|Dark Empire #6|limited|1992||10772|
+I|Dark Empire II #1|limited|1994||10987|g
+I|Dark Empire II #2|limited|1995||10988|
+I|Dark Empire II #3|limited|1995||10989|
+I|Dark Empire II #4|limited|1995||10991|
+I|Dark Empire II #5|limited|1995||10990|
+I|Dark Empire II #6|limited|1995||10992|
+I|Boba Fett: Agent of Doom #1|oneshot|2000|11 ABY|11426|g
+I|Empire’s End #1|limited|1995||11071|g
+I|Empire’s End #2|limited|1995||11072|
+I|Crimson Empire #0|limited|1997|||g
+I|Crimson Empire #1|limited|1997||11239|
+I|Crimson Empire #2|limited|1998||11240|
+I|Crimson Empire #3|limited|1998||11241|
+I|Crimson Empire #4|limited|1998||11242|
+I|Crimson Empire #5|limited|1998||11244|
+I|Crimson Empire #6|limited|1998||11243|
+I|The Bounty Hunters #3|limited||||g
+I|Crimson Empire II: Council of Blood #1|limited|1998||11279|g
+I|Crimson Empire II: Council of Blood #2|limited|1998||11278|
+I|Crimson Empire II: Council of Blood #3|limited|1999||11280|
+I|Crimson Empire II: Council of Blood #4|limited|1999||11282|
+I|Crimson Empire II: Council of Blood #5|limited|1999||11283|
+I|Crimson Empire II: Council of Blood #6|limited|1999||11281|
+I|Jedi Academy: Leviathan #1|limited|1998|12 ABY|11275|g
+I|Jedi Academy: Leviathan #2|limited|1998||11276|
+I|Jedi Academy: Leviathan #3|limited|1998||11274|
+I|Jedi Academy: Leviathan #4|limited|1999||11277|
+I|Crimson Empire III: Empire Lost #1|limited|2011|13 ABY|11753|g
+I|Crimson Empire III: Empire Lost #2|limited|2011||11754|
+I|Crimson Empire III: Empire Lost #3|limited|2011||11755|
+I|Crimson Empire III: Empire Lost #4|limited|2012||11756|
+I|Crimson Empire III: Empire Lost #5|limited|2012||11758|
+I|Crimson Empire III: Empire Lost #6|limited|2012||11757|
+I|Star Wars: Union #1|limited|1999|19 ABY|26962|g
+I|Star Wars: Union #2|limited|1999||11400|
+I|Star Wars: Union #3|limited|2000||11403|
+I|Star Wars: Union #4|limited|2000||11401|
+S|New Jedi Order Era
+I|Star Wars: Chewbacca #1|limited|2000|25 ABY|11408|
+I|Star Wars: Chewbacca #2|limited|2000||11409|
+I|Star Wars: Chewbacca #3|limited|2000||11410|
+I|Star Wars: Chewbacca #4|limited|2000||11411|
+I|Star Wars: Invasion #0||2009|||g
+I|Star Wars: Invasion #1|limited|2009||11685|
+I|Star Wars: Invasion #2|limited|2009||11683|
+I|Star Wars: Invasion #3|limited|2009||11684|
+I|Star Wars: Invasion #4||2009||11686|
+I|Star Wars: Invasion #5||2009||11688|
+I|Star Wars: Invasion #6||2010|||
+I|Star Wars: Invasion #7||2010|||
+I|Star Wars: Invasion #8||2010|||
+I|Star Wars: Invasion #9||2010|||
+I|Star Wars: Invasion #10||2010|||
+I|Star Wars: Invasion #11||2010|||
+I|Star Wars: Invasion #12||2011|||
+I|Star Wars: Invasion #13||2011|||
+I|Star Wars: Invasion #14||2011|||
+I|Star Wars: Invasion #15||2011|||
+I|Star Wars: Invasion #16||2011|||
+S|Legacy Era
+I|Legacy #0||2006|130 ABY||
+I|Legacy #1||2006||11615|
+I|Legacy #8||2007||11620|g
+I|Legacy #2||2006|137 ABY|11616|g
+I|Legacy #3||||11614|
+I|Legacy #4||||11618|
+I|Legacy #5||||11619|
+I|Legacy #6||||11617|
+I|Legacy #7||2007||11622|
+I|Legacy #9||2007||11623|g
+I|Legacy #10||2007||11621|
+I|Legacy #11||2007||11625|
+I|Legacy #12||2007||11624|
+I|Legacy #13||2007||11626|
+I|Legacy #14||2007||11628|
+I|Legacy #15||2007||11627|
+I|Legacy #16||||11629|
+I|Legacy #17||||11632|
+I|Legacy #18|||||
+I|Legacy #19||2008|||
+I|Legacy #20||2008|||
+I|Legacy #21||2008|||
+I|Legacy #22||2008|||
+I|Legacy #23||2008|||
+I|Legacy #24||2008|||
+I|Legacy #25||2008|||
+I|Legacy #26||2008|||
+I|Legacy #27||2008|||
+I|Legacy #28||2008|||
+I|Legacy #29||2008|||
+I|Legacy #30||2008|||
+I|Legacy #31||2008|||
+I|Legacy #32||2009|||
+I|Legacy #33||2009|||
+I|Legacy #34||2009|||
+I|Legacy #35||2009|||
+I|Legacy #36||2009|||
+I|Legacy #37||2009|||
+I|Legacy #38||2009|||
+I|Legacy #39||2009|||
+I|Legacy #40||2009|||
+I|Legacy #41||2009|||
+I|Legacy #42||2009|||
+I|Legacy #43||2009|||
+I|Legacy #44||2010|||
+I|Legacy #45||2010|||
+I|Legacy #46||2010|||
+I|Legacy #47||2010|||
+I|Legacy #48||2010|138 ABY||
+I|Legacy #49||2010|||
+I|Legacy #50||2010|||
+I|Legacy: War #1|limited|2010||11717|g
+I|Legacy: War #2|limited|2011||11716|
+I|Legacy: War #3|limited|2011||11719|
+I|Legacy: War #4|limited|2011||11720|
+I|Legacy: War #5|limited|2011||11718|
+I|Legacy: War #6|limited|2011||11721|
+I|Legacy Vol. 2 #1||2013||11879|g
+I|Legacy Vol. 2 #2||2013||35605|
+I|Legacy Vol. 2 #3||2013||11880|
+I|Legacy Vol. 2 #4||2013||11882|
+I|Legacy Vol. 2 #5||2013||11881|
+I|Legacy Vol. 2 #6||2013||11883|
+I|Legacy Vol. 2 #7||2013||11884|
+I|Legacy Vol. 2 #8||2013||11885|
+I|Legacy Vol. 2 #9||2013||11886|
+I|Legacy Vol. 2 #10||2013||11887|
+I|Legacy Vol. 2 #11||2014||11892|
+I|Legacy Vol. 2 #12||2014||11889|
+I|Legacy Vol. 2 #13||2014||11894|
+I|Legacy Vol. 2 #14||2014||11895|
+I|Legacy Vol. 2 #15||2014||11896|
+I|Legacy Vol. 2 #16||2014||11897|
+I|Legacy Vol. 2 #17||2014||11898|
+I|Legacy Vol. 2 #18||2014||11899|

@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.5.0';
+const APP_VERSION = '3.6.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -34,20 +34,22 @@ function pubRange(s) {
   return a.y === b.y ? FULLMON[a.mo] + ' to ' + FULLMON[b.mo] + ' ' + b.y : FULLMON[a.mo] + ' ' + a.y + ' to ' + FULLMON[b.mo] + ' ' + b.y;
 }
 const isPre = c => c && c.era === 'pre';
-const isSW = c => c && c.era === 'sw';
-const chLabel = c => isSW(c) ? 'Star Wars ' + c.num + ': ' + c.name : isPre(c) ? 'Pre-Modern ' + c.num + ': ' + c.name : c.num ? 'Chapter ' + c.num + ': ' + c.name : c.name;
-const chNo = c => isSW(c) ? 'Star Wars Chapter ' + c.num : isPre(c) ? 'Pre-Modern Chapter ' + c.num : c.num ? 'Chapter ' + c.num : 'Prologue';
-const chAbbr = c => isSW(c) ? 'Star Wars ' + c.num : isPre(c) ? 'Pre-Modern ' + c.num : c.num ? 'Ch. ' + c.num : 'Prologue';
-const chList = c => (isSW(c) ? 'SW' + c.num + '. ' : isPre(c) ? 'PM' + c.num + '. ' : c.num ? c.num + '. ' : '') + c.name;
+const isSW = c => c && (c.era === 'sw' || c.era === 'swl');
+const isLeg = c => c && c.era === 'swl';
+const chLabel = c => isLeg(c) ? 'Legends ' + c.num + ': ' + c.name : isSW(c) ? 'Star Wars ' + c.num + ': ' + c.name : isPre(c) ? 'Pre-Modern ' + c.num + ': ' + c.name : c.num ? 'Chapter ' + c.num + ': ' + c.name : c.name;
+const chNo = c => isLeg(c) ? 'Legends Chapter ' + c.num : isSW(c) ? 'Star Wars Chapter ' + c.num : isPre(c) ? 'Pre-Modern Chapter ' + c.num : c.num ? 'Chapter ' + c.num : 'Prologue';
+const chAbbr = c => isLeg(c) ? 'Legends ' + c.num : isSW(c) ? 'Star Wars ' + c.num : isPre(c) ? 'Pre-Modern ' + c.num : c.num ? 'Ch. ' + c.num : 'Prologue';
+const chList = c => (isLeg(c) ? 'L' + c.num + '. ' : isSW(c) ? 'SW' + c.num + '. ' : isPre(c) ? 'PM' + c.num + '. ' : c.num ? c.num + '. ' : '') + c.name;
 /* Two universes. Marvel has two eras (Pre-Modern and Modern) that share one reading plan and Marvel time.
    Star Wars (added Nov. 29, 2026) is its own universe: its own chapters, galactic timeline and stats,
-   in Comic Book Reading Orders order. The daily goal, streak and calendar count both. */
-const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['sw', 'Star Wars']];
+   in Comic Book Reading Orders order. The daily goal, streak and calendar count both.
+   Star Wars has two eras of its own: Canon (Marvel, 2015 on) and Legends (Dark Horse, 1991-2014, added Nov. 29, 2026). */
+const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['sw', 'Canon'], ['swl', 'Legends']];
 const UNIS = [['marvel', 'Marvel'], ['sw', 'Star Wars']];
-let era = (() => { try { const v = localStorage.getItem('rt-era'); return v === 'pre' || v === 'sw' ? v : 'modern'; } catch (e) { return 'modern'; } })();
-const eraOf = c => isSW(c) ? 'sw' : isPre(c) ? 'pre' : 'modern';
+let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'sw', 'swl'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
+const eraOf = c => isLeg(c) ? 'swl' : isSW(c) ? 'sw' : isPre(c) ? 'pre' : 'modern';
 const eraCh = (e = era) => chapters.filter(c => eraOf(c) === e);
-const uniOfEra = e => e === 'sw' ? 'sw' : 'marvel';
+const uniOfEra = e => e === 'sw' || e === 'swl' ? 'sw' : 'marvel';
 const uni = () => uniOfEra(era);
 const uniOf = c => uniOfEra(eraOf(c));
 const uniEras = (u = uni()) => ERAS.filter(([k]) => uniOfEra(k) === u);
@@ -72,7 +74,7 @@ function planCur(u = uni()) { // the unfinished chapter you read from most recen
 }
 const segSwitch = (L, cur, act, label, cls) => `<div class="seg erasw${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${label}">${L.map(([k, l]) => `<button role="radio" aria-checked="${cur === k}" class="${cur === k ? 'on' : ''}" data-act="${act}" data-v="${k}">${l}</button>`).join('')}</div>`;
 const uniSwitch = () => hasSW() ? segSwitch(UNIS, uni(), 'uni', 'Universe', 'unisw') : '';
-const eraSwitch = () => uni() === 'marvel' && eraCh('pre').length ? segSwitch(uniEras('marvel'), era, 'era', 'Era', hasSW() ? 'sub' : '') : '';
+const eraSwitch = () => { const E = uniEras().filter(([k]) => eraCh(k).length); return E.length > 1 ? segSwitch(E, era, 'era', 'Era', hasSW() ? 'sub' : '') : ''; };
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 
 const I = {
@@ -610,7 +612,7 @@ function home() {
   ${banner()}${hero}
   <div class="bento">${goalCard(m, wk, wsum)}
     <div class="tile streak"><span class="flame">${I.flame}</span><div><b>${fmt(s)}</b><span class="lbl">day streak</span>${goal ? `<small>Goal met ${hit} of the last 7 days</small>` : ''}</div></div>
-    <button class="tile era" data-act="nav" data-h="stats"><span class="trow"><span>${era === 'pre' ? 'Pre-Modern era' : era === 'sw' ? 'Star Wars' : 'Modern era'}</span><span>${(last7 / 7).toFixed(1)} a day</span></span><span><b>${ep.toFixed(1)}%</b><span class="meter" style="display:block"><i style="width:${Math.min(100, ep)}%"></i></span><small>${fmt(etot)} of ${fmt(guide)} issues</small></span></button>
+    <button class="tile era" data-act="nav" data-h="stats"><span class="trow"><span>${era === 'pre' ? 'Pre-Modern era' : era === 'sw' ? (eraCh('swl').length ? 'Star Wars canon' : 'Star Wars') : era === 'swl' ? 'Star Wars Legends' : 'Modern era'}</span><span>${(last7 / 7).toFixed(1)} a day</span></span><span><b>${ep.toFixed(1)}%</b><span class="meter" style="display:block"><i style="width:${Math.min(100, ep)}%"></i></span><small>${fmt(etot)} of ${fmt(guide)} issues</small></span></button>
     ${u ? `<button class="nudge" data-act="unratednav">${I.star}<span>${plural(u, 'finished arc')} to rate</span>${I.chev}</button>` : ''}
   </div>
   ${f ? `<p class="fc">At your pace, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
@@ -623,7 +625,7 @@ function home() {
 /* ================= CHAPTERS ================= */
 function chaptersView() {
   const cur = curChapter(), L = eraCh(), done = L.filter(c => readCount(c.id) >= c.total).length;
-  return `${appbar('Chapters', `${done} of ${L.length} finished`)}${banner()}${uniSwitch()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : era === 'sw' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Every Marvel-era Star Wars comic in Comic Book Reading Orders order. The chapter breaks are Longbox’s own.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
+  return `${appbar('Chapters', `${done} of ${L.length} finished`)}${banner()}${uniSwitch()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : era === 'sw' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Every Marvel-era Star Wars comic in Comic Book Reading Orders order. The chapter breaks are Longbox’s own.</p>' : era === 'swl' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Dark Horse Star Wars comics from 1991 to 2014, now Legends, in Comic Book Reading Orders order. Each chapter is one of the site’s eras.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
 }
 
 /* ================= CHAPTER DETAIL ================= */
@@ -971,7 +973,7 @@ function statsView() {
     ${(() => { const f = chapterForecast(S.m, planOrder()); if (!f.length) return ''; const left = S.guide - S.etot;
       const need = d => Math.ceil(left / Math.max(1, Math.round((parse(d) - parse(today())) / 864e5)));
       const y = new Date().getFullYear(), tg = [[`${y + 1}-06-30`, 'By June 30, ' + (y + 1)], [`${y + 1}-12-31`, 'By the end of ' + (y + 1)], [`${y + 2}-12-31`, 'By the end of ' + (y + 2)]].filter(([d]) => d > today());
-      return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day${uni() === 'sw' ? ', in order' : eraCh('pre').length ? ', reading Pre-Modern first and then Modern' : ''}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
+      return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day${uni() === 'sw' ? (eraCh('swl').length ? ', reading Canon first and then Legends' : ', in order') : eraCh('pre').length ? ', reading Pre-Modern first and then Modern' : ''}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
       <section class="panel"><h3>${uni() === 'sw' ? 'To finish Star Wars' : 'To finish the whole guide'}</h3><p class="k">Issues a day you'd need from today.</p>${tg.map(([d, l]) => kv(l, `${fmt(need(d))} a day`)).join('')}</section>`; })()}
     <section class="panel"><h3>By weekday</h3><div class="rows">${S.dow.map((v, i) => hbar(DOW[i], v, dmax)).join('')}</div></section>`;
   } else if (statTab === 'ratings') {
@@ -993,7 +995,7 @@ function statsView() {
   } else if (statTab === 'universe') {
     const cmax = S.chars[0] ? S.chars[0][1] : 1, wmax = S.writers[0] ? S.writers[0][1] : 1;
     const evs = S.events.filter(e => e.read > 0).sort((a, b) => b.read / b.total - a.read / a.total), evDone = S.events.filter(e => e.read >= e.total).length;
-    body = `${timeline(true, eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${S.galTime ? kv('Galactic time', esc(S.galTime)) : ''}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
+    body = `${timeline(true, uni() === 'sw' ? era : eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${S.galTime ? kv('Galactic time', esc(S.galTime)) : ''}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
     <section class="panel"><h3>Most-read characters</h3><div class="rows">${S.chars.map(([k, v]) => hbar(esc(k), v, cmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
     <section class="panel"><h3>Most-read writers</h3><p class="k">${uni() === 'sw' ? 'Star Wars writer credits aren’t in yet.' : 'Writer credits cover part of the guide so far.'}</p><div class="rows">${S.writers.map(([k, v]) => hbar(esc(k), v, wmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
     ${!S.events.length ? '' : `<section class="panel"><h3>Events</h3><p class="k">${evDone} of ${S.events.length} finished.</p>${evs.map(e => `<div class="ev${e.read >= e.total ? ' done' : ''}"><b style="font-weight:500">${esc(e.name)}</b><span>${e.read} / ${e.total}</span><div class="meter"><i style="width:${e.read / e.total * 100}%"></i></div></div>`).join('')}
@@ -1003,7 +1005,7 @@ function statsView() {
     body = `${S.nextMs ? `<section class="panel"><h3>Next milestone</h3>${kv('Issue ' + fmt(S.nextMs), plural(S.nextMs - all, 'issue') + ' to go')}${S.pace > 0 ? kv('Expected', esc(longDate(iso(addDays(new Date(), Math.ceil((S.nextMs - all) / S.pace)))))) : ''}<div class="meter" style="margin-top:10px"><i style="width:${all / S.nextMs * 100}%"></i></div></section>` : ''}
     <section class="panel"><h3>Reached</h3>${S.ms.map(x => `<div class="ml"><span class="dot${x.ch ? ' c' : ''}"></span><span>${esc(x.label)}</span><span>${esc(short(x.date))}</span></div>`).join('') || '<p class="k">Your first issue unlocks the first milestone.</p>'}</section>`;
   }
-  return `${appbar('Stats', `${fmt(S.all)} issues · ${S.readingDays} reading days`)}${banner()}${uniSwitch()}
+  return `${appbar('Stats', `${fmt(S.all)} issues · ${S.readingDays} reading days`)}${banner()}${uniSwitch()}${eraSwitch()}
   <div class="tabs2" role="tablist">${tabs.map(([k, l]) => `<button class="chip${statTab === k ? ' on' : ''}" data-act="stattab" data-t="${k}" role="tab" aria-selected="${statTab === k}">${l}</button>`).join('')}</div>${body}`;
 }
 
@@ -1028,9 +1030,9 @@ function settingsView() {
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
-  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(hasSW() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv(k === 'sw' ? l : `${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(hasSW() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
+  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(hasSW() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('swl').length ? kv('Legends order', '<a href="https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv(k === 'sw' ? 'Star Wars canon' : k === 'swl' ? 'Star Wars Legends' : `${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(hasSW() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
-    <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel${hasSW() ? ', Lucasfilm, the Continuity Guide or Comic Book Reading Orders' : ' or the Continuity Guide'}.</p></section>`;
+    <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel${hasSW() ? ', Lucasfilm, Dark Horse, the Continuity Guide or Comic Book Reading Orders' : ' or the Continuity Guide'}.</p></section>`;
 }
 
 
@@ -1108,20 +1110,25 @@ function eventYears() {
 }
 /* Galactic time for Star Wars: in-universe years, BBY as negative numbers. The scale is squeezed at the
    far end so the High Republic's centuries don't push the movie eras into a corner. */
-function galYears(c) { const m = /(\d+)(?:-(\d+))?\s*(BBY|ABY)/.exec(c.years || ''); if (!m) return [0, 0]; const k = m[3] === 'BBY' ? -1 : 1, a = +m[1] * k, b = (m[2] ? +m[2] : +m[1]) * k; return [Math.min(a, b), Math.max(a, b)]; }
-const GAL = [[-400, 0], [-50, 15], [0, 55], [5, 80], [36, 100]];
+function galYears(c) { // "382-232 BBY", "0-3 ABY", "19 BBY-4 ABY" or "25,793 BBY" -> [from, to], BBY negative
+  const s = String(c.years || '').replace(/,/g, ''), t = [...s.matchAll(/(\d+)(?:-(\d+))?\s*(BBY|ABY)/g)]; if (!t.length) return [0, 0];
+  const ys = t.flatMap(m => { const k = m[3] === 'BBY' ? -1 : 1; return m[2] ? [+m[1] * k, +m[2] * k] : [+m[1] * k]; }); return [Math.min(...ys), Math.max(...ys)]; }
+// Squeezed scales: canon from the High Republic on, Legends from Dawn of the Jedi to Legacy.
+const GALS = { sw: [[-400, 0], [-50, 15], [0, 55], [5, 80], [36, 100]], swl: [[-26000, 0], [-5000, 12], [-1000, 28], [-60, 36], [0, 56], [5, 68], [30, 82], [140, 100]] };
+let GAL = GALS.sw;
 function galx(y) { for (let i = 1; i < GAL.length; i++) { const [y0, x0] = GAL[i - 1], [y1, x1] = GAL[i]; if (y <= y1) return Math.max(0, x0 + (Math.max(y, y0) - y0) / (y1 - y0) * (x1 - x0)); } return 100; }
 const galLabel = y => y < 0 ? fmt(-y) + ' BBY' : y > 0 ? fmt(y) + ' ABY' : 'Yavin';
-function galTimeline(full) {
-  const L = eraCh('sw'), cur = curChapter('sw'), started = L.some(c => readCount(c.id) > 0);
+function galTimeline(full, e = 'sw') {
+  GAL = GALS[e] || GALS.sw;
+  const L = eraCh(e), cur = curChapter(e), started = L.some(c => readCount(c.id) > 0);
   let now = null;
   if (cur && started) { const [a, b] = galYears(cur); now = a + (b - a) * Math.min(1, readCount(cur.id) / cur.total); } // how far into the chapter's span you are
   const rows = []; // chapters that overlap in time stack on rows of their own
   const bands = L.map(c => { const [a, b] = galYears(c), x = galx(a), w = Math.max(1.6, galx(b) - x); let r = rows.findIndex(e => x >= e + .6); if (r < 0) r = rows.length; rows[r] = x + w;
     return `<i class="${c === cur ? 'cur' : readCount(c.id) >= c.total ? 'done' : ''}" style="left:${x}%;width:${w}%;top:${r * 7}px;background:${c.colors[1]}" title="${esc(chLabel(c))}"></i>`; }).join('');
-  const ticks = [[-382, '382 BBY'], [-19, '19 BBY'], [0, 'Yavin'], [4, '4 ABY'], [35, '35 ABY']].map(([y, l], i, A) => `<span style="left:${galx(y)}%${i === A.length - 1 ? ';transform:translateX(-100%)' : ''}">${l}</span>`).join('');
+  const ticks = (e === 'swl' ? [[-25793, '25,793 BBY'], [0, 'Yavin'], [138, '138 ABY']] : [[-382, '382 BBY'], [-19, '19 BBY'], [0, 'Yavin'], [4, '4 ABY'], [35, '35 ABY']]).map(([y, l], i, A) => `<span style="left:${galx(y)}%${i === A.length - 1 ? ';transform:translateX(-100%)' : ''}">${l}</span>`).join('');
   return `<section class="tl${full ? ' full' : ''}" ${full ? '' : 'data-act="tlopen" role="button" tabindex="0"'}>
-    <div class="tlh"><h3>Galactic time</h3><span>${now !== null ? 'You’re in <b>' + esc(cur.years) + '</b>' : ''}</span></div>
+    <div class="tlh"><h3>Galactic time${e === 'swl' ? ': Legends' : ''}</h3><span>${now !== null ? 'You’re in <b>' + esc(cur.years) + '</b>' : ''}</span></div>
     <div class="tltrack"><div class="tlfill" style="width:${now !== null ? galx(now) : 0}%"></div>${now !== null ? `<div class="tlnow" style="left:${galx(now)}%"></div>` : ''}</div>
     <div class="tlbands" style="height:${Math.max(1, rows.length) * 7 + 8}px">${bands}</div>
     <div class="tlticks">${ticks}</div>
@@ -1129,7 +1136,7 @@ function galTimeline(full) {
   </section>`;
 }
 function timeline(full, e = era) {
-  if (e === 'sw') return galTimeline(full);
+  if (e === 'sw' || e === 'swl') return galTimeline(full, e);
   const now = marvelNow(e), cur = curChapter(e), other = e === 'pre' ? 'modern' : 'pre', hasPre = eraCh('pre').length > 0;
   const onow = hasPre ? marvelNow(other) : null;
   const mLab = v => FULLMON[Math.floor((v % 1) * 12 + .001)] + ' ' + Math.floor(v);
@@ -1363,7 +1370,7 @@ document.addEventListener('click', e => {
       if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
     case 'stattab': statTab = b.dataset.t; render(); window.scrollTo(0, 0); break;
     case 'psort': peopleSort = b.dataset.v; render(); break;
-    case 'era': eraTouched = true; era = b.dataset.v === 'pre' ? 'pre' : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
+    case 'era': eraTouched = true; era = ERAS.some(([k]) => k === b.dataset.v) ? b.dataset.v : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
     case 'uni': { const u = b.dataset.v === 'sw' ? 'sw' : 'marvel'; if (u === uni()) break; eraTouched = true; era = eraOf(planCur(u)); try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); const c = curChapter(); if (cat[c.id] === undefined) loadCat(c.id).then(() => render()); render(); window.scrollTo(0, 0); break; }
     case 'pfilter': sf = { w: '', c: '', e: '', r: '', s: '' }; sf[b.dataset.kind] = b.dataset.k; q = ''; navTo('search'); break;
     case 'fclear': sf = { w: '', c: '', e: '', r: '', s: '' }; refreshSearch(); if (sheetOpen) filterSheet(); break;

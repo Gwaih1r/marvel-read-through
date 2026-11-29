@@ -383,3 +383,51 @@ Object.assign(ART, {
     <g fill="#ff5a2d"><path d="M118 250c-6-20 8-28 4-46 14 16 16 30 8 46z"/><path d="M168 246c-6-22 10-30 6-50 14 16 16 34 6 50z"/><path d="M146 200c-4-16 6-22 3-36 10 12 12 24 6 36z"/></g>
     ${embers(312, 70, '#ff8a50', 60, 300)}`
 });
+
+// Star Wars Legends chapters (401 to 407): original scenes, same rules as above.
+Object.assign(ART, {
+  // Before the Republic: ancient temples on a world circled by a ring of moons
+  401: () => `<defs>${grad('l1', '#0d0716', '#2b1a3a')}${glow('l1g', '#c9a0ff', .9)}</defs><rect width="300" height="400" fill="url(#l1)"/>${stars(90, 401, 260, .8)}
+    <circle cx="150" cy="120" r="120" fill="url(#l1g)" opacity=".45"/>${planet('l1p', 150, 120, 52, '#efe0ff', '#6a3fa0', .5)}
+    <g fill="#e4d2ff">${[0, 1, 2, 3, 4, 5, 6].map(i => { const a = i / 7 * Math.PI * 2; return `<circle cx="${(150 + Math.cos(a) * 92).toFixed(0)}" cy="${(120 + Math.sin(a) * 30).toFixed(0)}" r="${4 + i % 3}"/>`; }).join('')}</g>
+    <path d="M0 330q75-40 150-20t150-10V400H0z" fill="#120a1c"/>
+    <g fill="#120a1c"><path d="M60 320V270h14v-16h12v-14h10v14h12v16h14v50z"/><path d="M190 316v-38h12v-14h10v-12h8v12h10v14h12v38z"/></g>
+    <g fill="#c9a0ff" opacity=".8"><rect x="88" y="290" width="6" height="10"/><rect x="214" y="290" width="5" height="9"/></g>`,
+
+  // Old Republic: two fleets of old sailing-shaped starships trading fire over a molten world
+  402: () => `<defs>${grad('l2', '#140402', '#3a1206')}${glow('l2g', '#ff8a3d', 1)}</defs><rect width="300" height="400" fill="url(#l2)"/>${stars(60, 402, 400, .6)}
+    <circle cx="150" cy="420" r="200" fill="url(#l2g)" opacity=".6"/>${planet('l2p', 150, 470, 210, '#ffb36b', '#5a1604', .3)}
+    <g stroke="#ffd2a8" stroke-width="1.4" opacity=".7">${[[70, 120, 220, 170], [90, 180, 210, 140], [60, 220, 230, 230]].map(([a, b, c, d]) => `<path d="M${a} ${b}L${c} ${d}"/>`).join('')}</g>
+    <g fill="#1a0602">${[[50, 110, 1], [70, 180, 1], [45, 220, 1], [240, 165, -1], [225, 135, -1], [250, 230, -1]].map(([x, y, f]) => `<g transform="translate(${x} ${y}) scale(${f} 1)"><path d="M-18 0h30l8-5-8-5h-30z"/><path d="M-6 -10l6-16 4 16z"/></g>`).join('')}</g>`,
+
+  // Rise of the Empire: a temple city at night with a hooded watcher's silhouette in red light
+  403: () => `<defs>${grad('l3', '#060a14', '#14223a')}${glow('l3g', '#ff4040', .8)}</defs><rect width="300" height="400" fill="url(#l3)"/>${stars(50, 403, 180, .6)}
+    <circle cx="230" cy="90" r="40" fill="#cfd8e6" opacity=".85"/>
+    ${skyline(403, 340, '#04070e', { lit: '#8fb3ff', max: 140 })}${spire(150, 340, 230, '#04070e')}
+    <circle cx="150" cy="260" r="110" fill="url(#l3g)" opacity=".35"/>`,
+
+  // Rebellion: a battered rebel base carved into an ice ridge, shuttle lights coming in at dusk
+  404: () => `<defs>${grad('l4', '#1a0505', '#5a1414')}${glow('l4g', '#ffb0a0', .8)}</defs><rect width="300" height="400" fill="url(#l4)"/>${stars(60, 404, 200, .7)}
+    <circle cx="80" cy="100" r="60" fill="url(#l4g)" opacity=".5"/>
+    <path d="M0 300L60 220 120 260 190 190 300 280V400H0z" fill="#e9eef5"/><path d="M0 330L80 270 160 300 240 250 300 300V400H0z" fill="#c4ccd8"/>
+    
+    <g fill="#ffd27a">${[[60, 140], [100, 160], [140, 175]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/><path d="M${x} ${y}l-16 -8" stroke="#ffd27a" stroke-width="1" opacity=".5"/>`).join('')}</g>`,
+
+  // New Republic: a new capital city rising under clear teal skies, one shadowy fleet on the horizon
+  405: () => `<defs>${grad('l5', '#06201f', '#4fd1c5')}${glow('l5g', '#eafffb', .9)}</defs><rect width="300" height="400" fill="url(#l5)"/>
+    <circle cx="220" cy="110" r="70" fill="url(#l5g)" opacity=".7"/><circle cx="220" cy="110" r="22" fill="#f4fffd"/>
+    <g fill="#0a2e2c" opacity=".7">${[[30, 60], [60, 52], [90, 64], [45, 80]].map(([x, y]) => `<path d="M${x} ${y}h20l4 3-4 3h-20z"/>`).join('')}</g>
+    ${skyline(405, 330, '#0a2e2c', { lit: '#c8fff7', max: 120, litOp: .5 })}${spire(110, 330, 200, '#0a2e2c')}<rect y="330" width="300" height="70" fill="#062220"/>`,
+
+  // New Jedi Order: living, coral-like invasion ships blooming out of the dark
+  406: () => `<defs>${grad('l6', '#060a02', '#1f2a0a')}${glow('l6g', '#a3d14f', .9)}</defs><rect width="300" height="400" fill="url(#l6)"/>${stars(70, 406, 400, .6)}
+    <circle cx="150" cy="200" r="150" fill="url(#l6g)" opacity=".3"/>
+    <g fill="#3a4a14" stroke="#a3d14f" stroke-width="1.5">${[[150, 190, 60], [70, 290, 34], [240, 110, 28], [230, 300, 22]].map(([x, y, r]) => `<path d="M${x - r} ${y}c0-${r} ${r * .4}-${r * 1.2} ${r}-${r * .9}c${r * .7} ${r * .2} ${r} ${r * .6} ${r} ${r * .9}s-${r * .5} ${r}-${r} ${r}-${r}-${r * .3}-${r}-${r}z"/>`).join('')}</g>
+    <g fill="#d8ff8a">${[[150, 190], [70, 290], [240, 110], [230, 300]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join('')}</g>`,
+
+  // Legacy: a scarred, red-lit world far in the future with a lone ship running from it
+  407: () => `<defs>${grad('l7', '#0c0208', '#2a0a1a')}${glow('l7g', '#ff5fa2', .9)}</defs><rect width="300" height="400" fill="url(#l7)"/>${stars(90, 407, 400, .7)}
+    <circle cx="150" cy="300" r="170" fill="url(#l7g)" opacity=".45"/>${planet('l7p', 150, 330, 130, '#ff9cc6', '#4a0a24', .55)}
+    <g stroke="#2a0a1a" stroke-width="3" fill="none" opacity=".6"><path d="M50 300l40 10 30-20 40 16 50-12M70 350l50-10 40 14 50-6"/></g>
+    <g transform="translate(200 120) rotate(-30)"><path d="M-12 0h20l6 4-6 4h-20z" fill="#ffd6e8"/><path d="M-12 4h-30" stroke="#ff5fa2" stroke-width="2" opacity=".7"/></g>`
+});

@@ -1,6 +1,6 @@
 # Longbox
 
-A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, plus every Marvel-era Star Wars comic in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
+A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, plus every Marvel-era Star Wars comic (canon) and the Dark Horse Star Wars Legends comics, both in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
 
 ## Files
 
@@ -9,6 +9,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `data/chapters.json`: chapter list, years and summaries
 - `data/c100.json` to `data/c125.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
+- `data/c401.json` to `data/c407.json`: Star Wars Legends, one chapter per era on the [Dark Horse order](https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/), built by `tools/build_starwars_legends.py` from `tools/starwars_legends_cbro.txt` in the same row format
 - `firestore.rules`: database rules to paste into the Firebase console
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
 - `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)

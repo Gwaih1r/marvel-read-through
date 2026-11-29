@@ -391,7 +391,7 @@ img.art{object-fit:cover}
 .tlev span{color:var(--dim);font-size:12px}
 .tlev b{font-weight:500}
 .tlev em{font-style:normal;color:var(--dim);font-size:12px;white-space:nowrap}
-.tlev.gal div{grid-template-columns:92px minmax(0,1fr) auto}
+.tlev.gal div{grid-template-columns:112px minmax(0,1fr) auto}
 .tlev .done em{color:var(--gold)}
 
 /* search */
