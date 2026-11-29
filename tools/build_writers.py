@@ -8,10 +8,10 @@ import json, glob, sys, os
 os.chdir(os.path.dirname(os.path.abspath(__file__)) + '/..')
 L = json.load(open('tools/writers.json'))
 low = {k.lower(): v for k, v in L.items()}
-# Kyle is reading the Pre-Modern era first (Nov. 28, 2026), so its files come first. He skipped
-# Pre-Modern 1 and 2 (c201, c202), so those come last, after every Modern chapter.
+# Kyle hid the Pre-Modern era on Nov. 29, 2026 and is back on Modern, so Modern files come first.
+# Pre-Modern follows in case he brings it back, with 1 and 2 (c201, c202, skipped Nov. 28) last.
 LAST = ['data/c201.json', 'data/c202.json']
-files = [f for f in sorted(glob.glob('data/c2[0-9][0-9].json')) if f not in LAST] + sorted(glob.glob('data/c1[0-9][0-9].json')) + [f for f in LAST if os.path.exists(f)]
+files = sorted(glob.glob('data/c1[0-9][0-9].json')) + [f for f in sorted(glob.glob('data/c2[0-9][0-9].json')) if f not in LAST] + [f for f in LAST if os.path.exists(f)]
 mode = sys.argv[1] if len(sys.argv) > 1 else ''
 if mode == 'todo':
     seen = set()
