@@ -62,9 +62,9 @@ body.hasnext .view{padding-bottom:calc(var(--nav) + var(--bot) + 140px)}
 .erasw button{border-radius:var(--pill)}
 .appbar.home .erasw{order:3;flex:1 0 100%;margin:0;background:var(--glass);border:1px solid var(--glassb)}
 /* Marvel's era switch sits under the universe switch once Star Wars is in */
-.erasw.sub{max-width:320px;margin:-2px 0 14px;background:var(--card)}
-.erasw.sub button{min-height:34px;font-size:13px}
-.appbar.home+.erasw.sub{margin-top:2px}
+.erasw.sub{margin:0 0 14px}
+.appbar.home+.erasw.sub{background:var(--glass);border:1px solid var(--glassb)}
+.appbar.home+.erasw.sub button{min-height:36px;padding:0 12px;white-space:nowrap}
 @media(min-width:400px){.appbar.home .erasw{order:0;flex:0 0 auto;display:flex}.appbar.home .erasw button{min-height:36px;padding:0 12px;white-space:nowrap}}
 
 /* covers */

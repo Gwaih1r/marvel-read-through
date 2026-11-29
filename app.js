@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.6.0';
+const APP_VERSION = '3.6.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -74,7 +74,8 @@ function planCur(u = uni()) { // the unfinished chapter you read from most recen
 }
 const segSwitch = (L, cur, act, label, cls) => `<div class="seg erasw${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${label}">${L.map(([k, l]) => `<button role="radio" aria-checked="${cur === k}" class="${cur === k ? 'on' : ''}" data-act="${act}" data-v="${k}">${l}</button>`).join('')}</div>`;
 const uniSwitch = () => hasSW() ? segSwitch(UNIS, uni(), 'uni', 'Universe', 'unisw') : '';
-const eraSwitch = () => { const E = uniEras().filter(([k]) => eraCh(k).length); return E.length > 1 ? segSwitch(E, era, 'era', 'Era', hasSW() ? 'sub' : '') : ''; };
+const ERA_SHOWN = ['pre', 'modern', 'swl', 'sw']; // switch order: Legends sits left of Canon (Kyle's call, Nov. 29, 2026); the reading plan still goes Canon first
+const eraSwitch = () => { const E = uniEras().filter(([k]) => eraCh(k).length).sort((a, b) => ERA_SHOWN.indexOf(a[0]) - ERA_SHOWN.indexOf(b[0])); return E.length > 1 ? segSwitch(E, era, 'era', 'Era', hasSW() ? 'sub' : '') : ''; };
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 
 const I = {
