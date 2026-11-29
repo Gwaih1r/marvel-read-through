@@ -4,6 +4,12 @@ Source: Comic Book Reading Orders, Star Wars (Dark Horse) Reading Order
 https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/ (pulled Nov. 29, 2026).
 Each chapter is one of the site's seven era sections.
 
+Marvel's original Star Wars series (1977-86, plus #108 from 2019), its three Annuals and the 1983 Return of the Jedi
+adaptation aren't on that list. They're slotted in by Wookieepedia's Timeline of Legends media
+(https://starwars.fandom.com/wiki/Timeline_of_Legends_media, pulled Nov. 29, 2026; tools/starwars_legends_wookieepedia.txt):
+each Marvel issue goes right after the nearest Dark Horse comic that comes before it on that timeline.
+Wookieepedia has no Marvel app ids for them, so they carry 0 (no link).
+
 Dump format, one line each:
   S|section name
   N|note text
@@ -21,6 +27,86 @@ import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 SRC = os.path.join(ROOT, 'tools', 'starwars_legends_cbro.txt')
+WOOK = os.path.join(ROOT, 'tools', 'starwars_legends_wookieepedia.txt')
+# On-sale years from Wookieepedia's Star Wars (1977) page.
+MARVEL_YEARS = {**{n: '1977' for n in range(1, 10)}, **{n: '1978' for n in range(10, 22)}, **{n: '1979' for n in range(22, 34)},
+                **{n: '1980' for n in range(34, 46)}, **{n: '1981' for n in range(46, 58)}, **{n: '1982' for n in range(58, 70)},
+                **{n: '1983' for n in range(70, 82)}, **{n: '1984' for n in range(82, 94)}, **{n: '1985' for n in range(94, 105)},
+                **{n: '1986' for n in range(105, 108)}, 108: '2019'}
+ANNUAL_YEARS = {1: '1979', 2: '1982', 3: '1983'}
+MARVEL_NOTE = "Marvel's original Star Wars series (1977-86) starts here. Its issues are placed by Wookieepedia's Legends timeline, so they weave in and out of the Dark Horse books from here to the New Republic."
+
+
+def norm(t):
+    t = t.replace('\u2019', "'").lower()
+    t = re.sub(r'\(\d{4}\)', ' ', t); t = re.sub(r'^star wars: ', '', t)
+    t = re.sub(r'[:\u2014\u2013\-,.!?]', ' ', t); t = t.replace('#', ' ')
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def marvel_item(title):
+    m = re.match(r'Star Wars \(1977\) (\d+)\b', title)
+    if m: n = int(m[1]); return f'Star Wars (1977) #{n}', MARVEL_YEARS[n]
+    m = re.match(r'Star Wars Annual \(1977\) (\d+)\b', title)
+    if m: n = int(m[1]); return f'Star Wars Annual (1977) #{n}', ANNUAL_YEARS[n]
+    m = re.match(r'Return of the Jedi (\d)\b', title)
+    if m: return f'Return of the Jedi (1983) #{m[1]}', '1983' if m[1] == '1' else ''
+    return None
+
+
+# Wookieepedia names the site doesn't use.
+ALIAS = {"the bounty hunters scoundrel's wages": 'the bounty hunters 2', 'the bounty hunters aurra sing': 'the bounty hunters 1',
+         'the bounty hunters kenix kil': 'the bounty hunters 3'}
+
+
+def weave(lines):
+    """Insert the Marvel issues into the site's list, following Wookieepedia's order.
+    Anchors are Dark Horse issues in the same era section. The site and Wookieepedia don't always agree on
+    the order of the Dark Horse books, so only the longest run of anchors that both put in the same order
+    counts; each Marvel issue goes after the last of those that Wookieepedia lists before it."""
+    sec_of, cur, key_at, sec_start = [], None, {}, {}
+    for k, line in enumerate(lines):
+        p = line.split('|')
+        if p[0] == 'S': cur = SECTION[p[1]]; sec_start[cur] = k
+        sec_of.append(cur)
+        if p[0] == 'I': key_at.setdefault(norm(p[1]), k)
+    WSEC = {'Rebe': 404, 'New ': 405}
+    events = []  # (section, 'a', site index) or (section, 'm', item)
+    for line in open(WOOK, encoding='utf-8'):
+        era, _, title = line.rstrip('\n').split('|', 2)
+        sec = WSEC.get(era)
+        mi = marvel_item(title)
+        if mi:
+            assert sec, title; events.append((sec, 'm', mi)); continue
+        clean = title.replace(' \u2020', '').replace(' \u2021', '')
+        m = re.match(r'^(.+?\s\d+)\b', clean)  # keep "Series 12", drop Wookieepedia's notes after it
+        nk = norm(m[1] if m else re.sub(r'\s(?:Comic adaptation|Partial adaptation|Set |Starts |Reprints|Abridged|Adapts|Framing|Frame |Occurs |One |Issues |Month |Several |The New Essential).*$', '', clean))
+        nk = ALIAS.get(nk, nk)
+        k = key_at.get(nk, key_at.get(nk + ' 1'))  # one-shots have no number on Wookieepedia
+        if k is not None and sec and sec_of[k] == sec: events.append((sec, 'a', k))
+    keep = set()
+    for sec in set(e[0] for e in events):  # longest increasing run of anchors, per section
+        A = [e[2] for e in events if e[0] == sec and e[1] == 'a']
+        best, prev = [1] * len(A), [-1] * len(A)
+        for i in range(len(A)):
+            for j in range(i):
+                if A[j] < A[i] and best[j] + 1 > best[i]: best[i], prev[i] = best[j] + 1, j
+        i = max(range(len(A)), key=lambda x: best[x]) if A else -1
+        while i >= 0: keep.add(A[i]); i = prev[i]
+    after, anchor = {}, {}
+    for sec, kind, v in events:
+        if kind == 'a':
+            if v in keep: anchor[sec] = v
+        else: after.setdefault(anchor.get(sec, sec_start[sec]), []).append(v)
+    out, first = [], True
+    for k, line in enumerate(lines):
+        out.append(line)
+        for t, y in after.get(k, []):
+            if first: out.append('N|' + MARVEL_NOTE); first = False
+            out.append(f'I|{t}||{y}||0|g')
+    print('woven in', sum(len(v) for v in after.values()), 'Marvel issues')
+    return out
+
 URL = 'https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/'
 
 # Darth Maul: Son of Dathomir is canon, and Longbox already has it in Star Wars Chapter 2 (Fall of the Jedi).
@@ -39,7 +125,7 @@ CHAP = [
  (403, 'Rise of the Empire', ['#14223a', '#6fa8ff'],
   "The prequel years and the dark stretch after them. Dark Horse's Republic series runs alongside the movies and the Clone Wars, and Dark Times and Purge follow the Jedi who survived with Darth Vader on their trail."),
  (404, 'Rebellion', ['#3a0a0a', '#ff4d4d'],
-  "The original trilogy years. Empire and Rebellion fill in the war around A New Hope, and Shadows of the Empire covers the year before Return of the Jedi."),
+  "The original trilogy years. Marvel's original Star Wars series runs through the whole stretch alongside Dark Horse's Empire and Rebellion, and Shadows of the Empire covers the year before Return of the Jedi."),
  (405, 'New Republic', ['#0f2a2a', '#4fd1c5'],
   "The war is won, but the Empire isn't finished. Grand Admiral Thrawn takes command of what's left of the Imperial fleet in the Thrawn Trilogy adaptations, and Dark Empire raises a threat even bigger than his."),
  (406, 'New Jedi Order', ['#1f2a0a', '#a3d14f'],
@@ -51,7 +137,7 @@ SECTION = {'Before the Republic': 401, 'Old Republic Era': 402, 'Rise of the Emp
            'New Republic Era': 405, 'New Jedi Order Era': 406, 'Legacy Era': 407}
 
 # Lead character, team or series family, for the character stats.
-LEAD = {'Star Wars: Republic': 'Republic', 'Jedi: The Dark Side': 'Qui-Gon Jinn', 'Qui-Gon and Obi-Wan': 'Obi-Wan Kenobi',
+LEAD = {'Star Wars (1977)': 'Star Wars', 'Star Wars Annual (1977)': 'Star Wars', 'Return of the Jedi (1983)': 'Star Wars', 'Star Wars: Republic': 'Republic', 'Jedi: The Dark Side': 'Qui-Gon Jinn', 'Qui-Gon and Obi-Wan': 'Obi-Wan Kenobi',
         'Jedi Council': 'Mace Windu', 'Jango Fett': 'Jango Fett', 'Zam Wesell': 'Zam Wesell', 'Starfighter': 'Nym',
         'Blood Ties': 'Boba Fett', 'Jedi Quest': 'Anakin Skywalker', 'The Thrawn Trilogy': 'Thrawn', 'Dark Empire II': 'Dark Empire',
         'Crimson Empire II': 'Crimson Empire', 'Crimson Empire III': 'Crimson Empire', 'Star Wars: Union': 'Luke Skywalker',
@@ -100,8 +186,8 @@ def main():
     cid = lambda name: chars.index(name) if name in chars else (chars.append(name) or len(chars) - 1)
 
     secs, cur, pend, galnow = {}, None, [], None
-    for line in open(SRC, encoding='utf-8'):
-        p = line.rstrip('\n').split('|')
+    for line in weave(open(SRC, encoding='utf-8').read().rstrip('\n').split('\n')):
+        p = line.split('|')
         if p[0] == 'S':
             cur = secs.setdefault(SECTION[p[1]], {'blocks': [], 'marks': []}); continue
         if p[0] == 'N':
