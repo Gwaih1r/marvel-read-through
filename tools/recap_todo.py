@@ -11,7 +11,8 @@ Usage: python3 tools/recap_todo.py [chapter_id ...]
 Recaps live in data/recaps.json as {"<chapter_id>": {"<arc_key>": "One sentence."}}.
 arc_key is the index of the FIRST arc header in that chapter file with the same arc
 name (column 3 of an "a" row), counting "a" rows from 0. Arcs that share a name share
-one key and one recap. Each line printed below is: arc_key | arc name | every series
+one key and one recap, unless the name is in the chapter's "split" list in chapters.json:
+then each separate run of that name gets its own key, and a dated header starts a new run. Each line printed below is: arc_key | arc name | every series
 range filed under that name | release dates.
 """
 import json, os, sys
@@ -39,8 +40,12 @@ if '--flagged' in sys.argv:
     sys.exit(0)
 
 
+SPLIT = {c['id']: set(c.get('split', [])) for c in json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))}
+
+
 def arcs(sid):
     rows = json.load(open(os.path.join(ROOT, 'data', f'c{sid}.json')))
+    split = SPLIT.get(sid, set())
     out, first, ai, last = {}, {}, -1, None
     for r in rows:
         if r[0] != 'a':
@@ -51,7 +56,11 @@ def arcs(sid):
             out[last]['series'].append(r[1])
             continue
         name = r[2] or r[1]
-        key = first.setdefault(name, ai) if r[2] else ai
+        # Names in the chapter's "split" list share a key only within one unbroken run (same as the app).
+        if r[2] in split:
+            key = last if last is not None and out[last]['name'] == name and not r[3] else ai
+        else:
+            key = first.setdefault(name, ai) if r[2] else ai
         a = out.setdefault(key, {'name': name, 'series': [], 'dates': r[3]})
         a['series'].append(r[1])
         last = key
