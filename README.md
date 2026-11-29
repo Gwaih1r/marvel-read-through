@@ -23,7 +23,7 @@ Firestore collection `progress`, one document per chapter (`c100` to `c125`, `c2
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds the daily goal.
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds the daily goal, skipped chapters and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
 
 Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
 

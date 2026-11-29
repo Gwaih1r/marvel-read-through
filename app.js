@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.3.0';
+const APP_VERSION = '3.4.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -42,7 +42,7 @@ const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern']];
 let era = (() => { try { return localStorage.getItem('rt-era') === 'pre' ? 'pre' : 'modern'; } catch (e) { return 'modern'; } })();
 const eraOf = c => isPre(c) ? 'pre' : 'modern';
 const eraCh = (e = era) => chapters.filter(c => eraOf(c) === e);
-// Whole-guide reading plan for Stats: Pre-Modern first, then Modern (Kyle's plan as of Nov. 28, 2026).
+// Whole-guide reading plan for Stats: Pre-Modern first, then Modern. With Pre-Modern hidden (Kyle's call, Nov. 29, 2026) it's Modern only.
 const isSkipped = c => !!c && (appSettings.skipped || []).includes(c.id); // chapters set aside: no fake reads, just out of the plan
 const planOrder = () => [...eraCh('pre'), ...eraCh('modern')].filter(c => !isSkipped(c));
 const skippedOpen = () => chapters.filter(c => isSkipped(c)); // for stats: totals leave these out
@@ -97,12 +97,25 @@ const STAR = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7
 const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect width="12" height="24"/></clipPath></defs><path class="bg" d="${STAR}"/>${fill === 1 ? `<path class="fg" d="${STAR}"/>` : fill === .5 ? `<path class="fg" d="${STAR}" clip-path="url(#h)"/>` : ''}</svg>`;
 
 /* ================= state ================= */
-let recaps = {}, chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
+let recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
 let user = null, canWrite = false, fb = null, lastServer = null;
 const dirty = {}, timers = {}, open = {};
 let sf = { w: '', c: '', e: '', r: '', s: '' };
 let lastUndo = null, popKey = '', filter = 'all', statTab = 'overview', q = '', authErr = '', importPending = null, swWaiting = null;
 const chById = {}, evIdx = {};
+/* Hiding an era (Settings > Eras). `allCh` is every chapter the app knows; `chapters` is what the screens show.
+   A hidden era's check marks, dates, ratings, notes, covers and skips stay loaded and synced in Firestore,
+   untouched, so turning it back on brings everything back as it was. Backups always cover every chapter. */
+const preHidden = () => !!appSettings.hidePre;
+function applyEraVis() {
+  const h = preHidden(); if (applyEraVis.h === h && chapters.length) return; applyEraVis.h = h;
+  chapters = h ? allCh.filter(c => !isPre(c)) : allCh.slice();
+  if (h && era === 'pre') era = 'modern';
+  searchIdx = null; allLoaded = chapters.every(c => cat[c.id]);
+  if (!allLoaded && (view === 'stats' || view === 'search')) loadAll().then(() => render());
+}
+const visTwins = () => preHidden() ? 0 : twinPairs; // twin pairs are only counted twice when both eras show
+const visEvents = () => meta.events.filter(e => Object.keys(e.issues).some(sid => chapters.some(c => c.id === +sid)));
 
 const P = sid => { const p = prog[sid] || (prog[sid] = { reads: {}, ratings: {} }); if (!p.notes) p.notes = {}; return p; };
 const readCount = sid => { const k = Object.keys(P(sid).reads); return HIDE_TWINS.has(+sid) ? k.filter(n => !TWP.has(sid + ':' + n)).length : k.length; };
@@ -134,9 +147,9 @@ function reconcileTwins() { // after a sync: an issue checked on either side cou
 }
 const guideTotal = () => eraCh().filter(c => !isSkipped(c)).reduce((a, c) => a + c.total, 0);
 const eraRead = () => eraCh().filter(c => !isSkipped(c)).reduce((a, c) => a + readCount(c.id), 0);
-const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0) - [...TWP].filter(k => { const [a, b] = k.split(':'); return !HIDE_TWINS.has(+a) && P(+a).reads[b] !== undefined; }).length;
+const totalRead = () => chapters.reduce((a, c) => a + readCount(c.id), 0) - (preHidden() ? 0 : [...TWP].filter(k => { const [a, b] = k.split(':'); return !HIDE_TWINS.has(+a) && P(+a).reads[b] !== undefined; }).length);
 const isRead = (sid, n) => P(sid).reads[n] !== undefined;
-function allDays() { const m = {}; for (const sid in prog) for (const k in prog[sid].reads) { if (TWP.has(sid + ':' + k)) continue; const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } return m; }
+function allDays() { const m = {}, vis = new Set(chapters.map(c => String(c.id))); for (const sid in prog) { if (!vis.has(sid)) continue; for (const k in prog[sid].reads) { if (TWP.has(sid + ':' + k)) continue; const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } } return m; }
 function curChapter(e = era) { const L = eraCh(e).filter(c => !isSkipped(c)); if (!L.length) return eraCh(e)[0]; return L.find(c => readCount(c.id) > 0 && readCount(c.id) < c.total) || L.find(c => readCount(c.id) < c.total) || L[L.length - 1]; }
 const issues = sid => (cat[sid] || []).filter(r => r[0] === 'i' && !hid(sid, r[1]));
 const charName = id => (meta && id !== '' && id != null) ? meta.characters[id] || '' : '';
@@ -295,7 +308,7 @@ function stopPrivate() {
   if (privUnsub) { try { privUnsub(); } catch (e) { } privUnsub = null; }
   if (!privOK) return;
   privOK = privLive = false; privCoverIds.clear();
-  for (const c of chapters) { const n = { ...(legacyNotes[c.id] || {}) }; P(c.id).notes = n; baseOf(c.id).notes = { ...n }; delete privNotes[c.id]; }
+  for (const c of allCh) { const n = { ...(legacyNotes[c.id] || {}) }; P(c.id).notes = n; baseOf(c.id).notes = { ...n }; delete privNotes[c.id]; }
   render();
 }
 /* One-time move of notes and cover photos out of the public collection. Each one is copied first and
@@ -615,7 +628,7 @@ function arcHtml(sid, g, nx) {
       const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(', ');
       const k = sid + ':' + x[1];
       return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) && chapters.includes(tw) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
         <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</span></button>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
@@ -686,7 +699,7 @@ function filterSheet() {
   const opts = (o, nm) => Object.keys(o).map(k => [k, nm(+k)]).filter(x => x[1]).sort((a, b) => a[1].localeCompare(b[1]));
   const sel = (key, label, list) => `<label class="fsel${sf[key] ? ' on' : ''}"><span>${label}</span><select data-filt="${key}"><option value="">Any</option>${list.map(([v, l]) => `<option value="${esc(v)}"${sf[key] === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
   openSheet(`<h3>Filters</h3><p>Narrow the search by who wrote it, who it stars, the event it belongs to or how you rated it.</p>
-    <div class="filters">${sel('w', 'Writer', opts(cw, k => meta.writers[k]))}${sel('c', 'Character', opts(cc, k => charName(k)))}${sel('e', 'Event', meta.events.map(e => [e.name, e.name]))}
+    <div class="filters">${sel('w', 'Writer', opts(cw, k => meta.writers[k]))}${sel('c', 'Character', opts(cc, k => charName(k)))}${sel('e', 'Event', visEvents().map(e => [e.name, e.name]))}
     ${sel('r', 'Your rating', Object.entries(RLBL).sort((a, b) => (isNaN(a[0]) ? 1 : 0) - (isNaN(b[0]) ? 1 : 0) || b[0] - a[0]))}${sel('s', 'Status', [['read', 'Read'], ['unread', 'Unread']])}</div>
     <button class="btn red" data-act="closesheet">Show results</button>
     ${Object.values(sf).some(Boolean) ? `<button class="opt dan" data-act="fclear">${I.undo}Clear all filters</button>` : ''}`);
@@ -776,7 +789,7 @@ function peopleView() {
 /* ================= STATS ================= */
 function computeStats() {
   const m = allDays(), days = Object.keys(m).sort(), t = today(), tot = totalRead(), sk = skippedOpen(), guide = chapters.reduce((a, c) => a + (isSkipped(c) ? 0 : c.total), 0);
-  const S = { m, days, tot, guide: guide - twinPairs, etot: tot - sk.reduce((a, c) => a + readCount(c.id), 0), today: m[t] || 0, skipped: sk };
+  const S = { m, days, tot, guide: guide - visTwins(), etot: tot - sk.reduce((a, c) => a + readCount(c.id), 0), today: m[t] || 0, skipped: sk };
   S.eras = ERAS.map(([k, l]) => { const L = eraCh(k).filter(c => !isSkipped(c)); return [l, L.reduce((a, c) => a + readCount(c.id), 0), L.reduce((a, c) => a + c.total, 0), L.filter(c => readCount(c.id) >= c.total).length, L.length, eraCh(k).length - L.length]; }).filter(x => x[4]);
   S.streak = streakFrom(m);
   let best = 0, run = 0, prev = null;
@@ -819,7 +832,7 @@ function computeStats() {
   S.writers = Object.entries(wr).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [meta.writers[+k], v]);
   const cn = cat[cur.id] && nextUp(cur.id); S.curWriter = cn ? writerNames(cn[6]).join(' and ') : '';
   S.curChar = cn ? charName(cn[5]) : '';
-  S.events = meta.events.map(e => { let r = 0; for (const sid in e.issues) for (const n of e.issues[sid]) if (isRead(+sid, n)) r++; return { name: e.name, total: e.total, read: r }; });
+  S.events = visEvents().map(e => { let r = 0; for (const sid in e.issues) for (const n of e.issues[sid]) if (isRead(+sid, n)) r++; return { name: e.name, total: e.total, read: r }; });
   // ratings
   const rated = [], unrated = [];
   for (const c of chapters) {
@@ -894,7 +907,7 @@ function statsView() {
   else if (statTab === 'overview') {
     const diff = S.thisWeek - S.lastWeekSoFar;
     body = `<div class="figs" style="margin-bottom:10px">
-      <div class="fig wide"><b>${fmt(S.tot)}</b><span>issues read · ${(S.etot / S.guide * 100).toFixed(1)}% of the whole guide${S.skipped.length ? ` · ${plural(S.skipped.length, 'chapter')} skipped` : ''}</span></div>
+      <div class="fig wide"><b>${fmt(S.tot)}</b><span>issues read · ${(S.etot / S.guide * 100).toFixed(1)}% of ${preHidden() ? 'the Modern era' : 'the whole guide'}${S.skipped.length ? ` · ${plural(S.skipped.length, 'chapter')} skipped` : ''}</span></div>
       <div class="fig"><b>${S.today}</b><span>today</span></div>
       <div class="fig"><b>${S.thisWeek}</b><span>this week</span><em class="${diff >= 0 ? '' : 'dn'}">${diff >= 0 ? '+' : ''}${diff} vs. last</em></div>
       <div class="fig"><b>${S.streak}</b><span>day streak</span></div>
@@ -927,7 +940,7 @@ function statsView() {
     ${(() => { const f = chapterForecast(S.m, planOrder()); if (!f.length) return ''; const left = S.guide - S.etot;
       const need = d => Math.ceil(left / Math.max(1, Math.round((parse(d) - parse(today())) / 864e5)));
       const y = new Date().getFullYear(), tg = [[`${y + 1}-06-30`, 'By June 30, ' + (y + 1)], [`${y + 1}-12-31`, 'By the end of ' + (y + 1)], [`${y + 2}-12-31`, 'By the end of ' + (y + 2)]].filter(([d]) => d > today());
-      return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day, reading Pre-Modern first and then Modern.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
+      return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day${eraCh('pre').length ? ', reading Pre-Modern first and then Modern' : ''}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
       <section class="panel"><h3>To finish the whole guide</h3><p class="k">Issues a day you'd need from today.</p>${tg.map(([d, l]) => kv(l, `${fmt(need(d))} a day`)).join('')}</section>`; })()}
     <section class="panel"><h3>By weekday</h3><div class="rows">${S.dow.map((v, i) => hbar(DOW[i], v, dmax)).join('')}</div></section>`;
   } else if (statTab === 'ratings') {
@@ -980,17 +993,19 @@ function settingsView() {
   <section class="panel"><h3>Daily goal</h3>${kv('Issues per day', fmt(+appSettings.goal || 0))}<div class="row" style="margin-top:12px"><button class="btn line" data-act="goalset">Change goal</button></div></section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
     <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button></section>
+  ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks, ratings and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark, rating and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
-  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv('Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - twinPairs) + ' issues')}${twinPairs ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
+  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv('Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${ERAS.map(([k, l]) => eraCh(k).length ? kv(`${l} era`, `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
     <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel or the Continuity Guide.</p></section>`;
 }
 
 
 /* ================= settings (synced) ================= */
-let appSettings = (() => { try { return { goal: 40, ...JSON.parse(localStorage.getItem('rt-settings') || '{}') }; } catch (e) { return { goal: 40 }; } })();
+// hidePre starts on (Kyle hid Pre-Modern on Nov. 29, 2026); the Settings switch saves his choice for every device.
+let appSettings = (() => { try { return { goal: 40, hidePre: true, ...JSON.parse(localStorage.getItem('rt-settings') || '{}') }; } catch (e) { return { goal: 40, hidePre: true }; } })();
 let settingsDirty = false;
 function saveSettings() {
   try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { }
@@ -1050,7 +1065,7 @@ function marvelNow(e = era) {
 const evYearMemo = {};
 function eventYears() {
   if (!allLoaded || !meta) return [];
-  return meta.events.map(e => {
+  return visEvents().map(e => {
     if (evYearMemo[e.name] === undefined) {
       let y = null;
       for (const sid of Object.keys(e.issues).map(Number).sort()) { const first = e.issues[sid][0]; let last = null; for (const g of groups(sid)) { if (g.a && g.a[3]) last = dateYear(g.a[3]) || last; if (g.iss.some(r => r[1] === first)) { y = last; break; } } if (y) break; }
@@ -1216,8 +1231,9 @@ function route() {
   if (h === 'continue') { const c = planCur(); era = eraOf(c); loadCat(c.id).then(() => { const n = nextUp(c.id); history.replaceState(null, '', '#ch-' + c.id + (n ? '/' + n[1] : '')); route(); }); return; }
   focus = null; flashN = null;
   const mm = /^ch-(\d{3})(?:\/(\d+))?$/.exec(h);
-  if (mm) { view = +mm[1]; focus = flashN = mm[2] ? +mm[2] : null; }
-  else view = ['home', 'chapters', 'stats', 'search', 'settings'].includes(h) ? h : 'home';
+  if (mm && !chapters.some(c => c.id === +mm[1])) { history.replaceState(null, '', '#home'); view = 'home'; }
+  else if (mm) { view = +mm[1]; focus = flashN = mm[2] ? +mm[2] : null; }
+  else if (!mm) view = ['home', 'chapters', 'stats', 'search', 'settings'].includes(h) ? h : 'home';
   if (typeof view === 'number') { if (!cat[view]) loadCat(view).then(() => render(true)); }
   if (view === 'stats' || view === 'search') loadAll().then(() => { if (view === 'stats' || view === 'search') { if (view === 'search') { const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); } else render(); } });
   if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; }
@@ -1227,6 +1243,7 @@ function route() {
 }
 function render(fresh) {
   if (!loaded) return;
+  applyEraVis();
   navHost.innerHTML = navBar();
   if (!synced) { app.innerHTML = skHome(); return; }
   const y = window.scrollY, foc = document.activeElement && document.activeElement.id;
@@ -1326,6 +1343,7 @@ document.addEventListener('click', e => {
     case 'savenote': { const v = $('notetext')?.value; closeSheet(); saveNote(s, +b.dataset.a, v); break; }
     case 'delnote': closeSheet(); saveNote(s, +b.dataset.a, ''); break;
     case 'theme': localStorage.setItem('theme', b.dataset.t); applyTheme(); render(); break;
+    case 'prehide': if (!guard()) break; appSettings.hidePre = !preHidden(); saveSettings(); applyEraVis(); buzz(8); render(); toast(preHidden() ? 'Pre-Modern hidden. Everything in it is saved.' : 'Pre-Modern is back'); break;
     case 'haptics': try { localStorage.setItem('haptics', hapticsOn() ? 'off' : 'on'); } catch (e) {} if (hapticsOn()) buzz(12); render(); break;
     case 'export': exportBackup(); break;
     case 'doimport': closeSheet(); doImport(); break;
@@ -1380,7 +1398,7 @@ async function readImport(file) {
 }
 function doImport() {
   if (!importPending || !guard()) return;
-  for (const c of chapters) { prog[c.id] = importPending[c.id] || { reads: {}, ratings: {}, notes: {} }; queue(c.id); }
+  for (const c of allCh) { prog[c.id] = importPending[c.id] || { reads: {}, ratings: {}, notes: {} }; queue(c.id); }
   importPending = null; render(); toast('Backup restored');
 }
 
@@ -1422,7 +1440,7 @@ async function startFirebase() {
         const k = +id.slice(6); if (gone) { delete legacyCovers[k]; continue; } legacyCovers[k] = v;
         if (!privOK ? applyCover(k, v) : (v.img && !covers[k] && !privCoverIds.has(k) && applyCover(k, v))) covCh = true; continue;
       }
-      if (id === 'settings') { if (!gone && !settingsDirty) { const nv = { ...appSettings, ...v }; if (JSON.stringify(nv) !== JSON.stringify(appSettings)) { appSettings = nv; ch = true; try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } } continue; }
+      if (id === 'settings') { if (!gone && !settingsDirty) { const nv = { ...appSettings, ...v }; if (JSON.stringify(nv) !== JSON.stringify(appSettings)) { appSettings = nv; ch = true; applyEraVis(); try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } } continue; }
       const sid = +id.slice(1); if (gone || !chById[sid]) continue;
       if (dirty[sid]) { (held[sid] = held[sid] || {}).pub = v; continue; }
       if (adoptPub(sid, v)) ch = true;
@@ -1467,11 +1485,11 @@ if ('serviceWorker' in navigator) {
 (async () => {
   try {
     const [c, m] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/meta.json').then(r => r.json()).catch(() => null)]);
-    chapters = c; meta = m || { characters: [], writers: [], events: [] };
+    allCh = c; meta = m || { characters: [], writers: [], events: [] };
     try { const tj = await fetch('data/twins.json'); if (tj.ok) setTwins(await tj.json()); } catch (e) { }
     fetch('data/recaps.json').then(r => r.ok ? r.json() : {}).then(j => { recaps = j || {}; render(); }).catch(() => { });
   } catch (e) { app.innerHTML = '<p class="status">Couldn’t load the chapter list. Check your connection.</p>'; return; }
-  chapters.forEach(c => chById[c.id] = c);
+  allCh.forEach(c => chById[c.id] = c); applyEraVis();
   for (const sid of HIDE_TWINS) if (chById[sid]) { const k = (TWS[sid] || []).length; chById[sid].total -= k; twinPairs -= k; } // those issues now live in one chapter only
   for (const e of meta.events) for (const sid in e.issues) for (const n of e.issues[sid]) { const k = sid + ':' + n; if (!evIdx[k]) evIdx[k] = e.name; }
   loaded = true;
