@@ -6,7 +6,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 
 - `index.html`, `app.js`, `app.css`: the app
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
-- `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap. An optional `skippable` list names arcs that get a Skippable tag on their card (Kyle's picks of arcs he can pass on; they still count and check off like any other)
+- `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap
 - `data/c100.json` to `data/c126.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
 - `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page, and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
@@ -36,11 +36,3 @@ Saves are merges: the app sends only the fields that changed, so two devices nev
 ## Updating
 
 Change files, bump `VERSION` in `sw.js` and `APP_VERSION` in `app.js`, then push to `main`. Data-only changes (chapter files, recaps, writers) don't need a version bump. Installed copies pick up the update the next time they open.
-
-## Skippable arcs
-
-Kyle's rule for tagging a chapter's arcs Skippable, applied a chapter or two ahead of his reading:
-
-- Never tag an arc with the guide's Avengers, X-Men, Spider-Man or Events icon (the ∞ at top left of the banner), or with the ∞ on the right of the banner (a lead-in to a major event). Exceptions get flagged to Kyle: Sins Past (notoriously bad, later ignored) and Marvel Team-Up, which the guide marks Events only because most heroes appear
-- Every other arc stays only if it's well regarded or sets up something later; the rest gets tagged. "Well regarded" is checked against outside sources, mainly the Goodreads rating of the collected edition (roughly 3.9 and up keeps it) plus review consensus. Chapter 2 examples kept: Bendis Daredevil, Madrox, X-23, Slott She-Hulk, Runaways, Cable & Deadpool, Hulk: Gray, Ennis Punisher. Middling runs that set up later stories also stay (Academy X, Hudlin's Black Panther)
-- Icons are drawn into the banner art on continuityguide.net, so they're read from the page, not from Longbox's own character tags. Legend: continuityguide.net/iconsystem
