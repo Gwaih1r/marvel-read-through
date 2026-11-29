@@ -41,6 +41,6 @@ Change files, bump `VERSION` in `sw.js` and `APP_VERSION` in `app.js`, then push
 
 Kyle's rule for tagging a chapter's arcs Skippable, applied a chapter or two ahead of his reading:
 
-- Never tag an arc with the guide's Avengers, X-Men, Spider-Man or Events icon (the ∞ at top left of the banner), or with the ∞ on the right of the banner (a lead-in to a major event). Exceptions get flagged to Kyle: Sins Past (notoriously bad, later ignored) and stories the guide marks Events only because most heroes appear (1602, Marvel Team-Up)
-- Every other arc stays only if it's well regarded or sets up something later (e.g. Bendis Daredevil, Thanos "Samaritan", Madrox, X-23, Slott She-Hulk, Runaways); the rest gets tagged
+- Never tag an arc with the guide's Avengers, X-Men, Spider-Man or Events icon (the ∞ at top left of the banner), or with the ∞ on the right of the banner (a lead-in to a major event). Exceptions get flagged to Kyle: Sins Past (notoriously bad, later ignored) and Marvel Team-Up, which the guide marks Events only because most heroes appear
+- Every other arc stays only if it's well regarded or sets up something later; the rest gets tagged. "Well regarded" is checked against outside sources, mainly the Goodreads rating of the collected edition (roughly 3.9 and up keeps it) plus review consensus. Chapter 2 examples kept: Bendis Daredevil, Madrox, X-23, Slott She-Hulk, Runaways, Cable & Deadpool, Hulk: Gray, Ennis Punisher. Middling runs that set up later stories also stay (Academy X, Hudlin's Black Panther)
 - Icons are drawn into the banner art on continuityguide.net, so they're read from the page, not from Longbox's own character tags. Legend: continuityguide.net/iconsystem
