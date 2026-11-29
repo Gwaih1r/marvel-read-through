@@ -283,3 +283,103 @@ Object.assign(ART, {
     <path d="M20 350a130 150 0 0 1 260 0z" fill="#000" opacity=".92"/><path d="M20 350a130 150 0 0 1 260 0" stroke="#a5d6a7" stroke-width="2" fill="none" opacity=".7"/></g><rect y="290" width="300" height="110" fill="#000"/>
     <g fill="#c8e6c9" opacity=".12"><path d="M10 400L-30 120h30z"/><path d="M290 400L330 120h-30z"/></g>`
 });
+
+// Star Wars chapters (301 to 312): original space scenes keyed to each stretch of the timeline.
+// No characters, ships, helmets, emblems or logos from the films or comics.
+const planet = (id, cx, cy, r, a, b, shade = .55) => `<defs><radialGradient id="${id}" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2=".6"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${shade}"/></linearGradient></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#${id}s)"/>`;
+const dunes = (y, color, op = 1, amp = 14) => `<path d="M0 ${y}q50 -${amp} 100 0t100 0t100 0V400H0z" fill="${color}" opacity="${op}"/>`;
+const streaks = (seed, n, color, op) => { const r = rnd(seed); let s = ''; for (let i = 0; i < n; i++) { const x = r() * 300, y = r() * 220, l = 18 + r() * 40; s += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l${(l * .6).toFixed(0)} ${(l * .35).toFixed(0)}"/>`; } return `<g stroke="${color}" stroke-width="1.6" stroke-linecap="round" opacity="${op}">${s}</g>`; };
+Object.assign(ART, {
+  // The High Republic: a gleaming frontier station over a golden world, light pouring off it
+  301: () => `<defs>${grad('s1', '#1b1204', '#7a5a12')}${glow('s1g', '#fff2b8', 1)}</defs><rect width="300" height="400" fill="url(#s1)"/>${stars(60, 301, 220, .7)}
+    ${planet('s1p', 150, 470, 230, '#f7d77a', '#8a5a10', .35)}
+    <circle cx="150" cy="120" r="120" fill="url(#s1g)" opacity=".55"/>${rays(150, 120, 24, 260, '#fff1c2', .12, 8)}
+    <g transform="translate(150 120)"><path d="M-6 -95h12l4 170h-20z" fill="#fff6d8"/><path d="M-3 -120l3 -14 3 14z" fill="#fff"/>
+    <ellipse rx="64" ry="14" fill="none" stroke="#fff3c4" stroke-width="5"/><ellipse rx="64" ry="14" fill="none" stroke="#d9a93a" stroke-width="1.5" opacity=".8"/>
+    <path d="M-22 40h44l-8 30h-28z" fill="#e8c76a"/><circle r="9" cy="-60" fill="#fff"/><g fill="#d9a93a"><rect x="-36" y="-30" width="72" height="5" rx="2"/><rect x="-26" y="10" width="52" height="4" rx="2"/></g></g>`,
+
+  // Fall of the Jedi: a capital city burning at dusk, smoke columns rising over a stepped tower
+  302: () => `<defs>${grad('s2', '#0d1a33', '#c2471c')}${glow('s2g', '#ffb36b', .9)}</defs><rect width="300" height="400" fill="url(#s2)"/>${stars(30, 302, 120, .5)}
+    <circle cx="210" cy="230" r="120" fill="url(#s2g)" opacity=".6"/>
+    <path d="M90 300V238h20v-22h18v-24h16v-26h12v26h16v24h18v22h20v62z" fill="#120a10"/>
+    ${smoke(302, 150, '#2a1420', .55)}${smoke(23, 90, '#3a1a22', .35)}
+    ${skyline(302, 330, '#0a0610', { lit: '#ff9a4a', max: 120, litOp: .5 })}${spire(240, 330, 190, '#0a0610')}${spire(48, 330, 150, '#0a0610')}
+    ${embers(302, 50, '#ffb36b', 140, 330)}`,
+
+  // Reign of the Empire: a gray city-world under a grid of searchlights, a cold moon above
+  303: () => `<defs>${grad('s3', '#05070a', '#2b2f36')}</defs><rect width="300" height="400" fill="url(#s3)"/>${stars(70, 303, 200, .6)}
+    ${planet('s3m', 230, 80, 34, '#d7dde6', '#5d6673')}
+    <g fill="#c9d3e0" opacity=".1"><path d="M40 330L0 60h30z"/><path d="M110 330L90 40h34z"/><path d="M190 330L200 50h30z"/><path d="M260 330L300 80v40z"/></g>
+    ${planet('s3p', 150, 560, 300, '#59606b', '#15181d', .4)}
+    <g stroke="#9aa4b2" stroke-width=".8" opacity=".35" fill="none">${Array.from({ length: 9 }, (_, i) => `<ellipse cx="150" cy="560" rx="${300 - i * 30}" ry="${300 - i * 4}"/>`).join('')}${Array.from({ length: 13 }, (_, i) => `<path d="M${-30 + i * 30} 400L150 300"/>`).join('')}</g>
+    `,
+
+  // Vader Down: a damaged fighter falling toward a jungle world, smoke trailing behind it
+  304: () => `<defs>${grad('s4', '#2a0608', '#7c1a14')}${glow('s4g', '#ff8a50', 1)}</defs><rect width="300" height="400" fill="url(#s4)"/>${stars(40, 304, 160, .6)}
+    <path d="M40 40Q120 120 190 200" stroke="#3a1a16" stroke-width="26" stroke-linecap="round" opacity=".7"/><path d="M40 40Q120 120 190 200" stroke="#5a2a20" stroke-width="12" stroke-linecap="round" opacity=".6"/>
+    <circle cx="196" cy="206" r="40" fill="url(#s4g)"/><g transform="translate(196 206) rotate(42)"><path d="M-16 -6h28l8 6-8 6h-28z" fill="#1a0a08"/><path d="M-8 -6l-6 -14h8l6 14zM-8 6l-6 14h8l6-14z" fill="#1a0a08"/></g>
+    <g fill="#0b2410">${Array.from({ length: 16 }, (_, i) => `<circle cx="${i * 21 - 8}" cy="${306 + (i % 3) * 9}" r="${26 + (i * 7) % 16}"/>`).join('')}</g><rect y="330" width="300" height="70" fill="#061a0a"/>
+    <g fill="#0f3a18">${Array.from({ length: 12 }, (_, i) => `<path d="M${i * 27} 400l10-70 10 70z"/>`).join('')}</g>${embers(304, 30, '#ffb07a', 150, 280)}`,
+
+  // Screaming Citadel: a jagged fortress on a crag under a violet moon, every window lit
+  305: () => `<defs>${grad('s5', '#0e0418', '#3b1450')}${glow('s5g', '#e0b3ff', .9)}</defs><rect width="300" height="400" fill="url(#s5)"/>${stars(70, 305, 220, .7)}
+    <circle cx="80" cy="90" r="80" fill="url(#s5g)" opacity=".5"/>${planet('s5m', 80, 90, 40, '#f1dcff', '#7a3fa0', .5)}
+    <path d="M70 400L110 270 130 290 150 200 160 120 172 205 190 180 200 260 230 300 260 400z" fill="#12061c"/>
+    <g fill="#12061c"><path d="M150 210l-6-90 6-40 6 40-2 90z"/><path d="M124 270l-4-70 6-24 6 26 0 68z"/><path d="M186 250l2-60 6-20 6 22-4 58z"/></g>
+    <g fill="#ffcf6a">${[[154, 150], [152, 172], [128, 230], [191, 214], [168, 240], [140, 300], [205, 290]].map(([x, y]) => `<rect x="${x}" y="${y}" width="3" height="5"/>`).join('')}</g>
+    <path d="M0 360q150-30 300 0V400H0z" fill="#07020c"/>`,
+
+  // Target Vader: a rust-orange world caught in a hunter's crosshairs
+  306: () => `<defs>${grad('s6', '#140402', '#4a1a08')}</defs><rect width="300" height="400" fill="url(#s6)"/>${stars(80, 306, 400, .6)}
+    ${planet('s6p', 150, 200, 92, '#ffae6b', '#6b1e06', .65)}
+    <g stroke="#6b1e06" stroke-width="2" fill="none" opacity=".5"><path d="M70 170q80 20 160-6M66 214q86 16 166-4M84 254q66 14 132-2"/></g>
+    <g stroke="#ffe2c8" fill="none" opacity=".9"><circle cx="150" cy="200" r="120" stroke-width="2"/><circle cx="150" cy="200" r="60" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <path d="M150 50v100M150 250v100M0 200h100M200 200h100" stroke-width="2"/></g><circle cx="150" cy="200" r="4" fill="#ff5a36"/>
+    <g fill="#ffe2c8" font-family="monospace" font-size="9" opacity=".7"><text x="20" y="40">LOCK</text><text x="236" y="372">RANGE 4.2</text></g>`,
+
+  // War of the Bounty Hunters: hunters' ships converging on a skiff over amber dunes
+  307: () => `<defs>${grad('s7', '#2a1806', '#d8a33a')}${glow('s7g', '#fff0c4', 1)}</defs><rect width="300" height="400" fill="url(#s7)"/>
+    <circle cx="210" cy="110" r="90" fill="url(#s7g)" opacity=".7"/><circle cx="210" cy="110" r="30" fill="#fff6dc"/>
+    ${dunes(300, '#b97a26', 1, 18)}${dunes(330, '#9a5f18', 1, 12)}${dunes(360, '#7a4610', 1, 10)}
+    <g transform="translate(150 250)"><path d="M-40 0h80l-10 10h-60z" fill="#2a1806"/><path d="M-34 -8h68" stroke="#2a1806" stroke-width="2"/><g stroke="#2a1806" stroke-width="1.5">${[-30, -18, -6, 6, 18, 30].map(x => `<path d="M${x} -8v8"/>`).join('')}</g><ellipse cy="26" rx="40" ry="4" fill="#5a3410" opacity=".5"/></g>
+    <g stroke="#2a1806" stroke-width="1" opacity=".55" stroke-dasharray="3 4">${[[20, 60], [70, 30], [280, 40], [290, 180], [10, 190]].map(([x, y]) => `<path d="M${x} ${y}L150 240"/>`).join('')}</g>
+    <g fill="#2a1806">${[[20, 60], [70, 30], [280, 40], [290, 180], [10, 190]].map(([x, y]) => `<path d="M${x - 7} ${y}l7-4 7 4-7 4z"/>`).join('')}</g>`,
+
+  // Crimson Reign: a crimson nebula curling around a thin crescent world
+  308: () => `<defs>${grad('s8', '#12010a', '#5c0a1e')}${glow('s8g', '#ff3d6e', .9)}${glow('s8h', '#ffb3c6', .8)}</defs><rect width="300" height="400" fill="url(#s8)"/>${stars(90, 308, 400, .7)}
+    <ellipse cx="110" cy="150" rx="180" ry="80" fill="url(#s8g)" opacity=".55" transform="rotate(-25 110 150)"/><ellipse cx="220" cy="280" rx="150" ry="60" fill="url(#s8g)" opacity=".45" transform="rotate(20 220 280)"/>
+    <ellipse cx="160" cy="210" rx="70" ry="30" fill="url(#s8h)" opacity=".35"/>
+    <circle cx="170" cy="210" r="78" fill="#1a0208"/><path d="M128 146a78 78 0 1 0 104 120a70 70 0 1 1 -104 -120z" fill="#ff5a82"/>
+    ${streaks(308, 10, '#ffc2d2', .25)}`,
+
+  // Hidden Empire: a world turned away from its sun, a lit network glowing across the night side
+  309: () => `<defs>${grad('s9', '#05030c', '#1a1030')}${glow('s9g', '#8f7bff', .8)}</defs><rect width="300" height="400" fill="url(#s9)"/>${stars(90, 309, 400, .8)}
+    <circle cx="150" cy="210" r="140" fill="url(#s9g)" opacity=".35"/><circle cx="150" cy="210" r="104" fill="#0b0716"/>
+    <path d="M220 130a104 104 0 0 1 0 160a120 120 0 0 0 0-160z" fill="#b8adff" opacity=".85"/>
+    <g stroke="#a99bff" stroke-width="1.2" fill="none" opacity=".75"><path d="M80 180l30 14 22-20 30 18 24-12M90 240l26-8 20 18 28-6 22 16M120 140l10 34 30 10 4 40 24 14M110 290l20-30 34 4 16-30"/></g>
+    <g fill="#d6ceff">${[[80, 180], [110, 194], [132, 174], [162, 192], [186, 180], [116, 232], [136, 250], [164, 244], [186, 260], [160, 224], [130, 290], [150, 260], [184, 264]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4"/>`).join('')}</g>`,
+
+  // Dark Droids: green signal spreading through circuit traces, one scanning eye at the center
+  310: () => `<defs>${grad('s10', '#010806', '#0a2a1c')}${glow('s10g', '#3ddc84', 1)}</defs><rect width="300" height="400" fill="url(#s10)"/>
+    <g stroke="#1f6b45" stroke-width="2" fill="none" opacity=".8">${Array.from({ length: 14 }, (_, i) => { const y = 20 + i * 28, x = (i * 53) % 220; return `<path d="M0 ${y}H${x}l14 14H300"/>`; }).join('')}${Array.from({ length: 9 }, (_, i) => `<path d="M${18 + i * 34} 0V${60 + (i * 47) % 240}l12 12V400"/>`).join('')}</g>
+    <g fill="#3ddc84">${Array.from({ length: 22 }, (_, i) => `<circle cx="${(i * 67) % 290 + 5}" cy="${(i * 113) % 380 + 10}" r="2.6"/>`).join('')}</g>
+    <circle cx="150" cy="200" r="110" fill="url(#s10g)" opacity=".4"/><circle cx="150" cy="200" r="48" fill="#020d08" stroke="#3ddc84" stroke-width="4"/><circle cx="150" cy="200" r="22" fill="#3ddc84"/><circle cx="150" cy="200" r="8" fill="#eafff3"/>`,
+
+  // Shattered Empire: wreckage half buried in desert sand, more of it still falling out of the sky
+  311: () => `<defs>${grad('s11', '#1a140c', '#c98b4a')}${glow('s11g', '#ffd9a0', .9)}</defs><rect width="300" height="400" fill="url(#s11)"/>${stars(30, 311, 120, .5)}
+    <circle cx="80" cy="150" r="80" fill="url(#s11g)" opacity=".6"/>
+    <g stroke="#ffe3b8" stroke-width="1.6" opacity=".7">${[[200, 40], [240, 90], [150, 70], [270, 150]].map(([x, y]) => `<path d="M${x} ${y}l-30 46"/>`).join('')}</g><g fill="#ffcf8a">${[[170, 86], [210, 136], [120, 116], [240, 196]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</g>
+    ${smoke(311, 250, '#3a2a1a', .4)}
+    <path d="M60 330L120 190l40 20-20 120zM150 330l40-110 50 30-30 80z" fill="#2a2016"/><path d="M120 190l40 20-6 14-38-18zM190 220l50 30-4 10-48-28z" fill="#5a4630"/>
+    ${dunes(320, '#a86b30')}${dunes(350, '#8a5420', 1, 10)}`,
+
+  // Rise of Kylo Ren: a hilltop compound burning under a red storm, sparks blowing off it
+  312: () => `<defs>${grad('s12', '#050101', '#2a0606')}${glow('s12g', '#ff2d2d', 1)}</defs><rect width="300" height="400" fill="url(#s12)"/>
+    ${smoke(312, 80, '#3a0a0a', .6)}${smoke(31, 140, '#200404', .6)}
+    <path d="M180 0l-20 60 14 8-26 70" stroke="#ff8a8a" stroke-width="2.4" fill="none" opacity=".8"/>
+    <circle cx="150" cy="270" r="130" fill="url(#s12g)" opacity=".55"/>
+    <path d="M0 330q80-60 150-70t150 40V400H0z" fill="#0a0202"/>
+    <g fill="#0a0202"><path d="M110 275h80v-30l-10-12h-60l-10 12z"/><path d="M140 233v-30l10-10 10 10v30z"/></g>
+    <g fill="#ff5a2d"><path d="M118 250c-6-20 8-28 4-46 14 16 16 30 8 46z"/><path d="M168 246c-6-22 10-30 6-50 14 16 16 34 6 50z"/><path d="M146 200c-4-16 6-22 3-36 10 12 12 24 6 36z"/></g>
+    ${embers(312, 70, '#ff8a50', 60, 300)}`
+});
