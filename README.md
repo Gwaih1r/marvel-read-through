@@ -36,3 +36,11 @@ Saves are merges: the app sends only the fields that changed, so two devices nev
 ## Updating
 
 Change files, bump `VERSION` in `sw.js` and `APP_VERSION` in `app.js`, then push to `main`. Data-only changes (chapter files, recaps, writers) don't need a version bump. Installed copies pick up the update the next time they open.
+
+## Skippable arcs
+
+Kyle's rule for tagging a chapter's arcs Skippable, applied a chapter or two ahead of his reading:
+
+- Never tag an arc with the guide's Avengers, X-Men, Spider-Man or Events icon (the ∞ at top left of the banner), or with the ∞ on the right of the banner (a lead-in to a major event). Exceptions get flagged to Kyle: Sins Past (notoriously bad, later ignored) and stories the guide marks Events only because most heroes appear (1602, Marvel Team-Up)
+- Every other arc stays only if it's well regarded or sets up something later (e.g. Bendis Daredevil, Thanos "Samaritan", Madrox, X-23, Slott She-Hulk, Runaways); the rest gets tagged
+- Icons are drawn into the banner art on continuityguide.net, so they're read from the page, not from Longbox's own character tags. Legend: continuityguide.net/iconsystem
