@@ -1,1 +1,63 @@
-{}
+{
+ "109": {
+  "37": {
+   "name": "Devolution",
+   "reason": "Silver Surfer (2011) #1-4 confirmed (High Evolutionary depowers Norrin, Suzi Endo becomes the Seeker, FF help him regain the Power Cosmic) but no source gives how #5 ends.",
+   "tried": [
+    "Marvel Database Silver Surfer Vol 6 1-5 (only #4 has a synopsis)",
+    "Marvel Database Suzi Endo page",
+    "IGN Silver Surfer #5 review (no plot detail)"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  },
+  "39": {
+   "name": "Neighborhood",
+   "reason": "Only solicits and a review snippet for Heroes for Hire (2010) #6-8; the plot and ending (drug ring, Batroc?, new Scorpion, Misty's lies) are unconfirmed.",
+   "tried": [
+    "Marvel Database Heroes for Hire Vol 3 6-8 (solicits, cast list)",
+    "DuckDuckGo snippet of CBR Heroes for Hire #8 review"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  },
+  "52": {
+   "name": "Gods of Brooklyn",
+   "reason": "Herc (2011) #1-2: setup confirmed (powerless Hercules guards Brooklyn against the Warhawks and Hobgoblin) but the plot and the end-of-#2 villain reveal are unconfirmed.",
+   "tried": [
+    "Marvel Database Herc Vol 1 1-2 (cast list, solicits)",
+    "DuckDuckGo snippets of Major Spoilers, IGN and Comic Vine reviews of Herc #2"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  },
+  "120": {
+   "name": "Web of Lies",
+   "reason": "Venom (2011) #1 and #3 confirmed; how #4 ends (kill switch, Spider-Man fight, Betty's rescue) and the plot of #5 are unconfirmed.",
+   "tried": [
+    "Marvel Database Venom Vol 2 1-5 (#1 and #3 synopses, others solicits)"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  },
+  "183": {
+   "name": "The Omegex",
+   "reason": "Hulk (2008) #39-41 setup confirmed (Watcher steers Omegex onto Red Hulk) but how Omegex is defeated in #41 is unconfirmed.",
+   "tried": [
+    "Marvel Database Hulk Vol 2 39-41"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  },
+  "185": {
+   "name": "Run the Mission, Don't Get Seen, Save the World",
+   "reason": "Secret Avengers #16, #19 and #20 confirmed from Marvel Database; #17, #18 and #21 have only solicits, so half the arc is unverified.",
+   "tried": [
+    "Marvel Database Secret Avengers Vol 1 16-21",
+    "marvelheroeslibrary.com code guesses not tried before Chrome disconnected"
+   ],
+   "attempts": 1,
+   "last": "2026-11-30"
+  }
+ }
+}
