@@ -16,6 +16,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
 - `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)
 - `art.js`: original chapter cover art, drawn as SVG
+- `tools/guide_update_2026_12_01.py`: one-off record of the Dec. 1, 2026 guide update (Amazing Spider-Man #617-621 to the end of Chapter 7, #622-626 ahead of Siege, Wolverine (1988) #101 into Pre-Modern 11). A pattern for later moves: it renumbers issues and carries recaps, flagged recaps and event issue lists along with the rows
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
 
