@@ -1,63 +1,218 @@
 {
  "109": {
-  "37": {
-   "name": "Devolution",
-   "reason": "Silver Surfer (2011) #1-4 confirmed (High Evolutionary depowers Norrin, Suzi Endo becomes the Seeker, FF help him regain the Power Cosmic) but no source gives how #5 ends.",
-   "tried": [
-    "Marvel Database Silver Surfer Vol 6 1-5 (only #4 has a synopsis)",
-    "Marvel Database Suzi Endo page",
-    "IGN Silver Surfer #5 review (no plot detail)"
-   ],
-   "attempts": 1,
-   "last": "2026-11-30"
-  },
-  "39": {
-   "name": "Neighborhood",
-   "reason": "Only solicits and a review snippet for Heroes for Hire (2010) #6-8; the plot and ending (drug ring, Batroc?, new Scorpion, Misty's lies) are unconfirmed.",
-   "tried": [
-    "Marvel Database Heroes for Hire Vol 3 6-8 (solicits, cast list)",
-    "DuckDuckGo snippet of CBR Heroes for Hire #8 review"
-   ],
-   "attempts": 1,
-   "last": "2026-11-30"
-  },
-  "52": {
-   "name": "Gods of Brooklyn",
-   "reason": "Herc (2011) #1-2: setup confirmed (powerless Hercules guards Brooklyn against the Warhawks and Hobgoblin) but the plot and the end-of-#2 villain reveal are unconfirmed.",
-   "tried": [
-    "Marvel Database Herc Vol 1 1-2 (cast list, solicits)",
-    "DuckDuckGo snippets of Major Spoilers, IGN and Comic Vine reviews of Herc #2"
-   ],
-   "attempts": 1,
-   "last": "2026-11-30"
-  },
-  "120": {
-   "name": "Web of Lies",
-   "reason": "Venom (2011) #1 and #3 confirmed; how #4 ends (kill switch, Spider-Man fight, Betty's rescue) and the plot of #5 are unconfirmed.",
-   "tried": [
-    "Marvel Database Venom Vol 2 1-5 (#1 and #3 synopses, others solicits)"
-   ],
-   "attempts": 1,
-   "last": "2026-11-30"
-  },
-  "183": {
-   "name": "The Omegex",
-   "reason": "Hulk (2008) #39-41 setup confirmed (Watcher steers Omegex onto Red Hulk) but how Omegex is defeated in #41 is unconfirmed.",
-   "tried": [
-    "Marvel Database Hulk Vol 2 39-41"
-   ],
-   "attempts": 1,
-   "last": "2026-11-30"
-  },
   "185": {
    "name": "Run the Mission, Don't Get Seen, Save the World",
-   "reason": "Secret Avengers #16, #19 and #20 confirmed from Marvel Database; #17, #18 and #21 have only solicits, so half the arc is unverified.",
+   "reason": "Secret Avengers #16, #19 and #20 confirmed from Marvel Database; #17 (Beast Box), #18 (No Zone) and #21 still have only solicits on Marvel Database and Comic Vine.",
    "tried": [
     "Marvel Database Secret Avengers Vol 1 16-21",
-    "marvelheroeslibrary.com code guesses not tried before Chrome disconnected"
+    "marvelheroeslibrary.com code guesses not tried before Chrome disconnected",
+    "Comic Vine Secret Avengers #18 issue page (solicit only)",
+    "Google search for Ellis Secret Avengers #17, #18, #21 reviews (Reddit thread blocked, ComicsAlliance only covers #16-17 launch)"
+   ],
+   "attempts": 2,
+   "last": "2026-12-01"
+  }
+ },
+ "110": {
+  "0": {
+   "name": "Vengeance",
+   "reason": "Only Vengeance (2011) #1 and #5 have synopses on Marvel Database; the plot of #2-4 and how #6 ends are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Vengeance Vol 1 1, 4, 5, 6"
    ],
    "attempts": 1,
-   "last": "2026-11-30"
+   "last": "2026-12-01"
+  },
+  "3": {
+   "name": "The Life Story of Bucky Barnes",
+   "reason": "Captain America & Bucky #620-624 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Captain America and Bucky Vol 1 620, 622, 624"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "21": {
+   "name": "Like Lightning",
+   "reason": "Thunderbolts #163.1 and #166-174 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "24": {
+   "name": "Back in Japan",
+   "reason": "Wolverine (2010) #303 synopsis on Marvel Database is garbled and conflicting; #5.1, #20 and #300-302 not yet checked.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Wolverine Vol 4 303"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "30": {
+   "name": "They Keep Killing Madrox",
+   "reason": "X-Factor #229-234 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: X-Factor Vol 3 229, 234"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "34": {
+   "name": "Second Semester",
+   "reason": "Avengers Academy #21-28 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Avengers Academy Vol 1 28"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "37": {
+   "name": "Dead",
+   "reason": "Deadpool (2008) #50-54 pages not found under Deadpool Vol 4; Deadpool Vol 2 pages are the wrong series.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Deadpool Vol 4 50, 54 (missing); Deadpool Vol 2 50, 54 (wrong volume)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "39": {
+   "name": "Not a Hero",
+   "reason": "Magneto: Not a Hero #1-4 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Magneto: Not a Hero Vol 1 4"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "40": {
+   "name": "End of a Generation",
+   "reason": "Generation Hope #13-17 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Generation Hope Vol 1 17"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "41": {
+   "name": "We Do Science!",
+   "reason": "X-Club #1-5 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: X-Club Vol 1 5"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "66": {
+   "name": "The Longest Winter",
+   "reason": "Winter Soldier (2012) #1-5 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Winter Soldier Vol 1 5"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "68": {
+   "name": "Black Widow Hunt",
+   "reason": "Winter Soldier #10-14 have no synopses on Marvel Database; how Bucky saves Natasha is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Winter Soldier Vol 1 14"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "84": {
+   "name": "The Long Way Down",
+   "reason": "Could not find Invincible Iron Man #514-520 pages on Marvel Database (Vol 1 5xx titles do not exist).",
+   "tried": [
+    "Marvel Database issue pages via api.php: Invincible Iron Man Vol 1 520, Iron Man Vol 1 520 (missing)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "85": {
+   "name": "The Future",
+   "reason": "Could not find Invincible Iron Man #521-527 pages on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Invincible Iron Man Vol 1 527 (missing)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "87": {
+   "name": "Night of the Mares",
+   "reason": "Mighty Thor (2011) #12.1-17 have no synopses on Marvel Database and there is no storyline page.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Mighty Thor Vol 1 12.1, 17; Marvel Database page 'Night of the Mares' (missing)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "89": {
+   "name": "Rot",
+   "reason": "Only Wolverine #309 (Meltdown and the Dregs) confirmed; #305-308 not yet checked.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Wolverine Vol 4 309"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "93": {
+   "name": "Punisher (2011) #11-16",
+   "reason": "Only #16 confirmed (Rachel Cole tries to die by police snipers, Frank removed her firing pin); #11-15 not yet checked.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Punisher Vol 9 16"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "95": {
+   "name": "New World Order",
+   "reason": "Only Captain America #19 epilogue confirmed; #15-18 plot and the Bravo and Hydra Queen ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Captain America Vol 6 19"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "150": {
+   "name": "Captain Marvel",
+   "reason": "Captain Marvel (2012) #1 has no synopsis on Marvel Database; Comic Vine search returned the 2014 series.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Captain Marvel Vol 7 1",
+    "Google search for Captain Marvel 2012 #1 reviews",
+    "Comic Vine Captain Marvel #1 (2014, wrong series)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "157": {
+   "name": "Into the Void",
+   "reason": "Secret Avengers #29-32 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Secret Avengers Vol 1 32"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "158": {
+   "name": "The Rise of the Descendants",
+   "reason": "Secret Avengers #33-37 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Secret Avengers Vol 1 37"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
+  },
+  "171": {
+   "name": "The Last Frankenstein",
+   "reason": "Only Wolverine and the X-Men #23 confirmed (Max becomes Dr. Frankenstein, Calcabrina summons Azazel); the Murder Circus attack in #20-22 is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Wolverine and the X-Men Vol 1 19, 23"
+   ],
+   "attempts": 1,
+   "last": "2026-12-01"
   }
  }
 }
