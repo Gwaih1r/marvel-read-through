@@ -36,15 +36,6 @@
    "attempts": 1,
    "last": "2026-12-01"
   },
-  "34": {
-   "name": "Second Semester",
-   "reason": "Avengers Academy #21-28 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Avengers Academy Vol 1 28"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "39": {
    "name": "Not a Hero",
    "reason": "Magneto: Not a Hero #1-4 have no synopses on Marvel Database.",
