@@ -216,6 +216,51 @@
    ],
    "attempts": 1,
    "last": "2026-12-02"
+  },
+  "111": {
+   "name": "Reconstruction",
+   "reason": "Ultimate Comics Ultimates #19-24 have no synopses on Marvel Database; solicits only give the premise (President Cap, Iron Patriot, Hydra insurgency, West Coast Ultimates) and not how the arc ends.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Comics Ultimates Vol 1 19-24 (synopses and solicits)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "112": {
+   "name": "Legacies",
+   "reason": "Ultimate Comics Wolverine #1-4 have no synopses on Marvel Database; solicits mention Jimmy Hudson's past, Project Mothervine and a brother he never knew, but the plot and ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Comics Wolverine Vol 1 1-4 (synopses and solicits)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "113": {
+   "name": "Natural Resources",
+   "reason": "Ultimate Comics X-Men #23-28 have no synopses on Marvel Database; solicits only (Utopia under siege by General Ross, Mach Two insurgency, Kitty vs. Jean Grey and Tian).",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Comics X-Men Vol 1 23-28 (synopses and solicits)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "114": {
+   "name": "World War X",
+   "reason": "Ultimate Comics X-Men #29-33 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Comics X-Men Vol 1 29-33"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "115": {
+   "name": "Disassembled",
+   "reason": "Ultimate Comics Ultimates #25-30 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Comics Ultimates Vol 1 25-30"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
   }
  }
 }
