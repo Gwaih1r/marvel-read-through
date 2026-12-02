@@ -262,5 +262,62 @@
    "attempts": 1,
    "last": "2026-12-02"
   }
+ },
+ "112": {
+  "0": {
+   "name": "History of the Marvel Universe (2019) #5",
+   "reason": "Marvel Database has no synopsis for History of the Marvel Universe Vol 2 5, only a solicit about Secret Invasion and Captain Marvel; need what span of history the issue covers.",
+   "tried": [
+    "Marvel Database History of the Marvel Universe Vol 2 5 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "11": {
+   "name": "Astonishing X-Men (2004) #57-58",
+   "reason": "Only #57 has a synopsis (Warbird escapes SHIELD agents in Cairo with Gambit and Karma's help); #58's plot and the alien artifact payoff are unconfirmed.",
+   "tried": [
+    "Marvel Database Astonishing X-Men Vol 3 57-58 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "12": {
+   "name": "My Life as a Weapon",
+   "reason": "Only Hawkeye (2012) #1 has a synopsis (Clint buys his building from the tracksuit landlord); #2-3 have solicits only.",
+   "tried": [
+    "Marvel Database Hawkeye Vol 4 1-3 via api.php",
+    "Wikipedia Clint Barton and Kate Bishop articles"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "13": {
+   "name": "The Tape",
+   "reason": "Hawkeye (2012) #4-7 mostly lack synopses; #6 (Christmas week) has one; The Tape #4-5 plot and #7 (Hurricane Sandy) unconfirmed.",
+   "tried": [
+    "Marvel Database Hawkeye Vol 4 4-7 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "15": {
+   "name": "Enter the War Zone",
+   "reason": "Only Punisher: War Zone (2012) #1 has a synopsis; solicits say the Avengers beat him while he tries to break Rachel Cole out of jail, but the ending is unconfirmed.",
+   "tried": [
+    "Marvel Database Punisher: War Zone Vol 3 1-5 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "64": {
+   "name": "Little Hits",
+   "reason": "Hawkeye (2012) #8-12 have no synopses on Marvel Database; solicits only (Cherry, Valentine's Day, the clown killer, the Pizza Dog issue).",
+   "tried": [
+    "Marvel Database Hawkeye Vol 4 8-12 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  }
  }
 }
