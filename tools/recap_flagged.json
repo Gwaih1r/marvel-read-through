@@ -68,15 +68,6 @@
    "attempts": 1,
    "last": "2026-12-01"
   },
-  "37": {
-   "name": "Dead",
-   "reason": "Deadpool (2008) #50-54 pages not found under Deadpool Vol 4; Deadpool Vol 2 pages are the wrong series.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Deadpool Vol 4 50, 54 (missing); Deadpool Vol 2 50, 54 (wrong volume)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "39": {
    "name": "Not a Hero",
    "reason": "Magneto: Not a Hero #1-4 have no synopses on Marvel Database.",
@@ -213,6 +204,18 @@
    ],
    "attempts": 1,
    "last": "2026-12-01"
+  }
+ },
+ "111": {
+  "24": {
+   "name": "Superstars",
+   "reason": "Ultimate Spider-Man #68-71 have no synopses on Marvel Database; the Superstars TPB solicit covers #66-71 and mainly the Wolverine swap in #66-67. Need what happens in #68 (Popular, Johnny Storm at Midtown), #69 and #70-71 (Strange).",
+   "tried": [
+    "Marvel Database issue pages via api.php: Ultimate Spider-Man Vol 1 68-71",
+    "Marvel Database Ultimate Spider-Man TPB Vol 1 12: Superstars"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
   }
  }
 }
