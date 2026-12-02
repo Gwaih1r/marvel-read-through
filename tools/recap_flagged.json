@@ -318,6 +318,199 @@
    ],
    "attempts": 1,
    "last": "2026-12-02"
+  },
+  "58": {
+   "name": "The Land Where Killers Dwell",
+   "reason": "Venom (2011) #36-42 mostly lack synopses; only #38 and #42 (Mephisto says the hell mark bargain was with the symbiote; Andi is marked) are on Marvel Database.",
+   "tried": [
+    "Marvel Database Venom Vol 2 36-42 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "60": {
+   "name": "King of Thieves",
+   "reason": "Gambit (2012) #13-17 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Gambit Vol 5 13-17 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "63": {
+   "name": "Men Without Fear",
+   "reason": "Daredevil (2011) #23-24 have synopses (a masked mastermind in a metal coffin is behind Klaw, Coyote and the Wilders); #25-27 have solicits only, so the mastermind's identity and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Daredevil Vol 3 23-27 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "71": {
+   "name": "Thanos Rising",
+   "reason": "Only Thanos Rising #1 has a synopsis on Marvel Database; Wikipedia's Thanos article mentions the miniseries without plot detail.",
+   "tried": [
+    "Marvel Database Thanos Rising Vol 1 1-5 via api.php",
+    "Wikipedia Thanos"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "74": {
+   "name": "Alternative Culture",
+   "reason": "Young Avengers (2013) #6-10 have no synopses on Marvel Database; Wikipedia gives only a series-wide overview.",
+   "tried": [
+    "Marvel Database Young Avengers Vol 2 6-10 via api.php",
+    "Wikipedia Young Avengers"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "75": {
+   "name": "Mic-Drop at the Edge of Time and Space",
+   "reason": "Young Avengers (2013) #11-13 have no synopses on Marvel Database; Wikipedia covers the Leah and Patriot reveals but not which issues hold them.",
+   "tried": [
+    "Marvel Database Young Avengers Vol 2 11-13 via api.php",
+    "Wikipedia Young Avengers"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "76": {
+   "name": "Invasive Exotics",
+   "reason": "X-Men: Legacy (2012) #7-12 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database X-Men: Legacy Vol 2 7-12 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "79": {
+   "name": "Broken",
+   "reason": "Uncanny X-Men (2013) #4-9 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Uncanny X-Men Vol 3 4-9 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "86": {
+   "name": "Iliad",
+   "reason": "Only Secret Avengers (2013) #6 has a synopsis on Marvel Database; #7-9 are unconfirmed.",
+   "tried": [
+    "Marvel Database Secret Avengers Vol 2 6-9 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "87": {
+   "name": "Angela",
+   "reason": "Only Guardians of the Galaxy (2013) #5 has a synopsis (Star-Lord meets Mantis); #6-7 and Angela's arrival are unconfirmed.",
+   "tried": [
+    "Marvel Database Guardians of the Galaxy Vol 3 5-7 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "92": {
+   "name": "Dead or Alive",
+   "reason": "Cable and X-Force #6-7 have partial synopses (Colossus jailed on the Raft, Cable explains his mission to Cyclops); #8-9 have none.",
+   "tried": [
+    "Marvel Database Cable and X-Force Vol 1 6-9 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "97": {
+   "name": "Revenants",
+   "reason": "X-Men: Legacy #15-18 have synopses (Legion fights Cyclops, his mind collapses and an evil Professor X possesses Luca) but #13-14 (Legion vs. Pete Wisdom in Britain) have solicits only.",
+   "tried": [
+    "Marvel Database X-Men: Legacy Vol 2 13-18 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "103": {
+   "name": "Stay Fly",
+   "reason": "Captain Marvel (2012) #9-12 have no synopses on Marvel Database; Wikipedia only mentions the brain lesion storyline in general terms.",
+   "tried": [
+    "Marvel Database Captain Marvel Vol 7 9-12 via api.php",
+    "Wikipedia Carol Danvers"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "139": {
+   "name": "Resolution",
+   "reason": "Young Avengers (2013) #14-15 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Young Avengers Vol 2 14-15 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "140": {
+   "name": "Human After All",
+   "reason": "Avengers A.I. #1-4 have synopses (Pym's Ultron-killing virus becomes Dimitrios, Victor Mancha is torn apart) but #5-6 and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Avengers A.I. Vol 1 1-6 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "141": {
+   "name": "12000 AD",
+   "reason": "Avengers A.I. #7-12 have no synopses on Marvel Database (#7 page missing).",
+   "tried": [
+    "Marvel Database Avengers A.I. Vol 1 7-12 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "142": {
+   "name": "Not Brand X",
+   "reason": "All-New X-Factor #1-3 have synopses (Harrison Snow's team of Polaris, Gambit and Quicksilver raids A.I.M.); #4-6 (Danger, Techno Inc.) are solicits only.",
+   "tried": [
+    "Marvel Database All-New X-Factor Vol 1 1-6 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "143": {
+   "name": "Change of Decay",
+   "reason": "All-New X-Factor #7-13 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database All-New X-Factor Vol 1 7-13 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "144": {
+   "name": "This Won't End Well",
+   "reason": "Cable and X-Force #10-17 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Cable and X-Force Vol 1 10-17 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "145": {
+   "name": "The Great Corruption",
+   "reason": "Uncanny X-Force (2013) #10-15 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Uncanny X-Force Vol 2 10-15 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "150": {
+   "name": "Vendetta",
+   "reason": "Cable and X-Force #18-19 and Uncanny X-Force (2013) #16-17 have no synopses on Marvel Database.",
+   "tried": [
+    "Marvel Database Cable and X-Force Vol 1 18-19 and Uncanny X-Force Vol 2 16-17 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
   }
  }
 }
