@@ -224,15 +224,6 @@
    "attempts": 1,
    "last": "2026-12-02"
   },
-  "64": {
-   "name": "Little Hits",
-   "reason": "Hawkeye (2012) #8-12 have no synopses on Marvel Database; solicits only (Cherry, Valentine's Day, the clown killer, the Pizza Dog issue).",
-   "tried": [
-    "Marvel Database Hawkeye Vol 4 8-12 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
   "58": {
    "name": "The Land Where Killers Dwell",
    "reason": "Venom (2011) #36-42 mostly lack synopses; only #38 and #42 (Mephisto says the hell mark bargain was with the symbiote; Andi is marked) are on Marvel Database.",
@@ -256,6 +247,15 @@
    "reason": "Daredevil (2011) #23-24 have synopses (a masked mastermind in a metal coffin is behind Klaw, Coyote and the Wilders); #25-27 have solicits only, so the mastermind's identity and the ending are unconfirmed.",
    "tried": [
     "Marvel Database Daredevil Vol 3 23-27 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-02"
+  },
+  "64": {
+   "name": "Little Hits",
+   "reason": "Hawkeye (2012) #8-12 have no synopses on Marvel Database; solicits only (Cherry, Valentine's Day, the clown killer, the Pizza Dog issue).",
+   "tried": [
+    "Marvel Database Hawkeye Vol 4 8-12 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-02"
