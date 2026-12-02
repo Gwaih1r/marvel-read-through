@@ -1,33 +1,10 @@
 {
- "109": {
-  "185": {
-   "name": "Run the Mission, Don't Get Seen, Save the World",
-   "reason": "Secret Avengers #16, #19 and #20 confirmed from Marvel Database; #17 (Beast Box), #18 (No Zone) and #21 still have only solicits on Marvel Database and Comic Vine.",
-   "tried": [
-    "Marvel Database Secret Avengers Vol 1 16-21",
-    "marvelheroeslibrary.com code guesses not tried before Chrome disconnected",
-    "Comic Vine Secret Avengers #18 issue page (solicit only)",
-    "Google search for Ellis Secret Avengers #17, #18, #21 reviews (Reddit thread blocked, ComicsAlliance only covers #16-17 launch)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-01"
-  }
- },
  "110": {
   "0": {
    "name": "Vengeance",
    "reason": "Only Vengeance (2011) #1 and #5 have synopses on Marvel Database; the plot of #2-4 and how #6 ends are unconfirmed.",
    "tried": [
     "Marvel Database issue pages via api.php: Vengeance Vol 1 1, 4, 5, 6"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "3": {
-   "name": "The Life Story of Bucky Barnes",
-   "reason": "Captain America & Bucky #620-624 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Captain America and Bucky Vol 1 620, 622, 624"
    ],
    "attempts": 1,
    "last": "2026-12-01"
@@ -95,24 +72,6 @@
    "attempts": 1,
    "last": "2026-12-01"
   },
-  "66": {
-   "name": "The Longest Winter",
-   "reason": "Winter Soldier (2012) #1-5 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Winter Soldier Vol 1 5"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "68": {
-   "name": "Black Widow Hunt",
-   "reason": "Winter Soldier #10-14 have no synopses on Marvel Database; how Bucky saves Natasha is unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Winter Soldier Vol 1 14"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "84": {
    "name": "The Long Way Down",
    "reason": "Could not find Invincible Iron Man #514-520 pages on Marvel Database (Vol 1 5xx titles do not exist).",
@@ -127,15 +86,6 @@
    "reason": "Could not find Invincible Iron Man #521-527 pages on Marvel Database.",
    "tried": [
     "Marvel Database issue pages via api.php: Invincible Iron Man Vol 1 527 (missing)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "87": {
-   "name": "Night of the Mares",
-   "reason": "Mighty Thor (2011) #12.1-17 have no synopses on Marvel Database and there is no storyline page.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Mighty Thor Vol 1 12.1, 17; Marvel Database page 'Night of the Mares' (missing)"
    ],
    "attempts": 1,
    "last": "2026-12-01"
@@ -158,15 +108,6 @@
    "attempts": 1,
    "last": "2026-12-01"
   },
-  "95": {
-   "name": "New World Order",
-   "reason": "Only Captain America #19 epilogue confirmed; #15-18 plot and the Bravo and Hydra Queen ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Captain America Vol 6 19"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "150": {
    "name": "Captain Marvel",
    "reason": "Captain Marvel (2012) #1 has no synopsis on Marvel Database; Comic Vine search returned the 2014 series.",
@@ -174,24 +115,6 @@
     "Marvel Database issue pages via api.php: Captain Marvel Vol 7 1",
     "Google search for Captain Marvel 2012 #1 reviews",
     "Comic Vine Captain Marvel #1 (2014, wrong series)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "157": {
-   "name": "Into the Void",
-   "reason": "Secret Avengers #29-32 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Secret Avengers Vol 1 32"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "158": {
-   "name": "The Rise of the Descendants",
-   "reason": "Secret Avengers #33-37 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Secret Avengers Vol 1 37"
    ],
    "attempts": 1,
    "last": "2026-12-01"
