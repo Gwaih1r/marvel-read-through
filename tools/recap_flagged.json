@@ -27,42 +27,6 @@
    "attempts": 1,
    "last": "2026-12-01"
   },
-  "30": {
-   "name": "They Keep Killing Madrox",
-   "reason": "X-Factor #229-234 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: X-Factor Vol 3 229, 234"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "39": {
-   "name": "Not a Hero",
-   "reason": "Magneto: Not a Hero #1-4 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Magneto: Not a Hero Vol 1 4"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "40": {
-   "name": "End of a Generation",
-   "reason": "Generation Hope #13-17 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Generation Hope Vol 1 17"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "41": {
-   "name": "We Do Science!",
-   "reason": "X-Club #1-5 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: X-Club Vol 1 5"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "84": {
    "name": "The Long Way Down",
    "reason": "Could not find Invincible Iron Man #514-520 pages on Marvel Database (Vol 1 5xx titles do not exist).",
@@ -109,15 +73,6 @@
    ],
    "attempts": 1,
    "last": "2026-12-01"
-  },
-  "171": {
-   "name": "The Last Frankenstein",
-   "reason": "Only Wolverine and the X-Men #23 confirmed (Max becomes Dr. Frankenstein, Calcabrina summons Azazel); the Murder Circus attack in #20-22 is unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Wolverine and the X-Men Vol 1 19, 23"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
   }
  },
  "111": {
@@ -136,33 +91,6 @@
    "reason": "Ultimate Comics Ultimates #19-24 have no synopses on Marvel Database; solicits only give the premise (President Cap, Iron Patriot, Hydra insurgency, West Coast Ultimates) and not how the arc ends.",
    "tried": [
     "Marvel Database issue pages via api.php: Ultimate Comics Ultimates Vol 1 19-24 (synopses and solicits)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "112": {
-   "name": "Legacies",
-   "reason": "Ultimate Comics Wolverine #1-4 have no synopses on Marvel Database; solicits mention Jimmy Hudson's past, Project Mothervine and a brother he never knew, but the plot and ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Comics Wolverine Vol 1 1-4 (synopses and solicits)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "113": {
-   "name": "Natural Resources",
-   "reason": "Ultimate Comics X-Men #23-28 have no synopses on Marvel Database; solicits only (Utopia under siege by General Ross, Mach Two insurgency, Kitty vs. Jean Grey and Tian).",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Comics X-Men Vol 1 23-28 (synopses and solicits)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "114": {
-   "name": "World War X",
-   "reason": "Ultimate Comics X-Men #29-33 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Comics X-Men Vol 1 29-33"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -425,6 +353,221 @@
    ],
    "attempts": 1,
    "last": "2026-12-02"
+  }
+ },
+ "113": {
+  "11": {
+   "name": "The Good, the Bad and the Ugly",
+   "reason": "Marvel Database has only solicits for Deadpool (2012) #15-19 (Weapon Plus past, Cap and Wolverine guest); plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Deadpool Vol 4 15-19)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "12": {
+   "name": "Madcapped",
+   "reason": "Deadpool Annual (2013) #1 has only a solicit (white caption boxes, Acker and Blacker); plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Deadpool Annual Vol 2 1)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "37": {
+   "name": "Jester's Court",
+   "reason": "Daredevil (2011) #31-33 have only solicits (Jester returns, new law partner, Hank Pym news); plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Daredevil Vol 3 31-33)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "42": {
+   "name": "Deadpool vs. S.H.I.E.L.D.",
+   "reason": "Deadpool (2012) #21-24 solicits only (S.H.I.E.L.D. stiffs Deadpool, Preston suspected traitor); #25 page missing; ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Deadpool Vol 4 21-25)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "52": {
+   "name": "No Single Hero",
+   "reason": "Mighty Avengers Vol 2 4-5 pages missing on Marvel Database under that title; try the correct volume name or other sources.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 4-5)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "53": {
+   "name": "How to M.A.I.M. a Mockingbird",
+   "reason": "Secret Avengers (2013) #12 solicit only and #16 missing on Marvel Database under Vol 3; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Secret Avengers Vol 3 12, 16)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "55": {
+   "name": "Rogue Planet",
+   "reason": "Avengers (2012) #24 synopsis is fragmentary (3030 AD, Franklin Richards, Mandarin Zhang, rogue planet weapon); main thread unclear.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Avengers Vol 5 24)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "61": {
+   "name": "A.I.M.pire",
+   "reason": "Wikipedia Avengers World plot covers Madripoor dragon, Velletri city of the dead and A.I.M. Island setups but cuts off before the arc's resolution; Marvel Database #5 solicit only.",
+   "tried": [
+    "Wikipedia Avengers World article",
+    "Marvel Database issue pages via api.php (Avengers World Vol 1 5)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "62": {
+   "name": "Ascension",
+   "reason": "Avengers World (2014) #6-9: only a #9 solicit (Cannonball and Sunspot in the future) found.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Avengers World Vol 1 9)",
+    "Wikipedia Avengers World article"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "63": {
+   "name": "Next World",
+   "reason": "Avengers World (2014) #10-14: only a #14 solicit (A.I.M., Gorgon and Morgan le Fay win, Next Avengers) found.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Avengers World Vol 1 14)",
+    "Wikipedia Avengers World article"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "69": {
+   "name": "Family Bonding",
+   "reason": "Mighty Avengers (2013) #6 synopsis (Falcon catches Gideon Mace's firebomber, White Tiger's family killer) and #9 solicit only; resolution unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 6, 9)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "70": {
+   "name": "The Last Days of Midgard",
+   "reason": "Thor: God of Thunder #24 synopsis covers Dario Agger and Broxton; #19 page missing; the Galaxy-era King Thor and Galactus thread unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Thor: God of Thunder Vol 1 19, 24)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "50": {
+   "name": "Iron Metropolitan",
+   "reason": "Iron Man (2012) #18 synopsis (Korvac, Tony's self-reflection) and #22 (Martinelli murder, Source Control) don't cover the main arc or its end.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Iron Man Vol 5 18, 22)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "74": {
+   "name": "Rings of the Mandarin",
+   "reason": "Iron Man (2012) #23 synopsis (Macau, Source Control, Cobalt Man gets the rings) only; #28 missing; ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Iron Man Vol 5 23, 28)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "76": {
+   "name": "Higher, Further, Faster, More",
+   "reason": "Captain Marvel (2014) #1 and #6 solicits only (Spartax and Haffensye turf war); plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Captain Marvel Vol 8 1, 6)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "77": {
+   "name": "Release the Flerken",
+   "reason": "Captain Marvel (2014) #7-8 solicits say Chewie is a Flerken who lays hundreds of eggs; outcome unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Captain Marvel Vol 8 7-8)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "72": {
+   "name": "Infamous",
+   "reason": "Magneto (2014) #1, #4 and #6 solicits only; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Magneto Vol 3 1, 4, 6)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "49": {
+   "name": "Genesis",
+   "reason": "Wikipedia Inhuman (comics) gives only the premise (Medusa leads NuHumans); Inhuman #1-3 plot unconfirmed.",
+   "tried": [
+    "Wikipedia Inhuman (comics)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "83": {
+   "name": "Starstruck",
+   "reason": "uncannyxmen.net has Cyclops (2014) #1 and #3 (Corsair has 27 days to live) but 404 for #5; Marvel Database pages Cyclops Vol 2 4-8 missing under that name.",
+   "tried": [
+    "uncannyxmen.net cyclops-2nd-series-1/3/5",
+    "Marvel Database issue pages via api.php (Cyclops Vol 2 4-8)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "150": {
+   "name": "A Pirate's Life For Me",
+   "reason": "Cyclops (2014) #6-8 not on uncannyxmen.net under cyclops-2nd-series and missing on Marvel Database under Vol 2.",
+   "tried": [
+    "uncannyxmen.net cyclops-2nd-series-6/8",
+    "Marvel Database issue pages via api.php (Cyclops Vol 2 6-8)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "110": {
+   "name": "Nova Corpse",
+   "reason": "Original Sin #0 (Uatu tells Sam his father lives) and Nova #17 (gold boulder) confirmed, but Nova #13 missing and the Beta Ray Bill team-up arc unconfirmed.",
+   "tried": [
+    "Wikipedia Original Sin (comics)",
+    "Marvel Database issue pages via api.php (Nova Vol 5 13, 17)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "143": {
+   "name": "Adapt or Die",
+   "reason": "Avengers (2012) #25 (alternate Avengers, Pym's corpse) and #28 (Banner detained, Adaptoids meet Mapmakers) synopses don't tie the arc together.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Avengers Vol 5 25, 28)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
+  },
+  "144": {
+   "name": "Loose Nuke",
+   "reason": "Captain America (2012) #12 and #15 synopses cover the Iron Nail and Dr. Mindbubble but not the Nuke storyline itself.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Captain America Vol 7 12, 15)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-03"
   }
  }
 }
