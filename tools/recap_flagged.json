@@ -1,14 +1,5 @@
 {
  "110": {
-  "0": {
-   "name": "Vengeance",
-   "reason": "Only Vengeance (2011) #1 and #5 have synopses on Marvel Database; the plot of #2-4 and how #6 ends are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Vengeance Vol 1 1, 4, 5, 6"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
   "21": {
    "name": "Like Lightning",
    "reason": "Thunderbolts #163.1 and #166-174 have no synopses on Marvel Database.",
@@ -568,6 +559,47 @@
    ],
    "attempts": 1,
    "last": "2026-12-03"
+  }
+ },
+ "114": {
+  "0": {
+   "name": "The Finally Woven Thread",
+   "reason": "Marvel Database has only solicits for Black Widow (2014) #1-6 (Weeping Lion leaks her secrets, collision with Iron Man); plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database Black Widow Vol 6 1, 6 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-04"
+  },
+  "2": {
+   "name": "Black and White",
+   "reason": "Marvel Database covers Punisher (2014) #1 and #3 (Dos Soles cartel in L.A., Howling Commandos, Electro) but only solicits for #4-6; ending against A.I.M. and the Dos Soles unconfirmed.",
+   "tried": [
+    "Marvel Database Punisher Vol 10 1-6 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-04"
+  },
+  "4": {
+   "name": "New Dawn",
+   "reason": "Silver Surfer (2014) #1 synopsis covers the Impericon and Dawn's abduction; #2-5 only solicits (Never Queen, Shuma-Gorath with Hulk and Doctor Strange); ending unconfirmed.",
+   "tried": [
+    "Marvel Database Silver Surfer Vol 7 1-5 via api.php",
+    "Wikipedia Silver Surfer article (no 2014 run detail)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-04"
+  },
+  "6": {
+   "name": "Worlds Apart",
+   "reason": "No issue synopses for Silver Surfer (2014) #6-12; collection reviews mention Planet Prime, the edge of the universe, Galactus and the Surfer's secret past with Dawn but not the ending of #11-12.",
+   "tried": [
+    "Marvel Database Silver Surfer Vol 7 6, 12 via api.php",
+    "Slings & Arrows Silver Surfer: Worlds Apart review",
+    "Google search for Worlds Apart and Last Days reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-04"
   }
  }
 }
