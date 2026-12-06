@@ -509,3 +509,26 @@ Object.assign(ART, {
     <g fill="#ffd994"><rect x="128" y="254" width="10" height="12"/><rect x="162" y="254" width="10" height="12"/></g>
     <g stroke="#9fd6e0" stroke-width="1" opacity=".35">${Array.from({ length: 60 }, (_, i) => { const x = (i * 53) % 310, y = (i * 97) % 380; return `<path d="M${x} ${y}l-6 18"/>`; }).join('')}</g>`
 });
+
+// Absolute Universe chapters (801 to 803): original scenes, same rules as above.
+Object.assign(ART, {
+  // First Wave: a black sun rising over a burnt-orange wasteland, the world remade harder
+  801: () => `<defs>${grad('a1', '#0c0a0a', '#3a1406')}${glow('a1g', '#ff5a1f', 1)}</defs><rect width="300" height="400" fill="url(#a1)"/>${stars(40, 801, 180, .5)}
+    <circle cx="150" cy="230" r="170" fill="url(#a1g)" opacity=".55"/><circle cx="150" cy="230" r="58" fill="#0a0606"/><circle cx="150" cy="230" r="58" fill="none" stroke="#ffb07a" stroke-width="3"/>${rays(150, 230, 18, 230, '#ff8a4a', .1, 5)}
+    <path d="M0 290l40-18 30 10 40-26 36 20 30-12 44 22 38-14 42 18v110H0z" fill="#140604"/>
+    <path d="M0 320h300v80H0z" fill="#0a0303"/>${embers(801, 50, '#ff8a4a', 150, 330)}`,
+
+  // Absolute Evil: a violet storm gathering over a broken city, lightning forking down
+  802: () => `<defs>${grad('a2', '#07030a', '#2a0a36')}${glow('a2g', '#c03cff', .9)}</defs><rect width="300" height="400" fill="url(#a2)"/>
+    <circle cx="150" cy="120" r="170" fill="url(#a2g)" opacity=".5"/>${smoke(802, 80, '#1a0624', .8)}${smoke(803, 130, '#24082e', .6)}
+    <path d="M150 90l-14 50 18 4-22 60" stroke="#f0d0ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    ${skyline(802, 320, '#0c0410', { min: 30, max: 140, lit: '#d88cff', litOp: .45 })}
+    <path d="M0 320h300v80H0z" fill="#060208"/>`,
+
+  // Crossroads: two roads of green light crossing on a dark plain under a night sky
+  803: () => `<defs>${grad('a3', '#030a06', '#06140c')}${glow('a3g', '#2ee06a', .9)}</defs><rect width="300" height="400" fill="url(#a3)"/>${stars(90, 803, 170, .7)}
+    <circle cx="150" cy="180" r="150" fill="url(#a3g)" opacity=".45"/>
+    <path d="M0 180h300v220H0z" fill="#041008"/><path d="M0 180h300" stroke="#2ee06a" stroke-width="1.5" opacity=".5"/>
+    <path d="M-40 400L196 180h10L10 400z" fill="#2ee06a" opacity=".55"/><path d="M340 400L104 180h-10L290 400z" fill="#9ff5bf" opacity=".4"/>
+    <circle cx="150" cy="223" r="6" fill="#eafff0"/><circle cx="150" cy="223" r="26" fill="url(#a3g)" opacity=".8"/>${embers(804, 30, '#9ff5bf', 180, 390)}`
+});
