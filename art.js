@@ -469,3 +469,43 @@ Object.assign(ART, {
     <g fill="#5a1010"><path d="M244 120l18-8 6 16-16 6z"/><path d="M40 260l14-10 10 12-14 8z"/><path d="M230 300l12-4 2 12-12 2z"/><path d="M58 110l10-6 6 10-10 4z"/></g>
     ${embers(504, 60, '#ff7a5c', 80, 340)}`
 });
+
+// DC chapters (601 New 52; 700 to 703 Rebirth): original scenes, same rules as above.
+Object.assign(ART, {
+  // New 52: a bolt of lightning splits the night over a city, the moment the timeline resets
+  601: () => `<defs>${grad('d1', '#040a18', '#0b1c3d')}${glow('d1g', '#7cc0ff', 1)}</defs><rect width="300" height="400" fill="url(#d1)"/>${stars(70, 601, 220, .7)}
+    <circle cx="160" cy="150" r="170" fill="url(#d1g)" opacity=".45"/>
+    <path d="M176 0l-34 92 26 6-44 96 22 4-40 112 86-136-26-4 46-94-28-6 34-70z" fill="#eaf6ff" opacity=".95"/>
+    <path d="M176 0l-34 92 26 6-44 96 22 4-40 112 86-136-26-4 46-94-28-6 34-70z" fill="none" stroke="#7cc0ff" stroke-width="8" opacity=".35"/>
+    ${skyline(601, 330, '#06101f', { min: 40, max: 160, lit: '#9fd2ff', litOp: .55 })}
+    <path d="M0 330h300v70H0z" fill="#030812"/>${embers(601, 30, '#bfe3ff', 60, 320)}`,
+
+  // Prologue: a farm at the edge of a wheat field under a dusk sky, where a lot of origins start
+  700: () => `<defs>${grad('d0', '#2a1608', '#a85a1c')}${glow('d0g', '#ffd27a', 1)}</defs><rect width="300" height="400" fill="url(#d0)"/>${stars(30, 700, 140, .5)}
+    <circle cx="150" cy="300" r="190" fill="url(#d0g)" opacity=".55"/><circle cx="150" cy="300" r="46" fill="#ffd894" opacity=".9"/>
+    <path d="M0 300q75-14 150-6t150-4v110H0z" fill="#3a1c06"/>
+    <g fill="#1c0d03"><path d="M196 300v-44l22-18 22 18v44z"/><path d="M180 300v-30h16v30z"/><path d="M226 238l2-26h6l2 18z"/></g>
+    <g stroke="#e0a040" stroke-width="1.4" opacity=".55">${Array.from({ length: 46 }, (_, i) => { const x = i * 6.6 + 2; return `<path d="M${x} 400l${(i % 3) - 1} -${70 + (i * 37) % 40}"/>`; }).join('')}</g>
+    <path d="M0 400V340q150-26 300 0v60z" fill="#2a1404" opacity=".75"/>`,
+
+  // Rebirth: gold light breaking through a cracked night sky
+  701: () => `<defs>${grad('d2', '#0e0a02', '#2a1e06')}${glow('d2g', '#ffd76a', 1)}</defs><rect width="300" height="400" fill="url(#d2)"/>${stars(60, 701, 400, .6)}
+    <circle cx="150" cy="190" r="190" fill="url(#d2g)" opacity=".55"/>${rays(150, 190, 28, 260, '#ffe7a0', .12, 6)}
+    <g stroke="#fff3c4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M150 190l-22-48 10-30-16-40"/><path d="M150 190l40-28 30 6 26-34"/><path d="M150 190l-46 30-34-6-30 28"/><path d="M150 190l26 56-8 40 18 44"/></g>
+    <circle cx="150" cy="190" r="22" fill="#fff6d6"/>${embers(701, 50, '#ffd76a', 40, 360)}`,
+
+  // Dark Nights: Metal: jagged mountains of dark metal under a red sky, a black sea below
+  702: () => `<defs>${grad('d3', '#120208', '#3a0a14')}${glow('d3g', '#ff3048', .9)}${grad('d3m', '#c8ced8', '#2a2c34')}</defs><rect width="300" height="400" fill="url(#d3)"/>
+    <circle cx="150" cy="120" r="150" fill="url(#d3g)" opacity=".45"/><circle cx="150" cy="120" r="34" fill="#1a0206"/><circle cx="150" cy="120" r="34" fill="none" stroke="#ff6070" stroke-width="2" opacity=".8"/>
+    <path d="M0 300l30-80 24 40 30-110 26 90 22-60 30 120 24-70 20 40 30-130 30 100 34-40v160H0z" fill="url(#d3m)" opacity=".9"/>
+    <path d="M0 300l30-80 24 40 30-110 26 90 22-60 30 120 24-70 20 40 30-130 30 100 34-40" fill="none" stroke="#f2f4f8" stroke-width="1.6" opacity=".7"/>
+    <path d="M0 320h300v80H0z" fill="#050104"/><g stroke="#ff3048" stroke-width="1" opacity=".35"><path d="M20 336h60M120 350h90M60 368h50M200 378h70"/></g>`,
+
+  // Heroes in Crisis: a lone retreat house in a field at dusk, rain coming down
+  703: () => `<defs>${grad('d4', '#0a1a1f', '#1f4650')}${glow('d4g', '#ffe2a8', 1)}</defs><rect width="300" height="400" fill="url(#d4)"/>
+    <path d="M0 290q150-24 300 0v110H0z" fill="#0c2228"/>
+    <circle cx="150" cy="262" r="80" fill="url(#d4g)" opacity=".4"/>
+    <g fill="#061216"><path d="M110 286v-40l40-34 40 34v40z"/><path d="M98 250l52-46 52 46" stroke="#061216" stroke-width="6"/></g>
+    <g fill="#ffd994"><rect x="128" y="254" width="10" height="12"/><rect x="162" y="254" width="10" height="12"/></g>
+    <g stroke="#9fd6e0" stroke-width="1" opacity=".35">${Array.from({ length: 60 }, (_, i) => { const x = (i * 53) % 310, y = (i * 97) % 380; return `<path d="M${x} ${y}l-6 18"/>`; }).join('')}</g>`
+});

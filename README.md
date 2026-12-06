@@ -1,6 +1,6 @@
 # Longbox
 
-A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, the 2023 Ultimate Universe in Comic Book Herald order, plus every Marvel-era Star Wars comic (canon) and the Dark Horse Star Wars Legends comics, both in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
+A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, DC's New 52 and Rebirth eras from the Continuity Guide's [DC pages](https://www.continuityguide.net/dccomics), the 2023 Ultimate Universe in Comic Book Herald order, plus every Marvel-era Star Wars comic (canon) and the Dark Horse Star Wars Legends comics, both in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
 
 ## Files
 
@@ -12,6 +12,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
 - `data/c401.json` to `data/c407.json`: Star Wars Legends, one chapter per era on the [Dark Horse order](https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/), built by `tools/build_starwars_legends.py` from `tools/starwars_legends_cbro.txt` in the same row format. Marvel's original Star Wars series (1977-86, #108 from 2019), its Annuals and the 1983 Return of the Jedi adaptation are woven in by Wookieepedia's Timeline of Legends media (`tools/starwars_legends_wookieepedia.txt`)
 - `data/c501.json` to `data/c504.json`: the 2023 Ultimate Universe (Marvel's Ultimate tab), built by `tools/build_ultimate.py` from `tools/ultimate_cbh.txt`, [Comic Book Herald's issue-by-issue order](https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/). Four chapters (Launch, Year One, Incursion, Endgame) split by Longbox. Arc cards are named for each issue's collected edition, so a trade shares one rating. Issue rows carry `null` as the Marvel app id until links are filled in
+- `data/c601.json` (New 52) and `data/c700.json` to `data/c703.json` (Rebirth: Prologue, Rebirth, Dark Nights: Metal, Heroes in Crisis): the DC universe, built by `tools/build_dc.py` from `tools/dc_cogu_1.txt` and `tools/dc_cogu_2.txt`, a dump of the guide's DC pages taken Dec. 6, 2026. Arc rows carry a DC Universe Infinite book id (a string) where Marvel rows carry a viewer number. The Absolute Universe guide is left out until it's finished
 - `firestore.rules`: database rules to paste into the Firebase console
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
 - `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)
@@ -19,6 +20,10 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `tools/guide_update_2026_12_01.py`: one-off record of the Dec. 1, 2026 guide update (Amazing Spider-Man #617-621 to the end of Chapter 7, #622-626 ahead of Siege, Wolverine (1988) #101 into Pre-Modern 11). A pattern for later moves: it renumbers issues and carries recaps, flagged recaps and event issue lists along with the rows
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
+
+## Stats
+
+Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. The reading streak and the daily goal count every universe.
 
 ## Progress data
 

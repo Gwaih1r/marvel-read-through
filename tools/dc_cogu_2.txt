@@ -1,0 +1,880 @@
+@@PAGE darknights-metal
+x Chapter TWO: DARK NIGHTs: METAL 2017-2018
+d Mar 2017
+l 8516a47a-a239-49e7-ad84-fe8561fadf19 Batgirl Annual (2017) #1
+#
+d Apr 2017 - May 2017
+l ca6bcb59-f685-4ada-8f88-3d4d6f2cbf2b Justice League of America (2017) #5-7
+#
+d May 2017 - Jun 2017
+l 5d918c32-ff76-4dbb-b403-dd876b95d170 Batman (2016) #23-24
+#
+d May 2017 - Jul 2017
+t Rediscovery
+l d1d3cb10-95b1-468e-ac9d-fa2d81478f89 Superwoman (2016) #10-12
+#
+d May 2017 - Oct 2017
+t First Ally
+l 15bbcb51-94d0-49e4-a59a-cd062ca9df7b All-Star Batman (2016) #10-14
+#
+d May 2017
+t Split Second
+l 782106b3-da99-4b13-8902-b9677bc1539f Nightwing (2016) #21-25
+#
+d May 2017 - Jul 2017
+l 1301fa65-8836-4dd3-8c78-42eecbbcbc42 Suicide Squad (2016) #17
+l 79484a98-39f2-4edd-93c0-0f02b8d13fa6 Action Comics (2016) #979
+l 30a7b572-8d30-405e-a7f2-47f71bc60869 Suicide Squad (2016) #18
+l 5ad2894c-e0e5-4895-861f-9917955f58ab Action Comics (2016) #980
+l ef2361a2-a22b-462e-bdcd-21097fd5cd45 Suicide Squad (2016) #19
+l 3a860b43-a622-4b83-9f7a-fadafed481c2 Action Comics (2016) #981-984
+#
+d Jun 2017 - Oct 2017
+t Out of Time
+l da5f7de1-3839-4a9e-b8b4-86f8f3140fe3 Green Lanterns (2016) #25-32
+#
+d May 2017 - Jul 2017
+t Escape from the Phantom Zone
+l 82459230-775e-4a15-a0a1-6c880a754e83 Supergirl (2016) #9-11
+#
+d Jun 2017 - Aug 2017
+t Blood of the Manta
+l 71cb4ae9-c029-4d47-b233-93ce30c578e3 Teen Titans (2016) #9-11
+#
+d Jun 2017 - Jul 2017
+l 26ca2759-a9c0-4f8d-abfb-91ad4460d065 Batgirl (2016) 12-13
+#
+d Jun 2017
+l e925d518-47fb-4958-8e38-6e3199bee798 Aquaman (2016) #25
+#
+d Jul 2017
+l 91300ece-9ed1-475a-8aa0-a224d9d10dff Justice League (2016) #24-25
+#
+d Jun 2017 - Oct 2017
+t A Judas Among Us
+l bcbbf446-ca0c-458b-b925-26690b26aa74 Titans (2016) #12-18
+#
+d Jun 2017
+t Man from Monster Valley
+l adcd8399-6ee6-4679-a794-bcbd773bb9cb Justice League of America (2017) #8-9
+#
+d May 2017 - Aug 2017
+t Intelligence
+l 992f6edb-cfed-476b-8c7e-7805935a4a74 Detective Comics (2016) #957-962
+#
+d Jun 2017 - Aug 2017
+t Source Code
+l 338f9457-6dfa-4185-bbad-50ec8092de98 Batgirl and the Birds of Prey (2016) #11-13
+#
+d Jun 2017 - Sep 2017
+l a30c438a-38f1-4b1c-992e-de9ab0e1076c Suicide Squad (2016) #20-25
+#
+d Jun 2017 - Jul 2017
+t Fracture
+l 0990c413-f4f8-465b-8e0b-287d779c2ada Hal Jordan and the Green Lantern Corps (2016) #22-25
+#
+d Jul 2017 - Sep 2017
+t Hard-Traveling Hero
+l d5a5039e-243c-4cb1-b6d3-d3284d9bf5f6 Green Arrow (2016) #26-31
+#
+d Jul 2017 - Oct 2017
+t Planet of the Capes
+l c86cd9f9-9a67-495f-b5a1-ee98935a1cf1 Super Sons (2017) #6-9
+#
+d Jul 2017
+t Curse of the Kingbutcher
+l 53cb3fbc-d151-42c9-ae1a-4a486b4e0010 Justice League of America (2017) #10-11
+#
+d Jul 2017 - Nov 2017
+l deaf1f6a-4858-45a4-acdb-412da6ae9fde Deathstroke (2016) #21-25
+#
+d May 2017 - Nov 2017
+t Dark Destiny
+l 45db6751-4e05-4425-beff-0900d73d0074 Trinity Annual (2017) #1
+l 3459ccca-94c6-4787-ab43-bab526bbd84b Trinity (2016) #12-15
+#
+d Aug 2017 - Nov 2017
+t Summer of Lies
+l 7ac61ee2-6258-43c1-be2b-538036dee284 Batgirl (2016) #14-17
+#
+d Apr 2017 - Aug 2017
+t Who is Artemis?
+l 5be23c81-5dd9-45a0-9b33-50801b50eaa8 Red Hood and the Outlaws (2016) #9-13
+#
+d Aug 2017 - Sep 2017
+t Spyral
+l b30fa3d3-ef98-475c-bb76-e8e3d7889acd Nightwing (2016) #26-28
+#
+d Aug 2017 - Oct 2017
+t Legacy
+l d72607a2-820f-4164-ad29-6f94e0c906e8 Justice League (2016) #26-28
+#
+d May 2017 - Jul 2017
+t The Color of Fear
+l b75b316b-01ff-463d-83c4-f3557388e9ce The Flash (2016) #23-27
+#
+d Jun 2017 - Nov 2017
+t Underworld
+l f5f13564-63e0-4cfc-85ea-803297ab34c4 Aquaman (2016) #26-30
+#
+d Aug 2017 - Sep 2017
+t Fall of the Gods
+l c3551401-c346-4c17-a7c1-7867baffd318 Hal Jordan and the Green Lantern Corps (2016) #26-29
+#
+d Aug. 2017 - Sep. 2017
+l 5c074f25-e717-413a-9eb6-2ebe31717d66 Detective Comics (2016) #963-964
+#
+d Aug 2017 - Oct 2017
+l c4b6372d-3731-4895-a7e1-f6494d734f76 Superman (2016) #29-30
+l 943267e3-7bff-4c68-9e31-83b1b0de694a Hal Jordan and the Green Lantern Corps (2016) #30-31
+#
+d Aug 2017 - Oct 2017
+t Panic in the Microverse
+l bf1c3953-e763-4314-a5b1-3e85d9feae36 Justice League of America (2017) #12-17
+#
+d Aug 2017 - Sep 2017
+t Girl of No Tomorrow/Emerald Eradication
+l 55fe2bc4-864e-488d-8336-3df4b5da40dc Supergirl (2016) #12
+l 7e4b6062-a9ae-40ff-bafa-3887393835c3 Supergirl Annual (2017) #1
+l bb1cf906-265f-4c19-ab71-f045ac106559 Supergirl (2016) #13
+#
+d Aug 2017 - Sep 2017
+n This arc is split up by a Dark Nights: Metal tie-in (issue #33), but it is best read as one whole story, which is why 33 is skipped for now until the Metal event.
+l a47d5f41-0983-42fd-9ad2-e43d15a6dafd The Flash (2016) #28-32
+t Black Hole Rising
+l 911e25ed-3ce9-4be5-9844-716933ee3e4b The Flash (2016) #34-35
+#
+d Sep 2017 - Dec 2017
+t Manslaughter
+l b71569dc-5c44-4588-ad0c-bb5fd449b98e Batgirl and the Birds of Prey (2016) #14-17
+#
+d Aug 2017 - Sep 2017
+l 16956751-9d68-40bf-9453-96498acb99c7 Superwoman (2016) #13-14
+#
+d Aug 2017 - Nov 2017
+l 40bc041c-ee21-45a7-9ff8-595562356a84 Action Comics (2016) #987-992
+l be919063-b963-485b-8ee8-8b5595da3ae5 Batwoman (2017) #6
+l 41a4c22c-b02d-4971-bf85-d7bf2b59633e Detective Comics (2016) #965-968
+#
+d Dec 2017 - Mar 2018
+t Booster Shot
+l 9a6fe4f2-5c04-4fff-b50e-3e86276b5c74 Action Comics (2016) #993-999
+#
+d Sep 2017 - Jan 2018
+t Bizarro Reborn
+l c27608c5-0098-4b74-ba18-e69b2ea54f90 Red Hood and the Outlaws (2016) #14-18
+#
+d Oct 2017
+n Claims it comes after new Super-Man #11 but is best read here
+l bfca34c9-faf7-4c80-af56-f0aa88fdbde1 Supergirl (2016) #14
+#
+d Sep 2017 - Dec 2017
+t Fear and Loathing
+l 8c2f6b59-a078-4ee2-8c63-75d93a874f6b Batwoman (2017) #7-10
+#
+d Oct 2017 - Nov 2017
+t Work Release
+l de0e4234-b307-4509-8f82-1d4b6e381a3b Green Lanterns (2016) #33-34
+#
+d Jun 2017 - Oct 2017
+t The War of Jokes and Riddles
+l 646d4682-bfa2-432d-811e-a1d6ec4a4c9b Batman (2016) #25-32
+#
+d Dec 2017 - Jan 2018
+t Fall of Slade
+l e76bb8a1-8984-474a-8617-e6212482543e Deathstroke (2016) #26-27
+#
+d Dec 2017 - Mar 2018
+t The Crown Comes Down
+l 418b08fd-adb4-4e2f-993b-67b4373bd75b Aquaman (2016) #31-34
+#
+d Oct 2017 - Dec 2017
+t Imperius Lex
+l 964c092d-9add-4e9d-aa24-ba009ce7887d Superman (2016) #33-36
+#
+d Jun 2017 - Mar 2018
+l ee865433-9dfa-4bef-9363-30785188f785 Dark Days: The Forge (2017) #1
+l d2e40365-56b0-4b8b-a512-ba89c57beb46 Dark Days: The Casting (2017) #1
+l d53edddf-986b-4557-a52a-0105013e9ddd Dark Nights: Metal (2017) #1-2
+l 28766066-69fc-448b-93f3-67972598afbc Batman: The Red Death (2017) #1
+l ece25735-265b-497b-8328-310fe7085dae Batman: The Murder Machine (2017) #1
+l c75eec78-5fed-4940-b070-ee1fd82bacd9 Batman: The Dawnbreaker (2017) #1
+l ca0f9d4e-8c4e-4ecd-b2f0-6d28adf6faf0 Batman: The Drowned (2017) #1
+l 35d975ee-7b11-4e78-ba5c-e220ea3a8f63 Teen Titans (2016) #12
+l e1162dbd-3c8d-4fcf-8e6e-a8bdf4451935 Nightwing (2016) #29
+l 71cbf270-bed3-4654-acb0-7ccf5c02ac50 Suicide Squad (2016) #26
+l 89c6f165-cfe0-4715-9cd1-3c9a73573676 Green Arrow (2016) #32
+l 49003fec-735a-4c69-9fc1-4592b2b2b68d Batman: The Merciless (2017) #1
+l 1cb5133e-5baf-49b4-b76c-857153a93558 Dark Nights: Metal (2017) #3
+l 09f58c3f-bc45-496a-bfa1-6d89ff267385 Batman: The Devastator (2017) #1
+l 6222a2a6-3cf2-4933-8457-b2bd68e19860 Dark Nights: The Batman Who Laughs (2017) #1
+l daa256c7-d30a-40be-8f81-597812e95c92 The Flash (2016) #33
+l b76ad492-fd9a-4527-bb74-a91bb516522c Justice League (2016) #32
+l 1535a11e-f3a5-4cf9-99c2-b765f8376956 Hal Jordan and the Green Lantern Corps (2016) #32
+l f3d4f082-ff47-4fbb-92e4-1e76c7c09ac5 Justice League (2016) #33
+l e8ee702c-dee8-41ae-8514-70f9211da73b Batman: Lost (2017) #1
+l 69c6ad63-961f-47d1-95db-951252cb0244 Dark Nights: Metal (2017) #4
+l 9a4e2748-105e-4da4-94eb-0e6aa9dc88bc Hawkman: Found (2017) #1
+l a0bf3c9b-44be-43f1-b458-785a0f021792 Dark Nights: Metal (2017) #5
+l bf5849ba-f1f6-49a6-9d23-1bb72c875134 Dark Knights Rising: The Wild Hunt (2018) #1
+l 0e88e4e8-db1a-4cfc-86a3-72f94a93b8bc Dark Nights: Metal (2017) #6
+#
+d Feb 2018 - Jul 2018
+t Queen of Atlantis
+l 821f1637-1a1a-4afa-a124-b51054ad9fd3 Mera: Queen of Atlantis (2018) #1-6
+#
+d Apr 2018 - Jul 2018
+t Kingslayer
+l d678c42e-3a20-4b19-ac87-a9365d5c4c21 Aquaman (2016) #35-38
+#
+d Jan 2017 - Jun 2017
+n First issue takes place before the Rebirth era but it will make sense after reading it.
+l df652775-74e2-4086-8a42-b1c681d9e26c The Fall and Rise of Captain Atom (2017) #1-6
+#
+d Sep 2017 - Dec 2017
+t Children of the Gods
+l 6eef78e1-113f-46f7-88fd-79ce77626f47 Wonder Woman (2016) #31-37
+#
+d Oct 2017 - Dec 2017
+t Raptors Revenge
+l c3a0caf6-591e-42c1-9423-1e42918bf06f Nightwing (2016) #30-34
+#
+d Oct 2017 - Jan 2018
+t Midnight Hour
+l 525d17ee-467e-4b9b-a1db-6a896f63592a Superwoman (2016) #15-18
+#
+d Oct 2017 - Nov 2017
+t Return of Kid Flash
+l d8896fe3-cbb4-4c92-95fe-cb9fb6aa5b34 Teen Titans (2016) #13-14
+#
+d Jan 2018 - Mar 2018
+l 9c058f4f-c309-4e03-912a-15796ed7443e Deathstroke Annual (2018) #1
+t Chinatown
+l c5301ffc-8785-4fa3-ad0b-e945042d2216 Deathstroke (2016) #28-29
+#
+d May 2017 - Dec 2017
+t Equilibrium
+l fce4501f-88e5-4b3f-abd1-80383b1dd2c9 New Super-Man (2016) #11-18
+#
+d Oct 2017 - Mar 2018
+t Long Live the Queen
+l 67d3dcf7-fa24-4cb0-ad19-6004054fe33f Green Arrow (2016) #33-38
+#
+d Oct 2017 - Dec 2017
+t Secret History of Task Force X
+l c68bcba7-fa25-408c-93a9-9a136cd99402 Suicide Squad (2016) #27-32
+#
+d Oct 2017 - Nov 2017
+l 9f21060d-abb7-4ab7-bbb0-b97ee64a69fa Batman (2016) #33-35
+l be9c5692-19dc-46ef-803b-9d53d1306da3 Batman Annual (2016) #2
+#
+d Nov 2017 - Dec 2017
+l d2db60f1-fbc7-4d7f-967c-8957112c1b15 Justice League of America (2017) #18-20
+l 131c7326-85e9-43d6-b4e4-9b79e13814de Justice League of America Annual (2017) #1
+#
+d Nov 2017 - Dec 2017
+t Oh, Bolphunga, Where Art Thou?
+l b86cee85-9d31-4d21-a807-b13ef137d2db Green Lanterns (2016) #35-36
+#
+d Nov 2017
+t One Fine Day
+l cd7aa241-9b95-446f-b03a-00b7b2175770 Super Sons (2017) #10
+#
+d Nov 2017 - Apr 2018
+t Plain Sight
+l a5e00600-ba33-4bef-8b36-c8d95e1ff83d Supergirl (2016) #15-20
+#
+d Nov 2017 - Feb 2018
+l 5e5729b4-7e55-42bc-9e52-563f1d971fb2 Detective Comics (2016) #969-973
+l 8e5ab35c-ad77-4f8f-bfd2-12f67384deb2 Detective Comics Annual (2018) #1
+l ce109bf5-648a-4aa2-a021-8954470e8b1d Detective Comics (2016) #974-975
+#
+d Nov 2017 - Jan 2018
+t Twilight of the Guardians
+l 9dd1031b-ee07-4146-843a-8d7d3bf12ae8 Hal Jordan and the Green Lantern Corps (2016) #33-36
+#
+d Dec 2017 - Feb 2018
+t White Elephant
+l b30baedc-07ef-4d15-b870-51fda1461958 Batgirl (2016) #18-20
+#
+d Dec 2017 - Feb 2018
+l 998d2a5a-9e14-4606-b195-e61d4c8834c1 Batman (2016) #36-40
+#
+d Dec 2017 - Jan 2018
+t Cold Day in Hell
+l 09a4105c-4708-40ba-8537-6960b02a6f59 The Flash (2016) #36-38
+#
+d Dec 2017 - Jan 2018
+t A World of Our Own
+l f25fcb88-90ce-4690-be97-75f39bf16974 Green Lanterns (2016) #37-39
+#
+d Dec 2017 - Mar 2018
+t Untouchable
+l 5677642d-a84c-4115-a3a7-45ade3151613 Nightwing (2016) #35-41
+#
+d Dec 2017 - Jan 2018
+l 9cb55cd1-b0c4-485c-8093-93f4e0eca3cc Superman (2016) #37
+l 28882bb3-1f06-43ca-bc57-e4512300c6cc Super Sons (2017) #11
+l 572101be-7cd4-4822-b482-9630103dd0e9 Teen Titans (2016) #15
+l 1e4f4d26-5472-4391-b910-08c4869b298f Superman (2016) #38
+l 70e30cb3-f169-43b1-befb-8fdf20639c20 Super Sons (2017) #12
+#
+d Jan 2018 - Feb 2018
+t Deadly Fable
+l 026c4885-e1e5-4362-93f3-6b5cfea24f20 Justice League of America (2017) #21-24
+#
+d Jan 2018 - Feb 2018
+t Swan Song
+l c6959206-d001-44e9-acd8-8431243337a8 Wonder Woman (2016) #38-40
+#
+d Jan 2018 - Mar 2018
+t Zod’s Will
+l 786fc11b-4b61-42e1-8392-b1a7a8b6c07c Hal Jordan and the Green Lantern Corps (2016) #37-41
+#
+d Jan 2018 - Jun 2018
+t Seas of Change
+l fe5b89fb-44fa-4158-8bab-2ea3967e9e83 New Super-Man (2016) #20-24
+#
+d Jan 2018 - Apr 2018
+l f873339b-c29e-4674-bf9c-50c6f6d86357 Titans (2016) #19
+l 125cf318-4b18-4aa0-ac1a-f1e375be0d06 The Flash Annual (2018) #1
+l 6b1d1c04-65bf-447c-b6eb-3daf15a72659 Titans (2016) #20-22
+l d7ecc482-c051-4dfd-846c-0845fa58de4a Titans Annual (2017) #2
+#
+d Feb 2018 - May 2018
+t Full Circle
+l 851a02ef-f144-4bad-927e-762e42a6f48e Batgirl and the Birds of Prey (2016) #19-22
+#
+d Jan 2018 - Apr 2018
+t Gotham by Day
+l 91b9eec8-0a9b-4c74-a367-726ca103504b Batman and the Signal (2018) #1-3
+#
+d Jan 2018 - Jun 2018
+t Code of Honor
+l f5b39364-a3c8-42db-b2dd-a832dbad89b0 The Silencer (2018) #1-6
+#
+d Feb 2018 - Mar 2018
+t Parent Trap
+l 58d6395f-1d52-49f1-a4ef-659533b16457 Super Sons (2017) #13-14
+#
+d Feb 2018 - Apr 2018
+t It Ain't Easy Being Green
+l 3b34ac2f-aca8-4a43-a7b2-191a334e1a56 Teen Titans (2016) #17-19
+#
+d Feb 2018 - Mar 2018
+t Superhuman Trafficking
+l 25a34214-bdb0-4693-b342-3fb15d677b1b Green Lanterns (2016) #40-43
+#
+d Jan 2018 - Mar 2018
+t Out of Control
+l 56652ebb-2c04-4404-978f-63660569eced Damage (2018) #1-3
+#
+d Feb 2018 - Apr 2018
+t Drain the Swamp
+l d791ce21-69ed-4e12-a11b-c283b637fe9a Suicide Squad (2016) #35-40
+#
+d Jan 2018 - May 2018
+n The final scene does not occur until the next Flash arc
+t Perfect Storm
+l fcfb20f0-510e-4fb6-bfb3-740f117d8eed The Flash (2016) #39-46
+#
+d Apr 2018 - Jun 2018
+t Unnatural Disaster
+l 6f8b373a-f3d8-45ae-97b8-35993862310d Damage (2018) #4-6
+#
+d Feb 2018 - Mar 2018
+t Everyone Loves Ivy
+l d1530088-1fc3-4598-8c1a-fe8a14da28d9 Batman (2016) #41-43
+#
+d Mar 2018 - May 2018
+l 80e6cd23-21d2-4e0a-b44a-a06f47679972 Batgirl (2016) #21-23
+#
+d Feb 2018 - Apr 2018
+l 2a01adb8-36d0-457c-818b-b9d981f77d11 Justice League of America (2017) #25-29
+#
+d Mar 2018 - May 2018
+t Batmen Eternal
+l 3c506b9a-7152-4f33-8964-72f605f5525f Detective Comics (2016) #976-981
+#
+d Mar 2018 - Apr 2018
+l b3acc870-9e54-4a70-aa70-d4e10235efd9 Superman (2016) #42-45
+#
+d Jan 2018 - Feb 2018
+l b345c372-72f6-4b22-a492-7169089a6e52 Batwoman (2017) #11-12
+#
+d Feb 2018 - Apr 2018
+t Amazons Attacked
+l 454d7f87-3c4d-476d-8d64-62575d19fbed Wonder Woman (2016) #41-45
+#
+d Apr 2018 - Jun 2018
+t Ghosts of the Past
+l 89256ba1-5704-45a7-91e6-f9af9ef7fd27 Green Lanterns (2016) #44-49
+#
+d Apr 2018 - May 2018
+t End of Innocence
+l e7962ad2-8d05-44a8-9209-7f14eae98b1e Super Sons (2017) #15-16
+#
+d Apr 2018
+n The last story doesn't take place until later.
+l 15c4cc22-02ef-4660-9378-9bf6e21510e6 Action Comics (2016) #1000
+#
+d Apr 2018 - Jul 2018
+l 81c5c44d-ab8f-4c44-9316-221ebb8f154c Batman (2016) #44-47
+l 5ec048c6-a1a3-4784-87c1-d312fc6b0d82 DC Nation (2018) #0
+n The Justice League story does not take place until later.
+l 98c391b8-d933-40da-9846-d06adf194f9e Batman: Prelude to the Wedding - Robin vs. Ra's Al Ghul (2018) #1
+l 3dd2dc65-e58f-4444-a4c7-4c559ad401d1 Batman: Prelude to the Wedding - Nightwing vs. Hush (2018) #1
+l 11df9516-764f-4b9c-b438-ad13d22ec642 Batman: Prelude to the Wedding - Batgirl vs. The Riddler (2018) #1
+l a7a45440-5aba-4813-bbb7-445594ec9559 Batman: Prelude to the Wedding - Red Hood vs. Anarky (2018) #1
+l 0746988d-9ff5-4af2-b704-f81298773904 Batman: Prelude to the Wedding - Harley Quinn vs. The Joker (2018) #1
+l 17d2a6af-237b-4b37-90c2-bfaec2c42ec7 Batman (2016) #48-50
+#
+d May 2018
+l a16a6d8e-ec54-459b-9773-6ff65a54d302 Justice League: No Justice (2018) #1-4
+l 72fe9d96-8ce3-400a-9199-c86b8e246464 Green Arrow Annual (2017) #2
+#
+d Mar 2018 - Aug 2018
+t Fall of the House of Kane
+l 32272a02-7886-44b5-ad5a-ba246e96df14 Batwoman (2017) #13-18
+#
+d Dec 2017
+l 4331e128-6cc2-4037-8678-dd01cfe94dce Trinity (2016) #16
+#
+d May 2018 - Jul 2018
+l 62e91d66-18e0-4bca-ad4f-25d29bd5a067 Suicide Squad (2016) #41-44
+#
+d May 2018 - Jul 2018
+t Dark Gods
+l 5c3254c0-a785-42a9-8e6b-61768c2ee84e Wonder Woman (2016) #46-47
+l 7a10ba90-5f4f-4a24-ac0b-c576a4b578b8 Wonder Woman Annual (2017) #2
+l 5ad543d0-03ec-4c2a-bacb-a80e868c6d54 Wonder Woman (2016) #48-50
+#
+d Apr 2018 - Aug 2018
+t Darkstars Rising
+l 29912c55-b98e-45ef-8a0d-a4a98001a661 Hal Jordan and the Green Lantern Corps (2016) #42-50
+#
+d Jul 2018 - Oct 2018
+t Evil’s Might
+l 61eaa86e-18c9-4499-abef-e8035c468d2c Green Lanterns (2016) #50-57
+#
+d Nov 2017 - Dec 2019
+l 615e7655-30b3-4dfe-ae29-5a9cf03b1719 Doomsday Clock (2017) #1-12
+@@PAGE heroesincrisis
+x Chapter THREE: HEROES IN CRISIS 2018-2020
+d May 2018 - Jul 2018
+t The Man of Steel
+l 9e559f6b-5ffa-49ca-9b81-72d9d074583d The Man of Steel (2018) #1-6
+#
+d Feb 2018 - Jul 2018
+t Steppin' Out
+l abd9c46d-1827-4486-9bc6-8ff78f102010 Sideways (2018) #1-6
+#
+d Feb 2018 - Aug 2018
+t Goodnight Gotham
+l 1c8ff5cb-a002-43e7-abbe-35f0d1cccbf2 Red Hood and the Outlaws (2016) #19-25
+l baad8bba-a111-4f27-a74c-52127b340b05 Red Hood and the Outlaws Annual (2017) #2
+#
+d Feb 2018 - Oct 2018
+t Meet the Terrifics
+l b582e1b0-8837-439c-98c6-82f0293115cf The Terrifics (2018) #1-6
+l d2c81e76-c728-476c-8240-bf7e88062bd4 The Terrifics Annual (2018) #1
+#
+d Apr 2018 - May 2018
+t The Children of Vakhar
+l 873ca637-00ce-48c8-bc13-91b38640fa97 Green Arrow (2016) #39-40
+#
+d Apr 2018 - Sep 2018
+n It is important to note that this story takes place before Tim Drake's return in Detective Comics #967 in the previous chapter.
+t Deathstroke vs. Batman
+l 95c36a0c-e13f-4ee7-943b-87805df983fc Deathstroke (2016) #30-35
+#
+d Jun 2018 - Aug 2018
+t Full Throttle
+l 096e86b4-28bf-4041-b1ae-6bf3b12bbbff Teen Titans Special (2018) #1
+l 97b197cd-1eef-4515-b519-cad36c9ec85b Teen Titans (2016) #20-21
+#
+d Jun 2018 - Nov 2018
+t Awakening
+l db69814d-db3b-4743-b405-14ffb55595b0 Hawkman (2018) #1-6
+#
+d Jul 2018 - Dec 2018
+t Copycats
+l 439e3ab9-98c3-446c-82ca-c9ce1f75c02f Catwoman (2018) #1-6
+#
+d Jul 2018 - Sep 2018
+t Last Age of Magic
+l 2f63a12a-87fd-47e5-b414-eb097cd5b68c Justice League Dark (2018) #1-3
+#
+d Aug 2018 - Mar 2019
+t Killers of Krypton
+l 6702fe18-6da2-4db3-8cf3-04d53f44fa51 Supergirl (2016) #21-28
+#
+d Jun 2018 - Sep 2018
+t The Spark
+l 3e238b31-aef1-4aa5-b7b9-b0da65d75d9a Titans Special (2018) #1
+l f843646a-a40c-435c-9408-d2f91c3336e0 Titans (2016) #23-26
+#
+d Jun 2018 - Aug 2018
+t On the Outside
+l 4d494d85-55be-4171-b1e4-b2fea90d545f Detective Comics (2016) #982-987
+#
+d Aug 2018 - Sep 2018
+l 56d09ff5-886a-4482-9780-adf5d02a3756 Suicide Squad (2016) #45
+l 8c2dcca6-5711-4286-ade2-9859dd87f3c4 Aquaman (2016) #39
+l c470aeef-e5e3-4874-a291-8efa98341670 Suicide Squad (2016) #46
+l dc6bf070-01e9-4de2-86ed-f7fd98c737b0 Aquaman (2016) #40
+#
+d Jul 2018 - Sep 2018
+n You're likely going to notice some major differences in Batman's emotional state between titles during this chapter. This is because the events and fallout from "The Wedding" last chapter are largely contained in Tom King's Batman run and aren't explored in other series at the time. You can just chalk it up to Batman going through a tough time right now!
+t Cold Days
+l ea466cb3-f4b4-4864-b696-19af3f625b51 Batman (2016) #51-54
+#
+d May 2018 - Sep 2018
+t Bleeding Edge
+l b4d5ea69-87f0-4b77-bc70-7c1f57c62833 Nightwing (2016) #44-47
+l 8bbf7f72-86a8-4529-af79-dbcec33b8456 Nightwing Annual (2018) #1
+l 7861ad74-89b6-401a-9e44-2847712b34a6 Nightwing (2016) #48-49
+#
+d Jun 2018 - Oct 2018
+t Totality
+l 320a6214-b1f1-4f22-bad2-ed2067b6ff5a Justice League (2018) #1-9
+#
+d Sep 2018 - Oct 2018
+t Beasts of Burden
+l c67a0e90-0587-4c40-99ee-7c3927469a83 Batman (2016) #55-57
+#
+d May 2018 - Jul 2018
+t Flash War
+l 267d7090-f2b2-4b3f-8b37-c096502b6a5d The Flash (2016) #47-51
+#
+d Sep 2018 - Nov 2018
+t Bring It On
+l 3cfa4daa-03f9-451a-bf1f-eaf401a671f9 Teen Titans (2016) #22-24
+#
+d Jul 2018 - Jan 2019
+t Invisible Mafia
+l 7529f9d7-463b-457e-a7aa-d5b03d18a3d5 Action Comics (2016) #1001-1006
+#
+d Aug 2018 - Oct 2018
+t Faster Than Thought
+l 90c355aa-4046-41ec-be0d-b1f81c3c25e8 The Flash (2016) #52-57
+#
+d Oct 2018
+l 512d834d-a69c-406b-b93e-34f3c5930fbf Wonder Woman and Justice League Dark: The Witching Hour (2018) #1
+l 313c474f-c951-41e4-a575-1a2f31b640b0 Wonder Woman (2016) #56
+l 10fe66af-dc4f-41e1-8a8c-7b843011edcb Justice League Dark (2018) #4
+l b23a263f-f78a-487f-88fb-507c75e48ddf Wonder Woman (2016) #57
+l c0ff01d8-32e0-4c7d-b014-24e3c6799a73 Justice League Dark and Wonder Woman: The Witching Hour (2018) #1
+#
+d Aug 2018 - Sep 2018
+t Citizen's Arrest
+l bfa7041d-26b0-467e-941d-779d5dab496c Green Arrow (2016) #43-44
+#
+d Nov 2018 - Jan 2019
+t Force Quest
+l c5431f86-6589-48cf-a86f-5e4ecf542ee7 The Flash (2016) #58-63
+#
+d Sep 2018 - May 2019
+l f01e1552-9520-4d46-a008-f3096f15f789 Heroes in Crisis (2018) #1
+l f468cf7c-2140-4b2d-a2e6-1742d0c754c1 Green Arrow (2016) #45
+l a188108c-c240-4590-ab51-dafcd287cecd Heroes in Crisis (2018) #2-4
+l 4c57ee43-77c0-4d44-9c5d-1045b730f698 The Flash Annual (2018) #2
+l 6ef611b7-86a7-486f-abfe-9354964570e6 Heroes in Crisis (2018) #5
+l 1f228ea4-b0d7-470e-9e3e-8016e075ecfe Batman (2016) #64
+l 97e8dcf4-4cce-4449-aabe-fcb9eedaecac The Flash (2016) #64
+l 7a612edd-4433-46a1-85c6-29d65900d861 Batman (2016) #65
+l d30c3dc4-7f97-4046-96a0-6aac254385b8 The Flash (2016) #65
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05 Heroes in Crisis (2018) #6-9
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05 Collectors: The tie-ins for this event are collected separately in Heroes in Crisis: The Price and Other Stories.
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+l 1ca4ed3f-76e0-4d6f-b786-175bb92f4f05
+#
+d Nov 2018 - Mar 2019
+t The End of the Road
+l eedfcc92-b2a9-48cf-8ddf-2200b8cbaaae Green Arrow (2016) #46-50
+#
+d Sep 2018 - Feb 2019
+t Requiem for an Archer
+l d8ea33aa-1d83-4e16-9195-c3260067078d Red Hood: Outlaw (2018) #26-31
+#
+d Jul 2018 - Jan 2019
+t Hell-iday Road
+l a80f246d-20a5-4e0c-8b81-ed992f6b6740 The Silencer Annual (2018) #1
+l 786db461-cc6d-4895-a030-db4c4e0e0589 The Silencer (2018) #7-12
+#
+d Oct 2018 - Nov 2018
+n You'll notice Batman is back in the cast he was in at the end of Justice League #9. This is due to a pretty extensive continuity dilemma that is (as far as I can tell) unsolvable. Maybe Batman stubbed his toe since then and had to put it back on?
+l 7677239a-b20a-4aba-a0c0-cc143bb3f34d Titans (2016) #27
+l afb72d7f-2146-4d02-bcc1-f7514d6fafb6 Justice League (2018) #10
+l e15f561a-df28-4af6-bf19-f2d55aae1ce1 Aquaman (2016) #41
+l c3a55b13-3c88-4b9b-b37e-5319d6b1775a Titans (2016) #28
+l f2f5e6fd-9681-4bb4-a995-a0d9d42e736b Justice League / Aquaman: Drowned Earth (2018) #1
+l 331d51c3-cdf5-441a-9b84-41f760785fe5 Justice League (2018) #11
+l b008b975-16e6-45ac-9a80-78262f5fd239 Aquaman (2016) #42
+l 472e358b-2c28-4d7b-9ad2-a1d976062d62 Justice League (2018) #12
+l 508d7fe7-c64b-49b2-a7d4-07086c51718a Aquaman / Justice League: Drowned Earth (2018) #1
+#
+d Nov 2018 - Jan 2019
+t Shadow Pact
+l cb576ece-0a4b-4254-afa1-92276e166a69 Justice League Dark (2018) #5-7
+#
+d Oct 2018 - Jan 2019
+t Knight Terrors
+l ccb9288e-4f6b-427a-a05f-861939392509 Nightwing (2016) #50-56
+#
+d Jul 2018 - Dec 2018
+n The final scene of issue 6 cannot happen until later in the guide when you read issue 7.
+t Unity Saga: Phantom Earth
+l 78e41784-e635-4b72-8ee9-8652ac39e550 Superman (2018) #1-6
+#
+d Aug 2018 - Nov 2018
+n The first story in #25 takes place before Batman #55, but this is best read as one story.
+t Art of the Crime
+l 517bccc8-a1f5-4cf4-b05e-10429d48f6f1 Batgirl Annual (2017) #2
+l 043f2048-0f88-4882-bbd9-5537ee7a3bb5 Batgirl (2016) #25-29
+#
+d Aug 2018 - Mar 2019
+t Tom Strong and The Terrifics
+l 877900b3-c29b-4125-beab-c2ebbedba1dd The Terrifics (2018) #7-14
+#
+d Sep 2018 - Jan 2019
+t Ghost Sector
+l 606c19a3-e462-4275-9e7f-dcde541fb781 Justice League Odyssey (2018) #1-5
+#
+d Oct 2018 - Jan 2019
+t Rocket to Russia
+l 02c51ad3-ad92-4f17-b2bb-3b28e6216903 Suicide Squad (2016) #47-50
+#
+d Oct 2018 - Feb 2019
+t Arkham
+l 7c661be0-66e1-439a-ab8a-636efcc18a7d Deathstroke (2016) #36-40
+#
+d Nov 2018 - Feb 2019
+t The Just War
+l deb2f0fc-6e1b-474c-82b5-3095481308b9 Wonder Woman (2016) #58-65
+#
+d Nov 2018 - Apr 2019
+t Into the Bleed
+l 1b1a8267-fc21-46c4-8f0f-fc129e068f66 Titans (2016) #29-36
+#
+d Nov 2018 - Apr 2019
+t Intergalactic Lawman
+l e2e04137-c8d1-4a88-abd3-f0c2438b1991 The Green Lantern (2018) #1-7
+#
+d Dec 2018 - Feb 2019
+t Hawkworld
+l 14b94c0c-f247-4fd5-82cd-6e731f016ff7 Justice League (2018) #13-16
+l 5718e17b-a5a7-4268-b5fc-61b826ffedd4 Justice League Annual (2019) #1
+l 92db5329-b997-4eb8-adbd-64b3a9977207 Justice League (2018) #17-18
+#
+d Dec 2018 - Feb 2019
+t Turn It Up
+l c1ca13f8-39d5-4cb2-9be4-d3b1801eae32 Teen Titans (2016) #25-26
+l 77cf2514-fb00-4b1d-8cb0-03986b37b1db Teen Titans Annual (2019) #1
+l 598edcf2-4308-4480-9827-4ef569a5d14b Teen Titans (2016) #27
+#
+d Dec 2018 - Feb 2019
+t Mythology
+l 66b2d3e8-be8d-471f-b5f7-757253f4899c Detective Comics (2016) #994-999
+#
+d Dec 2018 - Apr 2019
+t Unspoken Water
+l e5f3c3a5-b400-4f74-adb8-f602e3339ef9 Aquaman (2016) #43-47
+#
+d Dec 2018 - May 2019
+t Deathbringer
+l ad8cc234-eb23-46a3-bbf4-13c854be2594 Hawkman (2018) #7-12
+#
+d Jan 2019 - May 2019
+t Up in Smoke
+l 3a1bd177-29a6-4073-9baf-253a179e5835 The Silencer (2018) #13-17
+#
+d Jan 2019 - May 2019
+t Leviathan Rising
+l 65a2e4f4-79d4-4520-9657-e8ed4e930a8f Action Comics (2016) #1007-1011
+#
+d Jan 2019 - Jul 2019
+t Season One
+l 7ef0a66a-80fb-47bd-817e-da3bcb752d63 Naomi (2019) #1-6
+#
+d Feb 2019 - Jun 2019
+t Burnback
+l 56e1e267-a462-4d94-bb3e-e85a9953d236 Nightwing (2016) #57-61
+#
+d Feb 2019 - Jul 2019
+t Lords of Order
+l faee6df4-6b9f-4b5d-b062-3bdd0d8685b7 Justice League Dark (2018) #8-13
+l 6e65e648-df7a-451b-a316-0551bdc2ea8a Justice League Dark Annual (2019) #1
+#
+d Feb 2019 - Jul 2019
+t Activate!
+l 00a5118d-34bd-4ff2-949f-2cb2aeb5d3d4 Wonder Twins (2019) #1-6
+#
+d Mar 2019 - May 2019
+l fc17145b-981a-4115-9a30-b51f306b0e3b Deathstroke (2016) #41
+l fc6fd55c-7540-4c9c-a97a-e4d07fe99cc4 Teen Titans (2016) #28
+l 7279dc47-3437-4246-bb6a-27d357c79d1a Deathstroke (2016) #42
+l 8f9a4771-c066-4153-92bd-b3bf258023d9 Teen Titans (2016) #29
+l 8a2c475f-879c-440f-8819-ad846b63fefb Deathstroke (2016) #43
+l cd61ebd5-94bd-4695-a938-5ec746498e8c Teen Titans (2016) #30
+#
+d Mar 2019 - Apr 2019
+t Greatest Trick of All
+l 8a341522-62f2-49a2-bb3a-423bc5adf775 The Flash (2016) #66-69
+#
+d Mar 2019 - Apr 2019
+t Giants War
+l 3f313178-5010-4029-bbf5-2b97018273aa Wonder Woman (2016) #66-68
+#
+d Jan 2019 - Jun 2019
+t Gemworld
+l 2b6ce0ca-da37-40a1-945e-0e2984419e8e Young Justice (2019) #1-6
+#
+d Mar 2019 - Jun 2019
+t Medieval
+l edc5a79b-6861-4255-8171-57b6fab46833 Detective Comics (2016) #1000-1007
+#
+d Mar 2019 - Aug 2019
+t Enter the Heroverse
+l 769c2073-f1fe-401a-b090-9bc0f67326b5 Dial H For Hero (2019) #1-6
+#
+d Jun 2019 - Oct 2019
+t The Days The Stars Fell
+l a67cbf2d-1758-4890-b78b-c630ef42d176 The Green Lantern (2018) #8-12
+#
+d Mar 2019 - Jun 2019
+n The reveal about Luthor at the end may seem sudden, but we will take a closer look at what happened in DC: Year of the Villain.
+t The Sixth Dimension
+l 7e288138-d3a7-4e34-a71d-8b6ea41eb284 Justice League (2018) #19-25
+#
+d Jan 2019 - Sep 2019
+l 1b692f0b-770c-488c-83ce-e22fe670da41 Superman (2018) #7-11
+l 91d30be1-b7ed-4dc5-b666-a6e01b3b8171 Supergirl (2016) #29-30
+l 053be9de-772c-417c-98ac-69dcba5d61dd Superman (2018) #12-13
+l dbc4b4e0-3c73-4a1e-a4ae-88c9f336d59d Supergirl (2016) #31-32
+l aa309cf6-38ea-4345-aed6-444c4792a697 Superman (2018) #14-15
+l 2f722680-e122-40d5-b011-3caaa8377d33 Supergirl (2016) #33
+#
+d May 2019 - May 2020
+t Lesser Gods
+l f6b26355-eaaa-4dc0-a5ff-1e9a04e068a6 Batman and the Outsiders (2019) #1-6
+#
+d May 2019 - Jul 2019
+t Year One
+l b03fb75d-c529-422a-b709-1454e2a97e6e The Flash (2016) #70-75
+#
+d Jan 2019 - Jul 2019
+t Old Enemies
+l 5ecd30eb-9f26-4eda-8ef4-ae75083bd0ce Batgirl (2016) #30-36
+#
+d Dec 2018 - Jul 2019
+t The Batman Who Laughs
+l fe4a9fc8-e807-43e5-ab47-6aefb0541b9f The Batman Who Laughs (2018) #1-7
+#
+d May 2019 - Oct 2019
+n There is a minor reference to Young Justice here despite their status at the end of their last arc. This must take place sometime during their next arc, but it is best read here.
+t Leviathan Rising
+l 4ef6119d-6a8a-45b5-a9e9-3326154e193a Superman: Leviathan Rising Special (2019) #1
+#
+d May 2019
+n Here is where we take a closer look at what happened with Luthor in Justice League #25. The Batgirl story in this issue is a prologue to Event Leviathan and doesn't actually take place until later on when we reach that event.
+t Year of the Villain
+l 7bf7bd7e-00b1-4dc8-957f-14a809cb4eee DC's Year of the Villain Special (2019) #1
+#
+d Jul 2019 - Nov 2019
+t Enemy of the People
+l ddaa7ae3-80bc-401f-9d22-6103d6fae4ae Lois Lane (2019) #1-5
+#
+d Jun 2019 - Oct 2019
+t Super Sons
+l 16c1db14-9d56-480b-ae11-9ddfa885eb75 Superman (2018) #16
+t Leviathan Hunt
+l 5542b230-373d-46e5-9c17-787831787d03 Action Comics (2016) #1012-1016
+#
+d Jul 2019 - Jan 2020
+t Lost in the Multiverse
+l 81faa122-e167-4192-b1c7-f47d573d479a Young Justice (2019) #7-12
+#
+d Sep 2019 - Oct 2019
+n We have to assume that the events in the Fortress of Solitude in issue 35 is resolved before reading Event Leviathan. Don't worry, we'll get back to Supergirl's fate shortly.
+t Postmortem
+l 04ac3ce3-4598-4535-811a-e54e2ae7e7e8 Supergirl (2016) #34-35
+#
+d Jun 2019 - Dec 2019
+l dcfa46f2-e63b-44e2-90c7-584dd531cd25 The Silencer (2018) #18
+l 5418e33c-5ab8-47df-a030-2a8252c6f130 Event Leviathan (2019) #1-6
+l 23a5a95d-581e-4c36-8871-2c1625b12fb2 Lois Lane (2019) #6
+#
+d Jun 2019 - Jul 2019
+t Apex Predator
+l 47e7d4a2-baea-44b4-8f83-890ee3eec05e Justice League (2018) #26-28
+#
+d Nov 2018 - Dec 2018
+t Tyrant Wing
+l 53d24498-27a9-4a58-8cd4-ee4a98ec437b Batman (2016) #58-60
+t Father's Day
+l 0bd0178b-28ee-4744-be79-28041fd158fa Batman Annual (2016) #3
+#
+d Jan 2019 - Jun 2019
+t Far From Gotham
+l 0b4bdd05-b87b-405b-8a93-6cbff6beafb1 Catwoman (2018) #7-13
+l 88bed64e-2f16-4204-b0f5-3ad6157780c9 Catwoman Annual (2019) #1
+#
+d Aug 2018 - Feb 2019
+t Rifts and Revelations
+l 4fd4d129-b6b9-40ad-be8c-35f89434aa30 Sideways (2018) #7-9
+l 552a65c8-8323-4676-96fc-6636e59d52c5 Sideways Annual (2018) #1
+l 6c49a1e8-3185-4029-8a27-4530b3b569ca Sideways (2018) #10-13
+#
+d Mar 2019 - Jul 2019
+t Prince of Gotham
+l e17c3c0c-170f-407a-9c93-f7dfba593390 Red Hood: Outlaw (2018) #32-36
+l b75c4563-7450-4994-958e-b3c997bf2dfe Red Hood: Outlaw Annual (2019) #3
+#
+d Apr 2019 - Jul 2019
+t The God Game
+l ecc59c87-fd81-4e45-81f4-b8c6c3f06a50 The Terrifics (2018) #15-18
+#
+d Apr 2019 - Aug 2019
+t Love is a Battlefield
+l 01ac4ddf-2e44-4bc3-80e0-f62e44fb2d44 Wonder Woman (2016) #69-76
+#
+d May 2019 - Sep 2019
+t Amnesty
+l 60b12fd7-6ed3-404e-ba2d-96c238379c75 Aquaman (2016) #48-52
+#
+d Feb 2020 - Jun 2020
+t Warlords
+l 5a1ee024-16ea-439c-8850-c64f6a0128e2 Young Justice (2019) #13-15
+#
+d Jun 2019 - Oct 2019
+t Darkness Within
+l b595edd3-d3bc-4f24-ac5e-3f1031df630e Hawkman (2018) #13-17
+#
+d Feb 2019 - Aug 2019
+t Death of the Dark
+l a4708ac4-4fbf-47ce-8cda-8b438988e5a5 Justice League Odyssey (2018) #6-12
+#
+d Dec 2018 - May 2019
+n Issues 64-65 are skipped here as they were read as part of the Heroes in Crisis event and play no part in this run and story.
+t Knightmares
+l 0978c956-afbd-4446-9d2a-ae12fccc5589 Batman (2016) #61-63
+l 18970a2e-3086-4b21-8bee-d6a44947b4aa Batman (2016) #66-70
+#
+d Nov 2019 - Feb 2020
+t Leviathan Dawn
+l d1794c34-8384-4e81-b981-f3b1061e7244 Superman (2018) #17-18
+l c0789492-3edd-468e-9dcd-abec2f52c4cf Action Comics (2016) #1017-1021
+l a2142864-e183-4f90-b021-0394c78632d6 Leviathan Dawn (2020) #1
+#
+d Jan 2020 - Jul 2020
+t Enemy of the People
+l 3712a250-f923-4222-acc5-df144bf8442f Lois Lane (2019) #7-12
+#
+d Aug 2019 - Jan 2020
+t Who Are The Secret Six?
+l eb64b7ec-2521-47b4-9512-78e107ed7060 Batman/Superman (2019) #1-6
