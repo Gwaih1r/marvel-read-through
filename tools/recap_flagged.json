@@ -583,6 +583,58 @@
     "Google searches for Avengers #34.2 reviews",
     "spiderfan.org avengers_v5/034.2 (failed to load)"
    ],
+   "attempts": 2,
+   "last": "2026-12-06"
+  },
+  "180": {
+   "name": "Man Versus Machine",
+   "reason": "Deathlok (2014) #7-10 have no Marvel Database synopses; the #10 solicit and a Comic Crusaders review say Henry Hayes, freed of Biotek's control, faces S.H.I.E.L.D., Biotek and a second Deathlok while protecting his daughter Aria, but the plot of #7-9 and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Deathlok Vol 5 7, 10 and Henry Hayes history via api.php",
+    "DuckDuckGo search for Deathlok #10 reviews",
+    "comiccrusaders.com review-deathlok-10"
+   ],
+   "attempts": 1,
+   "last": "2026-12-06"
+  },
+  "107": {
+   "name": "Disunion",
+   "reason": "Inhuman (2014) #11-12 have only solicits on Marvel Database (Reader and Iso in danger, Medusa vs. Black Bolt); Comic Book Roundup critic blurbs say #12 resolves the year's threads and sets up Lineage but give no concrete plot or ending.",
+   "tried": [
+    "Marvel Database Inhuman Vol 1 11-12 via api.php",
+    "DuckDuckGo search for Inhuman #12 reviews",
+    "comicbookroundup.com Inhuman #12 critic reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-06"
+  },
+  "175": {
+   "name": "Lineage",
+   "reason": "Inhuman (2014) #13-14 and Inhuman Annual (2015) #1 have only solicits on Marvel Database (Lineage shows his hand, Ennilux, Lash, Reader); what Lineage does and how the annual ends are unconfirmed.",
+   "tried": [
+    "Marvel Database Inhuman Vol 1 13-14 and Inhuman Annual Vol 1 1 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-06"
+  },
+  "185": {
+   "name": "Not a Secret Wars Tie-in",
+   "reason": "Deadpool's Secret Secret Wars #1-4 have only a one-line #1 synopsis (Deadpool recalls his part in the 1984 Secret Wars) and solicits on Marvel Database; the plot and ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Deadpool's Secret Secret Wars Vol 1 1, 4 via api.php",
+    "DuckDuckGo search for issue #4 reviews (only AI-generated summaries)",
+    "Wikipedia search (no plot)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-06"
+  },
+  "82": {
+   "name": "Guardians Assemble",
+   "reason": "Guardians Team-Up (2015) #1-2 have only solicits on Marvel Database (Guardians and Avengers against a massive cosmic threat); the villain and outcome are unconfirmed.",
+   "tried": [
+    "Marvel Database Guardians Team-Up Vol 1 1-2 via api.php",
+    "Wikipedia search (no plot)"
+   ],
    "attempts": 1,
    "last": "2026-12-06"
   }
