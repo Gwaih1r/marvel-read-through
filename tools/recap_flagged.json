@@ -574,6 +574,17 @@
    ],
    "attempts": 1,
    "last": "2026-12-05"
+  },
+  "23": {
+   "name": "Big City",
+   "reason": "Marvel Database has only the solicit for Avengers (2012) #34.2 (Starbrand losing his humanity, Nightmask, Kolobus); a SpiderFan snippet says Kolobus possesses Cassie and attacks the Avengers, but the page would not load, so the plot and ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Avengers Vol 5 34.2 and Kevin Connor history via api.php",
+    "Google searches for Avengers #34.2 reviews",
+    "spiderfan.org avengers_v5/034.2 (failed to load)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-06"
   }
  }
 }
