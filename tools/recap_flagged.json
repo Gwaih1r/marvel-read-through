@@ -2,62 +2,13 @@
  "110": {
   "21": {
    "name": "Like Lightning",
-   "reason": "Thunderbolts #163.1 and #166-174 have no synopses on Marvel Database.",
+   "reason": "Thunderbolts #163.1 and #166-174 have no Marvel Database synopses, and the Luke Cage, Moonstone and Songbird histories on Marvel Database do not cite these issues; plot and ending still unconfirmed.",
    "tried": [
-    "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174"
+    "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174",
+    "Marvel Database character histories via api.php: Luke Cage, Karla Sofen, Norbert Ebersol, Phillip Sterns (missing)"
    ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "24": {
-   "name": "Back in Japan",
-   "reason": "Wolverine (2010) #303 synopsis on Marvel Database is garbled and conflicting; #5.1, #20 and #300-302 not yet checked.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Wolverine Vol 4 303"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  },
-  "150": {
-   "name": "Captain Marvel",
-   "reason": "Captain Marvel (2012) #1 has no synopsis on Marvel Database; Comic Vine search returned the 2014 series.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Captain Marvel Vol 7 1",
-    "Google search for Captain Marvel 2012 #1 reviews",
-    "Comic Vine Captain Marvel #1 (2014, wrong series)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-01"
-  }
- },
- "111": {
-  "24": {
-   "name": "Superstars",
-   "reason": "Ultimate Spider-Man #68-71 have no synopses on Marvel Database; the Superstars TPB solicit covers #66-71 and mainly the Wolverine swap in #66-67. Need what happens in #68 (Popular, Johnny Storm at Midtown), #69 and #70-71 (Strange).",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Spider-Man Vol 1 68-71",
-    "Marvel Database Ultimate Spider-Man TPB Vol 1 12: Superstars"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "111": {
-   "name": "Reconstruction",
-   "reason": "Ultimate Comics Ultimates #19-24 have no synopses on Marvel Database; solicits only give the premise (President Cap, Iron Patriot, Hydra insurgency, West Coast Ultimates) and not how the arc ends.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Comics Ultimates Vol 1 19-24 (synopses and solicits)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "115": {
-   "name": "Disassembled",
-   "reason": "Ultimate Comics Ultimates #25-30 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Ultimate Comics Ultimates Vol 1 25-30"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
+   "attempts": 2,
+   "last": "2026-12-06"
   }
  },
  "112": {
@@ -66,15 +17,6 @@
    "reason": "Marvel Database has no synopsis for History of the Marvel Universe Vol 2 5, only a solicit about Secret Invasion and Captain Marvel; need what span of history the issue covers.",
    "tried": [
     "Marvel Database History of the Marvel Universe Vol 2 5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "11": {
-   "name": "Astonishing X-Men (2004) #57-58",
-   "reason": "Only #57 has a synopsis (Warbird escapes SHIELD agents in Cairo with Gambit and Karma's help); #58's plot and the alien artifact payoff are unconfirmed.",
-   "tried": [
-    "Marvel Database Astonishing X-Men Vol 3 57-58 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -182,15 +124,6 @@
    "attempts": 1,
    "last": "2026-12-02"
   },
-  "79": {
-   "name": "Broken",
-   "reason": "Uncanny X-Men (2013) #4-9 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database Uncanny X-Men Vol 3 4-9 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
   "86": {
    "name": "Iliad",
    "reason": "Only Secret Avengers (2013) #6 has a synopsis on Marvel Database; #7-9 are unconfirmed.",
@@ -260,24 +193,6 @@
    "reason": "Avengers A.I. #7-12 have no synopses on Marvel Database (#7 page missing).",
    "tried": [
     "Marvel Database Avengers A.I. Vol 1 7-12 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "142": {
-   "name": "Not Brand X",
-   "reason": "All-New X-Factor #1-3 have synopses (Harrison Snow's team of Polaris, Gambit and Quicksilver raids A.I.M.); #4-6 (Danger, Techno Inc.) are solicits only.",
-   "tried": [
-    "Marvel Database All-New X-Factor Vol 1 1-6 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "143": {
-   "name": "Change of Decay",
-   "reason": "All-New X-Factor #7-13 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database All-New X-Factor Vol 1 7-13 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -583,7 +498,7 @@
     "Google searches for Avengers #34.2 reviews",
     "spiderfan.org avengers_v5/034.2 (failed to load)"
    ],
-   "attempts": 2,
+   "attempts": 3,
    "last": "2026-12-06"
   },
   "180": {
@@ -594,7 +509,7 @@
     "DuckDuckGo search for Deathlok #10 reviews",
     "comiccrusaders.com review-deathlok-10"
    ],
-   "attempts": 1,
+   "attempts": 2,
    "last": "2026-12-06"
   },
   "107": {
@@ -605,7 +520,7 @@
     "DuckDuckGo search for Inhuman #12 reviews",
     "comicbookroundup.com Inhuman #12 critic reviews"
    ],
-   "attempts": 1,
+   "attempts": 2,
    "last": "2026-12-06"
   },
   "175": {
@@ -614,7 +529,7 @@
    "tried": [
     "Marvel Database Inhuman Vol 1 13-14 and Inhuman Annual Vol 1 1 via api.php"
    ],
-   "attempts": 1,
+   "attempts": 2,
    "last": "2026-12-06"
   },
   "185": {
@@ -625,7 +540,7 @@
     "DuckDuckGo search for issue #4 reviews (only AI-generated summaries)",
     "Wikipedia search (no plot)"
    ],
-   "attempts": 1,
+   "attempts": 2,
    "last": "2026-12-06"
   },
   "82": {
@@ -635,7 +550,7 @@
     "Marvel Database Guardians Team-Up Vol 1 1-2 via api.php",
     "Wikipedia search (no plot)"
    ],
-   "attempts": 1,
+   "attempts": 2,
    "last": "2026-12-06"
   }
  }
