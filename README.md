@@ -29,6 +29,8 @@ Geist type in sentence case, frosted glass panels and one set of corners (12, 16
 
 ## Stats
 
+Stats (4.1): Overview leads with progress through the era and its forecast, a four-number strip, a 30-day chart with the goal line, the calendar and chapters with covers. Pace has a weekly area chart, personal bests, goal days hit, weekday averages and streak history. Ratings adds Your taste (people you read most, plotted by your average rating). Universe and People rank characters and writers as leaderboards. Milestones shows badges for issues, streaks, ratings, finished chapters and events, and writers you're caught up on (by credited issues). Wrapped is a set of story cards you swipe through.
+
 Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
 
 ## Progress data

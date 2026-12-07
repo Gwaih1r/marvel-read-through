@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.0.1';
+const APP_VERSION = '4.1.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -116,6 +116,7 @@ const I = {
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
   star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
   filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
@@ -900,8 +901,8 @@ function peopleList(list, kind) {
   const srt = peopleSort === 'rating' ? [...list].filter(x => x.rates.length >= 2).sort((a, b) => b.avg - a.avg || b.rates.length - a.rates.length)
     : [...list].filter(x => x.read).sort((a, b) => b.read - a.read || b.total - a.total);
   if (!srt.length) return `<p class="k">${peopleSort === 'rating' ? 'Rate at least two arcs with someone to see them here.' : 'Nothing read yet.'}</p>`;
-  return srt.slice(0, 15).map(x => `<button class="pp" data-act="pfilter" data-kind="${kind}" data-k="${x.k}">
-    <span class="pn"><b>${esc(x.name)}</b><small>${fmt(x.read)} of ${fmt(x.total)} read${x.best ? ' · Best: ' + esc(x.best.name) : ''}</small></span>
+  return srt.slice(0, 15).map((x, i) => `<button class="pp" data-act="pfilter" data-kind="${kind}" data-k="${x.k}">
+    <span class="rk">${i + 1}</span><span class="av" style="--a:${(kind === 'c' && charHue(+x.k)) || hueOf(x.name)}">${esc(initials(x.name))}</span><span class="pn"><b>${esc(x.name)}</b><small>${fmt(x.read)} of ${fmt(x.total)} read${x.best ? ' · Best: ' + esc(x.best.name) : ''}</small></span>
     <span class="pr">${x.rates.length ? `<b>${x.avg.toFixed(2)}</b><small>${plural(x.rates.length, 'arc')}</small>` : '<small>No ratings</small>'}</span></button>`).join('');
 }
 function peopleView() {
@@ -943,6 +944,18 @@ function computeStats() {
   S.chFinish = pace > 0 && left > 0 ? iso(addDays(new Date(), Math.ceil(left / pace))) : null;
   S.guideFinish = pace > 0 && guide > S.etot ? iso(addDays(new Date(), Math.ceil((guide - S.etot) / pace))) : null;
   S.dow = [0, 0, 0, 0, 0, 0, 0]; for (const [d, v] of Object.entries(m)) S.dow[(parse(d).getDay() + 6) % 7] += v;
+  // weekday averages: total on that weekday over how many of that weekday have passed since the first reading day
+  S.dowAvg = S.dow.map((v, i) => { if (!days.length) return 0; let n = 0; for (let d = parse(days[0]); iso(d) <= t; d = addDays(d, 1)) if ((d.getDay() + 6) % 7 === i) n++; return n ? v / n : 0; });
+  S.weeks = []; for (let i = 15; i >= 0; i--) { const k = iso(addDays(monday(new Date()), -7 * i)); S.weeks.push([k, wk[k] || 0]); }
+  S.days30 = []; for (let i = 29; i >= 0; i--) { const k = iso(addDays(new Date(), -i)); S.days30.push([k, m[k] || 0]); }
+  S.goal = goalFor(); S.goalHit30 = S.goal ? S.days30.filter(x => x[1] >= S.goal).length : 0;
+  // every streak (all universes), longest first
+  { const runs = []; let st = null, pv = null, n = 0;
+    for (const d of Object.keys(ma).sort()) { if (pv && iso(addDays(parse(pv), 1)) === d) n++; else { if (st) runs.push({ start: st, end: pv, len: n }); st = d; n = 1; } pv = d; }
+    if (st) runs.push({ start: st, end: pv, len: n });
+    const live = S.streak ? runs[runs.length - 1] : null; if (live) live.live = true;
+    S.runs = runs; }
+  S.ma = ma;
   // milestones
   const all = []; for (const sid in prog) if (us.has(sid)) for (const k in prog[sid].reads) if (prog[sid].reads[k] && !TWP.has(sid + ':' + k)) all.push(prog[sid].reads[k]); all.sort();
   const marks = [1, 10, 25, 50, 100, 150, 200, 250, 300, 400, 500, 600, 700, 750, 800, 900, 1000]; for (let x = 1250; x <= 12000; x += 250) marks.push(x);
@@ -954,8 +967,8 @@ function computeStats() {
   // characters, writers, events
   const ch = {}, wr = {};
   for (const c of U) { const rd = P(c.id).reads; for (const r of issues(c.id)) if (rd[r[1]] !== undefined && !isDup(c.id, r[1])) { if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
-  S.chars = Object.entries(ch).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [charName(+k), v]);
-  S.writers = Object.entries(wr).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [meta.writers[+k], v]);
+  S.chars = Object.entries(ch).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [charName(+k), v, charHue(+k), +k]);
+  S.writers = Object.entries(wr).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k, v]) => [meta.writers[+k], v, '', +k]);
   const cn = cat[cur.id] && nextUp(cur.id); S.curWriter = cn ? writerNames(cn[6]).join(' and ') : '';
   S.curChar = cn ? charName(cn[5]) : '';
   S.events = uni() === 'sw' ? [] : visEvents(uni()).map(e => { let r = 0; for (const sid in e.issues) for (const n of e.issues[sid]) if (isRead(+sid, n)) r++; return { name: e.name, total: e.total, read: r }; });
@@ -1025,35 +1038,109 @@ function daySheet(d, u = '') {
 }
 function arcLine(a) { return `<button class="kv" style="width:100%;text-align:left" data-act="nav" data-h="ch-${a.sid}/${a.iss[0] ? a.iss[0][1] : ''}"><span>${esc(a.name)}<br><small style="color:var(--dim)">${chAbbr(a.ch)} · ${plural(a.iss.length, 'issue')}</small></span><span style="color:var(--gold);white-space:nowrap;flex:none">${a.v ? starTxt(a.v) : 'Rate'}</span></button>`; }
 
+/* ================= stats pieces (4.1) ================= */
+/* Column chart: one bar per value, a dashed goal line, the last bar lit. Labels under the first, middle and last bars. */
+function colChart(vals, { goal = 0, labels = [], lit = 'last', h = 120, unit = 'issues', fmtV = fmt } = {}) {
+  const mx = Math.max(1, goal * 1.08, ...vals.map(v => v[1])), n = vals.length;
+  const gl = goal ? `<i class="cgl" style="bottom:${goal / mx * 100}%"><span>Goal ${fmtV(goal)}</span></i>` : '';
+  return `<div class="cch" style="--h:${h}px"><div class="cbars" role="img" aria-label="${esc(vals.map(v => v[2] || v[0]).slice(-3).join(', '))}">${gl}${vals.map((v, i) => `<i class="${(lit === 'last' && i === n - 1) || (lit === 'max' && v[1] === mx) ? 'lit' : goal && v[1] >= goal ? 'hit' : ''}" style="height:${v[1] ? Math.max(3, v[1] / mx * 100) : 0}%" title="${esc((v[2] || v[0]) + ': ' + fmtV(v[1]) + ' ' + unit)}"></i>`).join('')}</div>
+    <div class="clab" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${vals.map((v, i) => `<span>${labels[i] || ''}</span>`).join('')}</div></div>`;
+}
+/* Area chart of weekly totals, with the goal's weekly equivalent as a dashed line. */
+function areaChart(vals, goal) {
+  const W = 320, H = 120, mx = Math.max(1, goal * 1.1, ...vals.map(v => v[1])), n = vals.length;
+  const pt = (v, i) => [(i / (n - 1)) * W, H - 6 - (v / mx) * (H - 16)];
+  const ps = vals.map((v, i) => pt(v[1], i)), line = ps.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = ps[n - 1], gy = H - 6 - (goal / mx) * (H - 16);
+  return `<svg class="area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Issues read per week, last ${n} weeks"><defs><linearGradient id="arf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".42"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient><linearGradient id="arl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs>
+    ${goal ? `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" class="agl"/>` : ''}<path d="${line} L${W} ${H} L0 ${H}Z" fill="url(#arf)"/><path d="${line}" fill="none" stroke="url(#arl)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <circle cx="${last[0]}" cy="${last[1]}" r="4" class="adot"/></svg>
+    <div class="alab"><span>${esc(shortDate(vals[0][0]))}</span>${goal ? `<span class="ag">Goal ${fmt(goal)} a week</span>` : ''}<span>This week</span></div>`;
+}
+/* A small round avatar: initials on a color (the character's color, or one picked from the name). */
+const AV = ['#ff4d5a', '#ffb347', '#6fa8ff', '#5ee0a0', '#e0458a', '#b36bff', '#ff8a3d', '#4fc3d9'];
+const hueOf = n => AV[[...String(n)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AV.length];
+const initials = n => String(n).replace(/\(.*?\)/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+function board(list, max, kind) { // ranked leaderboard rows
+  return `<div class="board">${list.map(([name, v, hue, k], i) => `<button class="brow${i < 3 ? ' top' : ''}"${k != null ? ` data-act="pfilter" data-kind="${kind}" data-k="${k}"` : ''}><span class="rk">${i + 1}</span><span class="av" style="--a:${hue || hueOf(name)}">${esc(initials(name))}</span><span class="bn"><b>${esc(name)}</b><span class="meter"><i style="width:${Math.max(3, v / max * 100)}%"></i></span></span><span class="bv">${fmt(v)}</span></button>`).join('')}</div>`;
+}
+/* Ratings by person, as dots on a half-star-to-five track with your overall average marked. */
+function tasteRows(list, overall) {
+  const x = v => ((v - .5) / 4.5 * 100).toFixed(1);
+  return `<div class="taste">${list.map(p => `<div class="trow2"><span class="tn"><b>${esc(p.name)}</b><small>${plural(p.rates.length, 'arc')} rated · ${fmt(p.read)} read</small></span><span class="tt2"><i class="tavg" style="left:${x(overall)}%"></i><i class="tdot${p.avg >= overall ? ' up' : ''}" style="left:${x(p.avg)}%"></i></span><span class="tv">${p.avg.toFixed(1)}</span></div>`).join('')}</div>`;
+}
+/* Badges: issues read, streaks, ratings, chapters, events and writers you've read all of. */
+function badgeGrid(S, ppl) {
+  const B = [], all = [];
+  for (const sid in prog) if (chById[sid] && uniOf(chById[sid]) === uni()) for (const k in prog[sid].reads) if (prog[sid].reads[k] && !TWP.has(sid + ':' + k)) all.push(prog[sid].reads[k]);
+  all.sort();
+  const tier = (list, have, kind, label, icon, dateOf) => { let shownLocked = 0; for (const x of list) { const on = have >= x; if (!on && shownLocked++) break; B.push({ kind, on, big: fmt(x), label: label(x), icon, date: on ? dateOf(x) : '', prog: on ? 1 : have / x }); } };
+  tier([1, 100, 250, 500, 1000, 2500, 5000, 10000], all.length, 'iss', x => x === 1 ? 'First issue' : fmt(x) + ' issues', '', x => all[x - 1]);
+  const runDate = x => { const r = S.runs.find(r => r.len >= x); return r ? iso(addDays(parse(r.start), x - 1)) : ''; };
+  tier([3, 7, 14, 30, 60, 100, 365], S.longest, 'stk', x => x + '-day streak', '', runDate);
+  if (S.rated) tier([10, 50, 100, 250, 500, 1000], S.rated.length, 'rate', x => fmt(x) + ' arcs rated', '', () => '');
+  for (const c of uniCh()) { const r = readCount(c.id), done = r >= c.total; if (!done && c !== S.cur) continue;
+    B.push({ kind: 'ch', on: done, c, label: done ? 'Finished ' + chAbbr(c) : chAbbr(c), date: done ? Object.values(P(c.id).reads).filter(Boolean).sort().pop() : '', prog: r / c.total }); }
+  for (const e of (S.events || [])) if (e.read >= e.total) B.push({ kind: 'ev', on: true, big: '', label: e.name, icon: 'bolt', date: '', prog: 1 });
+  if (ppl) { const done = ppl.W.filter(w => w.total >= 12 && w.read >= w.total).sort((a, b) => b.total - a.total).slice(0, 8);
+    const near = ppl.W.filter(w => w.total >= 12 && w.read < w.total && w.read > 0).sort((a, b) => b.read / b.total - a.read / a.total).slice(0, 2);
+    const sur = n => n.split(' ').pop(); done.forEach(w => B.push({ kind: 'wr', on: true, big: initials(w.name), label: 'Caught up on ' + sur(w.name), sub: fmt(w.total) + ' credited issues', date: '', prog: 1, hue: hueOf(w.name) }));
+    near.forEach(w => B.push({ kind: 'wr', on: false, big: initials(w.name), label: 'Caught up on ' + sur(w.name), sub: fmt(w.read) + ' of ' + fmt(w.total), date: '', prog: w.read / w.total, hue: hueOf(w.name) })); }
+  const ic = { book: I.books, flame: I.flame, star: I.star, bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>' };
+  const cell = b => `<div class="badge2${b.on ? ' on' : ''} k-${b.kind}"${b.hue ? ` style="--a:${b.hue}"` : ''}>
+    <span class="bm${b.kind === 'ch' ? ' cover' : ''}"${b.kind === 'ch' ? ` style="${coverStyle(b.c)}"` : ''}>${b.kind === 'ch' ? coverArt(b.c) : b.icon ? `<span class="bi">${ic[b.icon]}</span>` : ''}${b.big && b.kind !== 'ch' ? `<b>${esc(b.big)}</b>` : ''}${b.on ? '' : `<svg class="bring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" class="bp" style="stroke-dasharray:113.1;stroke-dashoffset:${113.1 * (1 - b.prog)}"/></svg>`}</span>
+    <span class="bl">${esc(b.label)}</span><small>${b.on ? (b.date ? esc(short(b.date)) : b.sub ? esc(b.sub) : 'Unlocked') : b.sub ? esc(b.sub) : Math.floor(b.prog * 100) + '%'}</small></div>`;
+  const on = B.filter(b => b.on).length;
+  return { html: `<div class="badges">${B.sort((a, b) => (b.on - a.on)).map(cell).join('')}</div>`, on, total: B.length };
+}
+/* Streak history: your longest runs as bars, and the last 12 weeks as a strip of days. */
+function streakPanel(S) {
+  const top = [...S.runs].sort((a, b) => b.len - a.len || (a.end < b.end ? 1 : -1)).slice(0, 6), mx = Math.max(1, ...top.map(r => r.len));
+  let strip = ''; const st = addDays(monday(new Date()), -77), t = today();
+  for (let i = 0; i < 84; i++) { const d = iso(addDays(st, i)); strip += `<i class="${d > t ? 'f' : S.ma[d] ? 'on' : ''}${d === t ? ' td' : ''}"></i>`; }
+  return `<section class="panel"><h3>Streaks</h3><p class="k">Every universe counts. Your longest runs, and the last 12 weeks day by day.</p>
+    <div class="srows">${top.map(r => `<div class="srow${r.live ? ' live' : ''}"><span class="sl"><b>${plural(r.len, 'day')}</b><small>${esc(short(r.start))}${r.len > 1 ? ' to ' + (r.live ? 'now' : esc(short(r.end))) : ''}</small></span><span class="sb"><i style="width:${Math.max(4, r.len / mx * 100)}%"></i></span></div>`).join('') || '<p class="k">Read two days in a row to start one.</p>'}</div>
+    <div class="sstrip" role="img" aria-label="Reading days over the last 12 weeks">${strip}</div></section>`;
+}
+/* Wrapped as story cards you swipe through. */
+function storyCards(W) {
+  const c = W.mainCh, diff = W.tot - W.prev, card = (cls, inner, cc = c, hue = '') => `<section class="story cover ${cls}" style="${coverStyle(cc)}${hue ? ';--sh:' + hue : ''}">${coverArt(cc)}<div class="sin">${inner}</div></section>`;
+  const k = `<span class="sk2">Longbox Wrapped${multiUni() ? ' · ' + esc(uniName()) : ''} · ${esc(monthName(W.mk))}</span>`;
+  const cards = [card('s1', `${k}<span class="slab">You read</span><b class="sbig">${fmt(W.tot)}</b><span class="slab">issues${W.prev ? ` · ${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last month` : ''}</span>`),
+    card('s2', `${k}<span class="slab">Your rhythm</span><div class="sgrid"><div><b>${W.readingDays}</b><span>reading days</span></div><div><b>${W.longest}</b><span>longest streak</span></div><div><b>${W.best ? W.best[1] : 0}</b><span>best day${W.best ? ', ' + esc(short(W.best[0])) : ''}</span></div><div><b>${W.arcsFin}</b><span>arcs finished</span></div></div>`)];
+  if (W.topChar) cards.push(card('s3', `${k}<span class="slab">Most-read character</span><b class="sname">${esc(W.topChar[0])}</b><span class="slab">${plural(W.topChar[1], 'issue')}</span>`, c, W.topCharHue));
+  if (W.topWriter) cards.push(card('s4', `${k}<span class="slab">Most-read writer</span><b class="sname">${esc(W.topWriter[0])}</b><span class="slab">${plural(W.topWriter[1], 'issue')}</span>`, c, hueOf(W.topWriter[0])));
+  if (W.topArc) cards.push(card('s5', `${k}<span class="slab">Top arc</span><b class="sname">${esc(W.topArc.name)}</b><span class="sstar">${starTxt(W.topArc.v)}</span>`, chById[W.topArc.sid] || c));
+  cards.push(card('s6', `${k}${W.chFin.length ? `<span class="slab">Chapters finished</span><b class="sname">${W.chFin.map(x => esc(x.name)).join(', ')}</b>` : `<span class="slab">That's the month</span><b class="sname">${fmt(W.tot)} issues</b>`}<button class="btn prim" data-act="wrapsave">${I.share || ''}Share</button>`));
+  return `<div class="stories" id="stories">${cards.join('')}</div><div class="sdots" id="sdots">${cards.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
+}
+document.addEventListener('scroll', e => { const s = e.target; if (!s || s.id !== 'stories') return; const i = Math.round(s.scrollLeft / Math.max(1, s.firstChild.offsetWidth + 12)); const d = $('sdots'); if (d) [...d.children].forEach((x, j) => x.classList.toggle('on', j === i)); }, { capture: true, passive: true });
+
 function statsView() {
   const S = computeStats();
   const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['ratings', 'Ratings'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
   let body = '';
-  const needAll = ['ratings', 'people', 'universe', 'wrapped'].includes(statTab) && !allLoaded;
+  const needAll = ['ratings', 'people', 'universe', 'wrapped', 'milestones'].includes(statTab) && !allLoaded;
   if (needAll) body = skList('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
-    const diff = S.thisWeek - S.lastWeekSoFar;
-    body = `<div class="figs" style="margin-bottom:10px">
-      <div class="fig wide"><b>${fmt(S.tot)}</b><span>${multiUni() ? uniName() + ' issues read' : 'issues read'} · ${(S.etot / S.guide * 100).toFixed(1)}% of ${uni() === 'sw' ? 'the Star Wars order' : uni() === 'dc' ? 'the DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'the Modern era') : 'the whole guide'}${S.skipped.length ? ` · ${plural(S.skipped.length, 'chapter')} skipped` : ''}</span></div>
-      <div class="fig"><b>${S.today}</b><span>today</span></div>
-      <div class="fig"><b>${S.thisWeek}</b><span>this week</span><em class="${diff >= 0 ? '' : 'dn'}">${diff >= 0 ? '+' : ''}${diff} vs. last</em></div>
-      <div class="fig"><b>${S.streak}</b><span>day streak${multiUni() ? '<small>all universes</small>' : ''}</span></div>
-      <div class="fig"><b>${S.longest}</b><span>longest streak${multiUni() ? '<small>all universes</small>' : ''}</span></div>
-      <div class="fig"><b>${S.avg7.toFixed(1)}</b><span>7-day average</span></div>
-      <div class="fig"><b>${S.perDay.toFixed(1)}</b><span>per reading day</span></div>
-    </div>
+    const diff = S.thisWeek - S.lastWeekSoFar, pct = S.etot / S.guide * 100, gname = uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
+    body = `<section class="panel ohero"><span class="ok">${multiUni() ? esc(uniName()) + ' · ' : ''}${esc(gname)}</span>
+      <div class="obig"><b>${pct < 10 ? pct.toFixed(1) : pct.toFixed(0)}<small>%</small></b><span>${fmt(S.etot)} of ${fmt(S.guide)} issues${S.skipped.length ? `<br>${plural(S.skipped.length, 'chapter')} skipped` : ''}</span></div>
+      <div class="meter big"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <p class="ofc">${S.guideFinish ? `At ${S.pace.toFixed(1)} a day you finish around <b>${esc(longDate(S.guideFinish))}</b>.` : 'Read a few days to see when you finish.'}${S.chFinish ? ` ${esc(chLabel(S.cur))} wraps up ${esc(shortDate(S.chFinish))}.` : ''}</p></section>
+    <section class="panel ostrip"><div><small>Today</small><b>${fmt(S.today)}</b><span>${S.goal ? 'of ' + fmt(S.goal) : 'issues'}</span></div><div><small>This week</small><b>${fmt(S.thisWeek)}</b><span class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last</span></div><div><small>Streak</small><b>${fmt(S.streak)}</b><span>best ${fmt(S.longest)}</span></div><div><small>Per day</small><b>${S.avg7.toFixed(0)}</b><span>last 7</span></div></section>
+    <section class="panel"><div class="ph"><h3>Last 30 days</h3><span>${S.goal ? `Goal hit ${S.goalHit30} of 30` : fmt(S.days30.reduce((a, x) => a + x[1], 0)) + ' issues'}</span></div>${colChart(S.days30.map(([d, v]) => [d, v, longDate(d)]), { goal: S.goal, labels: S.days30.map(([d], i) => i === 29 ? 'Today' : i % 7 === 1 ? APM[parse(d).getMonth()].replace('.', '') + ' ' + parse(d).getDate() : '') })}</section>
     <section class="panel"><h3>Reading calendar</h3><p class="k">Each square is one day${multiUni() ? ` of ${uniName()} reading` : ''}. Columns run Monday to Sunday.</p>${heatmap(S.m, multiUni() ? uni() : '')}</section>
     ${S.eras.length > 1 ? `<section class="panel"><h3>By era</h3><div class="rows">${S.eras.map(([l, r, t, d, n]) => hbar(esc(l) + ` <small style="color:var(--dim)">· ${d} of ${n} chapters done</small>`, r, t, fmt(r) + ' / ' + fmt(t))).join('')}</div></section>` : ''}
-    <section class="panel"><h3>Chapters</h3><div class="rows">${planOrder().filter(c => readCount(c.id) > 0 || c === S.cur).map(c => hbar(esc(chList(c)), readCount(c.id), c.total, fmt(readCount(c.id)) + ' / ' + fmt(c.total))).join('')}</div></section>`;
+    <section class="panel"><h3>Chapters</h3><div class="chrows">${planOrder().filter(c => readCount(c.id) > 0 || c === S.cur).map(c => { const r = readCount(c.id), p = r / c.total * 100; return `<button class="chr" data-act="nav" data-h="ch-${c.id}"><span class="cth cover" style="${coverStyle(c)}">${coverArt(c)}</span><span class="cn"><b>${esc(chList(c))}</b><span class="meter"><i style="width:${p}%"></i></span></span><span class="cp">${p >= 99.95 ? 'Done' : fmt(r) + '<small> / ' + fmt(c.total) + '</small>'}</span></button>`; }).join('')}</div></section>`;
   } else if (statTab === 'pace') {
-    const dmax = Math.max(1, ...S.dow);
-    body = `<section class="panel"><h3>Personal bests</h3>
-      ${kv('Best day', S.bestDay ? `${S.bestDay[1]} on ${esc(longDate(S.bestDay[0]))}` : 'None yet')}
-      ${kv('Best week', S.bestWeek ? `${S.bestWeek[1]}, ${esc(weekLabel(S.bestWeek[0]))}` : 'None yet')}
-      ${kv('Best month', S.bestMonth ? `${S.bestMonth[1]} in ${esc(monthLabel(S.bestMonth[0]))}` : 'None yet')}
-      ${kv(multiUni() ? 'Longest streak, all universes' : 'Longest streak', plural(S.longest, 'day'))}
-      ${kv('Reading days', fmt(S.readingDays))}</section>
+    const dmax = Math.max(1, ...S.dowAvg), topD = S.dowAvg.indexOf(dmax), R = 34, C = 2 * Math.PI * R;
+    body = `<section class="panel"><div class="ph"><h3>Weekly pace</h3><span>${fmt(S.thisWeek)} this week</span></div>${areaChart(S.weeks, S.goal * 7)}</section>
+    <div class="figs pb">${[[S.bestDay, 'Best day', x => esc(longDate(x[0]))], [S.bestWeek, 'Best week', x => esc(weekLabel(x[0]))], [S.bestMonth, 'Best month', x => esc(monthLabel(x[0]))]].map(([x, l, f]) => `<div class="fig"><span class="fl">${l}</span><b>${x ? fmt(x[1]) : '—'}</b><span>${x ? f(x) : 'None yet'}</span></div>`).join('')}
+      ${S.goal ? `<div class="fig gfig"><span class="fl">Goal, last 30 days</span><span class="mring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rb"/><circle cx="40" cy="40" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - S.goalHit30 / 30)}"/></svg><b>${S.goalHit30}</b></span><span>days hit</span></div>` : `<div class="fig"><span class="fl">Reading days</span><b>${fmt(S.readingDays)}</b><span>all time</span></div>`}</div>
+    <section class="panel"><div class="ph"><h3>By weekday</h3><span>${esc(['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][topD])} are biggest</span></div>${colChart(S.dowAvg.map((v, i) => [DOW[i], v, DOW[i] + ' average']), { labels: DOW.map(d => d.slice(0, 1)), lit: 'max', h: 100, unit: 'a day on average', fmtV: v => v.toFixed(1) })}</section>
+    ${streakPanel(S)}
     <section class="panel"><h3>Pace</h3>
       ${kv('This week', `${S.thisWeek} <small>(last week ${S.lastWeek})</small>`)}
       ${kv('This month', fmt(S.thisMonth))}
@@ -1070,14 +1157,20 @@ function statsView() {
       const y = new Date().getFullYear(), tg = [[`${y + 1}-06-30`, 'By June 30, ' + (y + 1)], [`${y + 1}-12-31`, 'By the end of ' + (y + 1)], [`${y + 2}-12-31`, 'By the end of ' + (y + 2)]].filter(([d]) => d > today());
       return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day${uni() === 'sw' ? (eraCh('swl').length ? ', reading Canon first and then Legends' : ', in order') : (() => { const k = uniEras(uni()).filter(([e]) => eraCh(e).length).map(([, l]) => l); return k.length > 1 ? ', reading ' + k.slice(0, -1).join(', ') + (k.length > 2 ? ' and then ' : ' first and then ') + k[k.length - 1] : ''; })()}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
       <section class="panel"><h3>To finish ${guideName()}</h3><p class="k">Issues a day you'd need from today.</p>${tg.map(([d, l]) => kv(l, `${fmt(need(d))} a day`)).join('')}</section>`; })()}
-    <section class="panel"><h3>By weekday</h3><div class="rows">${S.dow.map((v, i) => hbar(DOW[i], v, dmax)).join('')}</div></section>`;
+`;
   } else if (statTab === 'ratings') {
     const smax = Math.max(1, ...S.spread.map(x => x[1]));
     body = `<div class="figs three" style="margin-bottom:10px">
       <div class="fig"><b>${S.rated.length}</b><span>arcs rated</span></div>
       <div class="fig"><b>${S.avgRating ? S.avgRating.toFixed(2) : '—'}</b><span>average stars</span></div>
       <div class="fig"><b>${S.unrated.length}</b><span>finished, not rated</span></div></div>
-    <section class="panel"><h3>Star spread</h3><div class="spread">${S.spread.map(([s, n]) => `<div><span class="st">${starTxt(s)}</span><div class="meter"><i style="width:${n / smax * 100}%"></i></div><span>${n}</span></div>`).join('')}</div></section>
+    <section class="panel"><div class="ph"><h3>Star spread</h3><span>${S.avgRating ? S.avgRating.toFixed(2) + ' average' : ''}</span></div>${colChart([...S.spread].reverse().map(([st, n]) => [starTxt(st) || '½', n, starTxt(st) || 'Half a star']), { labels: [...S.spread].reverse().map(([st]) => st % 1 ? '' : st + '★'), lit: 'max', h: 110, unit: 'arcs' })}</section>
+    ${(() => { const ppl = peopleStats(), pick = L => L.filter(x => x.rates.length >= 2).sort((a, b) => b.read - a.read).slice(0, 8), wr = pick(ppl.W), cr = pick(ppl.C);
+      if (!wr.length && !cr.length) return '';
+      const best = L => [...L].sort((a, b) => b.avg - a.avg)[0];
+      return `<section class="panel"><h3>Your taste</h3><p class="k">The people you read most, by your average rating. The line marks your overall ${S.avgRating.toFixed(2)}, so a gold dot means you rate them above your average.</p>
+        ${wr.length ? `<div class="tcall"><div><small>Writer you read most</small><b>${esc(wr[0].name)}</b><span>${wr[0].avg.toFixed(2)} average</span></div><div><small>Writer you rate highest</small><b>${esc(best(wr).name)}</b><span>${best(wr).avg.toFixed(2)} average</span></div></div><h4 class="th4">Writers</h4>${tasteRows(wr, S.avgRating)}` : ''}
+        ${cr.length ? `<h4 class="th4">Characters</h4>${tasteRows(cr, S.avgRating)}` : ''}</section>`; })()}
     ${S.unrated.length ? `<section class="panel" id="unrated"><h3>Finished, waiting on a rating</h3><p class="k">Most recently finished first. Tap one to jump to it.</p>${unratedArcs().map(arcLine).join('')}</section>` : ''}
     ${S.top.length ? `<section class="panel"><h3>Highest rated</h3>${S.top.map(arcLine).join('')}</section>` : ''}
     ${S.low.length > 2 ? `<section class="panel"><h3>Lowest rated</h3>${S.low.map(arcLine).join('')}</section>` : ''}
@@ -1091,14 +1184,15 @@ function statsView() {
     const cmax = S.chars[0] ? S.chars[0][1] : 1, wmax = S.writers[0] ? S.writers[0][1] : 1;
     const evs = S.events.filter(e => e.read > 0).sort((a, b) => b.read / b.total - a.read / a.total), evDone = S.events.filter(e => e.read >= e.total).length;
     body = `${timeline(true, uni() === 'sw' || era === 'ult' || era === 'abs' ? era : eraOf(S.cur) === 'ult' ? 'modern' : eraOf(S.cur) === 'abs' ? 'reb' : eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${S.galTime ? kv('Galactic time', esc(S.galTime)) : ''}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
-    <section class="panel"><h3>Most-read characters</h3><div class="rows">${S.chars.map(([k, v]) => hbar(esc(k), v, cmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
-    <section class="panel"><h3>Most-read writers</h3><p class="k">${uni() !== 'marvel' ? uniName() + ' writer credits aren’t in yet.' : 'Writer credits cover part of the guide so far.'}</p><div class="rows">${S.writers.map(([k, v]) => hbar(esc(k), v, wmax)).join('') || '<p class="k">Nothing yet.</p>'}</div></section>
+    <section class="panel"><h3>Most-read characters</h3>${S.chars.length ? board(S.chars, cmax, 'c') : '<p class="k">Nothing yet.</p>'}</section>
+    <section class="panel"><h3>Most-read writers</h3><p class="k">${uni() !== 'marvel' ? uniName() + ' writer credits aren’t in yet.' : 'Writer credits cover part of the guide so far.'}</p>${S.writers.length ? board(S.writers, wmax, 'w') : '<p class="k">Nothing yet.</p>'}</section>
     ${!S.events.length ? '' : `<section class="panel"><h3>Events</h3><p class="k">${evDone} of ${S.events.length} finished.</p>${evs.map(e => `<div class="ev${e.read >= e.total ? ' done' : ''}"><b style="font-weight:500">${esc(e.name)}</b><span>${e.read} / ${e.total}</span><div class="meter"><i style="width:${e.read / e.total * 100}%"></i></div></div>`).join('')}
       ${S.events.filter(e => !e.read).length ? `<p class="k" style="margin:12px 0 0">Still ahead: ${esc(S.events.filter(e => !e.read).map(e => e.name).join(', '))}.</p>` : ''}</section>`}`;
   } else {
     const all = S.all;
     body = `${S.nextMs ? `<section class="panel"><h3>Next milestone</h3>${kv('Issue ' + fmt(S.nextMs), plural(S.nextMs - all, 'issue') + ' to go')}${S.pace > 0 ? kv('Expected', esc(longDate(iso(addDays(new Date(), Math.ceil((S.nextMs - all) / S.pace)))))) : ''}<div class="meter" style="margin-top:10px"><i style="width:${all / S.nextMs * 100}%"></i></div></section>` : ''}
-    <section class="panel"><h3>Reached</h3>${S.ms.map(x => `<div class="ml"><span class="dot${x.ch ? ' c' : ''}"></span><span>${esc(x.label)}</span><span>${esc(short(x.date))}</span></div>`).join('') || '<p class="k">Your first issue unlocks the first milestone.</p>'}</section>`;
+    ${(() => { const bg = badgeGrid(S, allLoaded ? peopleStats() : null); return `<section class="panel"><div class="ph"><h3>Badges</h3><span>${bg.on} of ${bg.total} unlocked</span></div>${bg.html}</section>`; })()}
+    <section class="panel"><h3>Milestone log</h3>${S.ms.map(x => `<div class="ml"><span class="dot${x.ch ? ' c' : ''}"></span><span>${esc(x.label)}</span><span>${esc(short(x.date))}</span></div>`).join('') || '<p class="k">Your first issue unlocks the first milestone.</p>'}</section>`;
   }
   return `${appbar('Stats', `${multiUni() ? uniName() + ': ' : ''}${fmt(S.all)} issues · ${S.readingDays} reading days`)}${banner()}${uniSwitch()}${eraSwitch()}
   <div class="tabs2" role="tablist">${tabs.map(([k, l]) => `<button class="chip${statTab === k ? ' on' : ''}" data-act="stattab" data-t="${k}" role="tab" aria-selected="${statTab === k}">${l}</button>`).join('')}</div>${body}`;
@@ -1326,7 +1420,7 @@ function monthStats(mk) { // one universe's month; the longest streak counts eve
   const top = o => { const e = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return e; };
   const tc = top(ch), tw = top(wr), mainCh = top(chap);
   const topArc = arcsFin.filter(a => a.v).sort((a, b) => b.v - a.v || b.iss.length - a.iss.length)[0];
-  return { mk, tot, readingDays: days.length, best, longest, prev, arcsFin: arcsFin.length, chFin, topArc, topChar: tc ? [charName(+tc[0]), tc[1]] : null, topWriter: tw ? [meta.writers[+tw[0]], tw[1]] : null, mainCh: mainCh ? chById[+mainCh[0]] : curChapter() };
+  return { mk, tot, readingDays: days.length, best, longest, prev, arcsFin: arcsFin.length, chFin, topArc, topCharHue: tc ? charHue(+tc[0]) : '', topChar: tc ? [charName(+tc[0]), tc[1]] : null, topWriter: tw ? [meta.writers[+tw[0]], tw[1]] : null, mainCh: mainCh ? chById[+mainCh[0]] : curChapter() };
 }
 const monthName = mk => { const [y, m] = mk.split('-'); return FULLMON[+m - 1] + ' ' + y; };
 function wrappedView() {
@@ -1334,22 +1428,9 @@ function wrappedView() {
   const months = [...new Set(Object.keys(allDays(uni())).map(d => d.slice(0, 7)))].sort().reverse();
   if (!months.length) return `<div class="empty">Your first ${multiUni() ? uniName() + ' ' : ''}Wrapped card appears after you read something${multiUni() ? ' there' : ''}.</div>`;
   if (!months.includes(wrapMonth)) wrapMonth = months[0];
-  const W = monthStats(wrapMonth), c = W.mainCh, diff = W.tot - W.prev;
+  const W = monthStats(wrapMonth);
   return `<div class="tabs2">${months.map(k => `<button class="chip${k === wrapMonth ? ' on' : ''}" data-act="wrapm" data-m="${k}">${monthName(k)}</button>`).join('')}</div>
-  <section class="wrap cover" id="wrapcard" style="${coverStyle(c)}">${coverArt(c)}
-    <div class="wi"><span class="k">Longbox Wrapped${multiUni() ? ' · ' + uniName() : ''}</span><h2>${monthName(wrapMonth)}</h2>
-    <div class="big"><b>${fmt(W.tot)}</b><span>issues read${W.prev ? ` · ${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last month` : ''}</span></div>
-    <div class="wg">
-      <div><b>${W.readingDays}</b><span>reading days</span></div>
-      <div><b>${W.longest}</b><span>longest streak</span></div>
-      <div><b>${W.best ? W.best[1] : 0}</b><span>best day${W.best ? ', ' + esc(short(W.best[0])) : ''}</span></div>
-      <div><b>${W.arcsFin}</b><span>arcs finished</span></div>
-    </div>
-    ${W.topArc ? `<p><span>Top arc</span>${esc(W.topArc.name)} <em>${starTxt(W.topArc.v)}</em></p>` : ''}
-    ${W.topWriter ? `<p><span>Most-read writer</span>${esc(W.topWriter[0])} <em>${W.topWriter[1]} issues</em></p>` : ''}
-    ${W.topChar ? `<p><span>Most-read character</span>${esc(W.topChar[0])} <em>${W.topChar[1]} issues</em></p>` : ''}
-    ${W.chFin.length ? `<p><span>Chapters finished</span>${W.chFin.map(x => esc(chList(x))).join(', ')}</p>` : ''}
-    </div></section>
+  ${storyCards(W)}
   <button class="btn red" style="width:100%;margin-top:12px" data-act="wrapsave">Save as image</button>`;
 }
 async function saveWrapped() {
