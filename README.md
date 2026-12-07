@@ -25,7 +25,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 
 ## Stats
 
-Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. The reading streak and the daily goal count every universe.
+Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
 
 ## Progress data
 
@@ -35,7 +35,7 @@ Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c2
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds the daily goal, skipped chapters and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0), skipped chapters and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
 
 Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
 

@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.10.0';
+const APP_VERSION = '3.11.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -55,7 +55,7 @@ const chList = c => (isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era
    (the Rebirth guide's Prologue sits at the front of Rebirth). The Absolute Universe, DC's third era, follows the r/AbsoluteUniverse
    reading guide instead (Kyle's pick, Dec. 6, 2026), since the Continuity Guide's Absolute page isn't finished.
    Stats are kept apart for each universe (Kyle's call, Dec. 6, 2026): progress, pace, forecasts, the calendar, milestones
-   and Wrapped all count one universe at a time. Only the reading streak, and the daily goal it rides on, count every universe. */
+   and Wrapped all count one universe at a time. Only the reading streak counts every universe; since Dec. 7, 2026 each universe has its own daily goal. */
 const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['ult', 'Ultimate'], ['n52', 'New 52'], ['reb', 'Rebirth'], ['abs', 'Absolute'], ['sw', 'Canon'], ['swl', 'Legends']];
 const UNIS = [['marvel', 'Marvel'], ['dc', 'DC'], ['sw', 'Star Wars']];
 let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'n52', 'reb', 'abs', 'sw', 'swl'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
@@ -71,6 +71,9 @@ const hasDC = () => chapters.some(isDC);
 const uniList = () => UNIS.filter(([u]) => chapters.some(c => uniOf(c) === u));
 const multiUni = () => uniList().length > 1;
 const uniName = (u = uni()) => u === 'sw' ? 'Star Wars' : u === 'dc' ? 'DC' : 'Marvel';
+/* Daily goals, one per universe (Kyle's call, Dec. 7, 2026): settings.goals maps a universe key to issues a day, 0 or missing is off.
+   Any universe added to UNIS later gets its own goal with no other changes. Marvel falls back to the old single goal. */
+const goalFor = (u = uni()) => { const g = appSettings.goals || {}; return u in g ? Math.max(0, +g[u] || 0) : u === 'marvel' ? (+appSettings.goal || 0) : 0; };
 const ERA_TITLE = { pre: 'Pre-Modern era', modern: 'Modern era', ult: 'Ultimate Universe', n52: 'New 52 era', reb: 'Rebirth era', abs: 'Absolute Universe', sw: 'Star Wars canon', swl: 'Star Wars Legends' };
 const guideName = (u = uni()) => u === 'sw' ? 'Star Wars' : u === 'dc' ? 'the DC guide' : 'the whole guide';
 // Reading plan for each universe. Marvel: Pre-Modern first, then Modern, then Ultimate; with Pre-Modern hidden (Kyle's call, Nov. 29, 2026) it's Modern, then Ultimate.
@@ -629,14 +632,14 @@ function home() {
   // this week, Monday to Sunday
   const mon = monday(new Date()), wk = [];
   for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); wk.push([k, m[k] || 0]); }
-  // The goal ring, the week and the streak count every universe; the era tile's pace and the forecast count this one.
-  const wsum = wk.reduce((a, x) => a + x[1], 0), goal = +appSettings.goal || 0, s = streakFrom(m);
-  let last7 = 0, hit = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(new Date(), -i)); last7 += mu[k] || 0; if (goal && (m[k] || 0) >= goal) hit++; }
+  // The goal ring, the week, the era tile's pace and the forecast count this universe against its own goal; only the streak counts every universe.
+  const wku = wk.map(([k]) => [k, mu[k] || 0]), wsum = wku.reduce((a, x) => a + x[1], 0), goal = goalFor(), s = streakFrom(m);
+  let last7 = 0, hit = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(new Date(), -i)); last7 += mu[k] || 0; if (goal && (mu[k] || 0) >= goal) hit++; }
   const ep = etot / guide * 100, u = allLoaded ? unratedArcs().length : 0, f = chapterForecast(mu)[0];
   return `<div class="amb" style="--c:${cur.colors[1]}"></div>${appbar('', '', true)}${multiUni() ? eraSwitch() : ''}
   ${banner()}${hero}
-  <div class="bento">${goalCard(m, wk, wsum)}
-    <div class="tile streak"><span class="flame">${I.flame}</span><div><b>${fmt(s)}</b><span class="lbl">day streak</span>${goal ? `<small>Goal met ${hit} of the last 7 days</small>` : ''}</div></div>
+  <div class="bento">${goalCard(mu, wku, wsum)}
+    <div class="tile streak"><span class="flame">${I.flame}</span><div><b>${fmt(s)}</b><span class="lbl">day streak</span>${goal ? `<small>${multiUni() ? esc(uniName()) + ' goal' : 'Goal'} met ${hit} of the last 7 days</small>` : ''}</div></div>
     <button class="tile era" data-act="nav" data-h="stats"><span class="trow"><span>${era === 'sw' && !eraCh('swl').length ? 'Star Wars' : era === 'reb' && !eraCh('n52').length ? 'DC Rebirth' : ERA_TITLE[era]}</span><span>${(last7 / 7).toFixed(1)} a day</span></span><span><b>${ep.toFixed(1)}%</b><span class="meter" style="display:block"><i style="width:${Math.min(100, ep)}%"></i></span><small>${fmt(etot)} of ${fmt(guide)} issues</small></span></button>
     ${u ? `<button class="nudge" data-act="unratednav">${I.star}<span>${plural(u, 'finished arc')} to rate</span>${I.chev}</button>` : ''}
   </div>
@@ -924,7 +927,7 @@ function heatmap(m, u = '') {
   const ds = Object.keys(m).sort(), first = ds.length ? monday(parse(ds[0])) : monday(new Date());
   const since = Math.round((monday(new Date()) - first) / 6048e5) + 1;
   const weeks = Math.max(12, Math.min(26, since + 1)), start = addDays(monday(new Date()), -7 * (weeks - 1)), t = today();
-  const goal = +appSettings.goal || 30; // shades follow the daily goal: a full-strength square means you hit it
+  const set = goalFor(), goal = set || 30; // shades follow this universe's daily goal: a full-strength square means you hit it
   const lvl = v => !v ? '' : v < goal * .25 ? 'l1' : v < goal * .6 ? 'l2' : v < goal ? 'l3' : 'l4';
   let cells = '', months = '', lastMo = -1;
   for (let w = 0; w < weeks; w++) {
@@ -939,7 +942,7 @@ function heatmap(m, u = '') {
   return `<div class="hmw"><div class="hmm" style="grid-template-columns:repeat(${weeks},minmax(0,1fr))">${months}</div>
     <div class="hmb"><div class="hmd"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span></span></div>
     <div class="heat" role="group" aria-label="Issues read per day over the last ${weeks} weeks">${cells}</div></div>
-    <div class="heatk"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${u ? fmt(goal) + '+' : 'Goal hit'}</span></div>
+    <div class="heatk"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${set ? 'Goal hit' : fmt(goal) + '+'}</span></div>
     ${bd ? `<p class="hmn">Busiest day: <b>${esc(longDate(bd[0]))}</b>, ${plural(bd[1], 'issue')}. Tap any square to see what you read.</p>` : ''}</div>`;
 }
 function daySheet(d, u = '') {
@@ -1049,7 +1052,7 @@ function settingsView() {
   return `<header class="appbar"><button class="ibtn plain" data-act="back" aria-label="Back">${I.back}</button><div class="ptitle"><h1>Settings</h1></div></header>
   ${banner()}
   <section class="panel"><h3>Account</h3>${acct}</section>
-  <section class="panel"><h3>Daily goal</h3>${kv('Issues per day', fmt(+appSettings.goal || 0))}<div class="row" style="margin-top:12px"><button class="btn line" data-act="goalset">Change goal</button></div></section>
+  <section class="panel"><h3>${multiUni() ? 'Daily goals' : 'Daily goal'}</h3>${multiUni() ? '<p class="k" style="margin:0 0 12px">Each universe has its own goal. The streak still counts any reading.</p>' : ''}${(multiUni() ? uniList() : [[uni(), 'Issues per day']]).map(([k, l]) => `<button class="row tog" data-act="goalset" data-u="${k}"><span><b>${esc(multiUni() ? l : 'Issues per day')}</b><small>${goalFor(k) ? fmt(goalFor(k)) + ' issues a day' : 'No goal set'}</small></span>${I.chev}</button>`).join('')}</section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
     <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button></section>
   ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks, ratings and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark, rating and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
@@ -1085,18 +1088,18 @@ function confetti(n = 70) {
 }
 let justDone = '';
 function beforeState(sid, ns) {
-  const m = allDays(), rd = P(sid).reads;
+  const m = allDays(uniOf(chById[sid])), rd = P(sid).reads;
   const arcsDone = new Set(); for (const g of groups(sid)) if (g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) arcsDone.add(g.gi);
   return { today: m[today()] || 0, arcsDone, chDone: readCount(sid) >= chById[sid].total };
 }
 function afterChange(sid, b) {
-  const t = (allDays()[today()] || 0), goal = +appSettings.goal || 0;
+  const gu = uniOf(chById[sid]), t = (allDays(gu)[today()] || 0), goal = goalFor(gu);
   const rd = P(sid).reads; let finished = null;
   for (const g of groups(sid)) if (g.a && !b.arcsDone.has(g.gi) && g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) { finished = g; break; }
   const chNow = readCount(sid) >= chById[sid].total;
   if (chNow && !b.chDone) { buzz([20, 60, 20, 60, 40]); chapterCelebration(sid); confetti(120); return; }
   if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); if (!patchChapter(sid, g => g === finished)) render(); confetti(40); buzz([14, 50, 14]); setTimeout(() => toast('Arc finished: ' + (finished.a[2] || finished.a[1])), 50); }
-  if (goal && b.today < goal && t >= goal) { confetti(90); setTimeout(() => toast('Daily goal hit: ' + t + ' issues today.'), finished ? 2200 : 50); }
+  if (goal && b.today < goal && t >= goal) { confetti(90); setTimeout(() => toast((multiUni() ? uniName(gu) + ' goal hit: ' : 'Daily goal hit: ') + t + ' issues today.'), finished ? 2200 : 50); }
 }
 function chapterCelebration(sid) {
   const c = chById[sid], rd = P(sid).reads, ds = Object.values(rd).filter(Boolean).sort();
@@ -1223,19 +1226,20 @@ function unratedArcs(L = uniCh()) {
 }
 /* ================= goal card ================= */
 function goalCard(m, wk, wsum) {
-  const goal = +appSettings.goal || 0, td = today(), t = m[td] || 0;
+  const goal = goalFor(), td = today(), t = m[td] || 0, un = multiUni() ? uniName() + ' ' : '';
   const pct = goal ? Math.min(1, t / goal) : 0, R = 38, C = 2 * Math.PI * R, wmax = Math.max(1, ...wk.map(x => x[1]));
   return `<section class="tile today${goal && t >= goal ? ' met' : ''}">
-    <button class="ring" data-act="goalset" aria-label="Today ${t} of ${goal} issues. Change goal"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" class="rb"/><circle cx="46" cy="46" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><span><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></button>
-    <div class="tbody"><div class="thead"><b>${goal && t >= goal ? 'Goal hit' : goal ? fmt(goal - t) + ' to go today' : 'No daily goal set'}</b><button data-act="nav" data-h="stats">${fmt(wsum)} this week</button></div>
-    <div class="week" role="img" aria-label="Issues read each day this week">${wk.map(([k, v], i) => `<div class="${k === td ? 't' : ''}"><strong>${v || ''}</strong><span class="b"><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(12, v / wmax * 100) : 12}%"></i></span><span class="d">${DOW[i].slice(0, 1)}</span></div>`).join('')}</div></div>
+    <button class="ring" data-act="goalset" data-u="${uni()}" aria-label="Today ${t} of ${goal} ${esc(un)}issues. Change goal"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" class="rb"/><circle cx="46" cy="46" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><span><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></button>
+    <div class="tbody"><div class="thead"><b>${goal && t >= goal ? esc(un) + (un ? 'goal hit' : 'Goal hit') : goal ? fmt(goal - t) + ' ' + esc(un) + 'to go today' : 'No ' + esc(un) + 'goal set'}</b><button data-act="nav" data-h="stats">${fmt(wsum)} this week</button></div>
+    <div class="week" role="img" aria-label="${esc(un)}issues read each day this week">${wk.map(([k, v], i) => `<div class="${k === td ? 't' : ''}"><strong>${v || ''}</strong><span class="b"><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(12, v / wmax * 100) : 12}%"></i></span><span class="d">${DOW[i].slice(0, 1)}</span></div>`).join('')}</div></div>
   </section>`;
 }
-function goalSheet() {
-  openSheet(`<h3>Daily goal</h3><p>How many issues do you want to read each day? It syncs to your other devices.</p>
-    <div class="field"><label for="goalin">Issues per day</label><input id="goalin" type="number" inputmode="numeric" min="1" max="300" value="${+appSettings.goal || 40}"></div>
-    <div class="row" style="margin-bottom:10px">${[20, 30, 40, 50, 60].map(v => `<button class="chip" data-act="goalpick" data-v="${v}">${v}</button>`).join('')}</div>
-    <button class="btn red" style="width:100%;margin-bottom:8px" data-act="goalsave">Save goal</button><button class="opt" data-act="closesheet">Cancel</button>`);
+function goalSheet(u = uni()) {
+  const cur = goalFor(u), nm = multiUni() ? uniName(u) + ' daily goal' : 'Daily goal';
+  openSheet(`<h3>${esc(nm)}</h3><p>How many ${multiUni() ? esc(uniName(u)) + ' ' : ''}issues do you want to read each day? It syncs to your other devices.</p>
+    <div class="field"><label for="goalin">Issues per day</label><input id="goalin" type="number" inputmode="numeric" min="1" max="300" value="${cur || (u === 'marvel' ? 40 : 10)}" data-u="${u}"></div>
+    <div class="row" style="margin-bottom:10px">${[10, 20, 30, 40, 50, 60].map(v => `<button class="chip" data-act="goalpick" data-v="${v}">${v}</button>`).join('')}</div>
+    <button class="btn red" style="width:100%;margin-bottom:8px" data-act="goalsave">Save goal</button>${cur ? '<button class="opt" data-act="goaloff">Turn this goal off</button>' : ''}<button class="opt" data-act="closesheet">Cancel</button>`);
 }
 
 /* ================= mark up to here ================= */
@@ -1448,9 +1452,11 @@ document.addEventListener('click', e => {
     case 'savedate': { const v = $('rdate')?.value; if (!v || v > today()) { toast('Pick a date up to today.'); break; } closeSheet(); setDate(s, n, v); break; }
     case 'unmark': closeSheet(); unmark(s, n); break;
     case 'closesheet': closeSheet(); break;
-    case 'goalset': if (sheetOpen) { closeSheet(); setTimeout(goalSheet, 60); } else goalSheet(); break;
+    case 'goalset': { const gu = b.dataset.u || uni(); if (sheetOpen) { closeSheet(); setTimeout(() => goalSheet(gu), 60); } else goalSheet(gu); break; }
     case 'goalpick': { const i = $('goalin'); if (i) i.value = b.dataset.v; break; }
-    case 'goalsave': { const v = Math.round(+($('goalin')?.value || 0)); if (!(v >= 1 && v <= 300)) { toast('Pick a number from 1 to 300.'); break; } appSettings.goal = v; saveSettings(); closeSheet(); render(); toast('Daily goal set to ' + v); break; }
+    case 'goalsave': case 'goaloff': { const i = $('goalin'), gu = (i && i.dataset.u) || uni(), v = b.dataset.act === 'goaloff' ? 0 : Math.round(+(i?.value || 0)); if (v && !(v >= 1 && v <= 300)) { toast('Pick a number from 1 to 300.'); break; }
+      const g = { ...(appSettings.goals || {}) }; if (!('marvel' in g)) g.marvel = +appSettings.goal || 0; g[gu] = v; appSettings.goals = g; if (gu === 'marvel' && v) appSettings.goal = v; // the old single goal stays in step with Marvel for older installs
+      saveSettings(); closeSheet(); render(); toast((multiUni() ? uniName(gu) + ' goal ' : 'Daily goal ') + (v ? 'set to ' + v : 'turned off')); break; }
     case 'markupto': { const v = today(); closeSheet(); markUpTo(s, n, v); break; }
     case 'unratednav': statTab = 'ratings'; navTo('stats'); setTimeout(() => $('unrated')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400); break;
     case 'tlopen': statTab = 'universe'; navTo('stats'); break;

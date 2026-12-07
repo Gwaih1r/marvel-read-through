@@ -519,3 +519,4 @@ body.hasnext .toast{bottom:calc(var(--nav) + var(--bot) + 112px)}
   .hero{min-height:520px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.row.tog>svg{width:18px;height:18px;flex:none;color:var(--dim)}
