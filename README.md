@@ -1,17 +1,18 @@
 # Longbox
 
-A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, DC's New 52 and Rebirth eras from the Continuity Guide's [DC pages](https://www.continuityguide.net/dccomics), the 2023 Ultimate Universe in Comic Book Herald order, plus every Marvel-era Star Wars comic (canon) and the Dark Horse Star Wars Legends comics, both in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
+A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity Guide](https://www.continuityguide.net) order, DC's New 52 and Rebirth eras from the Continuity Guide's [DC pages](https://www.continuityguide.net/dccomics), plus every Marvel-era Star Wars comic (canon) and the Dark Horse Star Wars Legends comics, both in [Comic Book Reading Orders](https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/) order. Installs to a phone or tablet home screen and syncs progress through Firebase.
 
 ## Files
 
 - `index.html`, `app.js`, `app.css`: the app
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
 - `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap
-- `data/c100.json` to `data/c126.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
+- `data/c100.json` to `data/c129.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
+- `tools/build_c127_129.py`: builds Chapters 27 to 29 (One World Under Doom, New Ultimate, Armageddon) from `tools/cg_c127.txt` to `tools/cg_c129.txt`, dumps of the guide pages taken Dec. 7, 2026 while the guide marked all three "under construction," and adds their events to data/meta.json. Rerun it from fresh dumps when the guide finishes them, and check what moved before pushing, since check marks are keyed by issue number
 - `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page, and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
 - `data/c401.json` to `data/c407.json`: Star Wars Legends, one chapter per era on the [Dark Horse order](https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/), built by `tools/build_starwars_legends.py` from `tools/starwars_legends_cbro.txt` in the same row format. Marvel's original Star Wars series (1977-86, #108 from 2019), its Annuals and the 1983 Return of the Jedi adaptation are woven in by Wookieepedia's Timeline of Legends media (`tools/starwars_legends_wookieepedia.txt`)
-- `data/c501.json` to `data/c504.json`: the 2023 Ultimate Universe (Marvel's Ultimate tab), built by `tools/build_ultimate.py` from `tools/ultimate_cbh.txt`, [Comic Book Herald's issue-by-issue order](https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/). Four chapters (Launch, Year One, Incursion, Endgame) split by Longbox. Arc cards are named for each issue's collected edition, so a trade shares one rating. Issue rows carry `null` as the Marvel app id until links are filled in
+- Retired Dec. 7, 2026: the Ultimate tab (`data/c501.json` to `data/c504.json`, built by `tools/build_ultimate.py` from Comic Book Herald's order). The guide's Chapter 28, New Ultimate, carries that run now; the build script and its source stay in `tools/` if the tab ever comes back
 - `data/c601.json` (New 52) and `data/c700.json` to `data/c703.json` (Rebirth: Prologue, Rebirth, Dark Nights: Metal, Heroes in Crisis): the DC universe, built by `tools/build_dc.py` from `tools/dc_cogu_1.txt` and `tools/dc_cogu_2.txt`, a dump of the guide's DC pages taken Dec. 6, 2026. Arc rows carry a DC Universe Infinite book id (a string) where Marvel rows carry a viewer number
 - `data/c801.json` to `data/c803.json`: DC's Absolute Universe era, built by `tools/build_absolute.py` from the [r/AbsoluteUniverse reading guide](https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/) (current through Nov. 4, 2026) plus the issues released after it. New issues go in that script's ORDER list; the chapter breaks are Longbox's own
 - `firestore.rules`: database rules to paste into the Firebase console
@@ -28,7 +29,7 @@ Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and fo
 
 ## Progress data
 
-Firestore collection `progress`, one document per chapter (`c100` to `c126`, `c201` on for Pre-Modern), readable by anyone:
+Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c201` on for Pre-Modern), readable by anyone:
 
 ```json
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }

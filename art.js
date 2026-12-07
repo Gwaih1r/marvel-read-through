@@ -532,3 +532,38 @@ Object.assign(ART, {
     <path d="M-40 400L196 180h10L10 400z" fill="#2ee06a" opacity=".55"/><path d="M340 400L104 180h-10L290 400z" fill="#9ff5bf" opacity=".4"/>
     <circle cx="150" cy="223" r="6" fill="#eafff0"/><circle cx="150" cy="223" r="26" fill="url(#a3g)" opacity=".8"/>${embers(804, 30, '#9ff5bf', 180, 390)}`
 });
+
+// Modern chapters 27 to 29 (added Dec. 7, 2026): original scenes, same rules as above.
+Object.assign(ART, {
+  // One World Under Doom: an iron citadel on a crag over the city, a ring of green sigils turning in the sky
+  127: () => `<defs>${grad('m27', '#020a06', '#0d3b1e')}${glow('m27g', '#69f0ae', .9)}</defs><rect width="300" height="400" fill="url(#m27)"/>${stars(40, 127, 160, .5)}
+    <circle cx="150" cy="120" r="130" fill="url(#m27g)" opacity=".45"/>
+    <g fill="none" stroke="#b9f6ca" opacity=".55"><circle cx="150" cy="120" r="78" stroke-width="2"/><circle cx="150" cy="120" r="64" stroke-width="1" stroke-dasharray="3 6"/><circle cx="150" cy="120" r="92" stroke-width=".8" stroke-dasharray="14 8"/></g>
+    <g stroke="#b9f6ca" stroke-width="1.4" opacity=".5">${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2, x = 150 + Math.cos(a) * 71, y = 120 + Math.sin(a) * 71; return `<path d="M${(x - 4).toFixed(1)} ${(y - 4).toFixed(1)}l8 8M${(x + 4).toFixed(1)} ${(y - 4).toFixed(1)}l-8 8"/>`; }).join('')}</g>
+    <path d="M60 290L95 205L118 228L150 170L182 228L205 205L240 290Z" fill="#071a0f"/>
+    <path d="M118 228V180h10v-12h8v-14h8v-12h12v12h8v14h8v12h10v48z" fill="#0b2415"/><path d="M144 142h12v-22l-6-10-6 10z" fill="#0b2415"/>
+    <g fill="#69f0ae" opacity=".75"><rect x="139" y="186" width="4" height="7"/><rect x="157" y="186" width="4" height="7"/><rect x="148" y="160" width="4" height="7"/><rect x="148" y="126" width="4" height="6"/></g>
+    ${skyline(127, 400, '#030e07', { min: 30, max: 100, lit: '#69f0ae', litOp: .5 })}
+    <g stroke="#69f0ae" stroke-width="1" opacity=".35">${[30, 70, 230, 270].map(x => `<path d="M${x} 400V300"/><path d="M${x} 300h14v10h-14z" fill="#0d3b1e"/>`).join('')}</g>`,
+
+  // New Ultimate: the barrier dome over the city splitting open at dawn
+  128: () => `<defs>${grad('m28', '#020812', '#0b2a4a')}${glow('m28g', '#3fb6ff', 1)}${glow('m28d', '#ffd08a', .9)}</defs><rect width="300" height="400" fill="url(#m28)"/>${stars(70, 128, 220, .6)}
+    <circle cx="150" cy="300" r="170" fill="url(#m28g)" opacity=".4"/><circle cx="150" cy="300" r="70" fill="url(#m28d)" opacity=".8"/>
+    <path d="M20 300a130 130 0 0 1 112-129" fill="none" stroke="#9fdcff" stroke-width="2.5" opacity=".85"/><path d="M168 171a130 130 0 0 1 112 129" fill="none" stroke="#9fdcff" stroke-width="2.5" opacity=".85"/>
+    <path d="M20 300a130 130 0 0 1 112-129L150 205L168 171a130 130 0 0 1 112 129z" fill="#3fb6ff" opacity=".08"/>
+    <path d="M132 171l10 16-6 8 14 10 4-14 14-20" fill="none" stroke="#fff2c4" stroke-width="2" opacity=".9"/>
+    <g fill="#9fdcff" opacity=".7"><path d="M138 150l4-10 3 9z"/><path d="M160 140l5-8 1 9z"/><path d="M150 120l3-7 2 7z"/><path d="M128 132l2-6 3 6z"/></g>
+    <g stroke="#ffe3a8" stroke-width="1.2" opacity=".35">${rays(150, 172, 18, 120, '#ffe3a8', .1, 4)}</g>
+    ${skyline(128, 300, '#06121f', { min: 25, max: 95, lit: '#bfe9ff', litOp: .6 })}
+    <path d="M0 300h300v100H0z" fill="#030a14"/><path d="M0 300h300" stroke="#3fb6ff" stroke-width="2" opacity=".55"/>`,
+
+  // Armageddon: a black sky reaching down in tendrils over a burning horizon, meteors falling
+  129: () => `<defs>${grad('m29', '#000000', '#3a0d00')}${glow('m29g', '#ff6d00', 1)}${grad('m29h', '#ff9100', '#4a1200')}</defs><rect width="300" height="400" fill="url(#m29)"/>
+    <path d="M0 0h300v120q-30 40-60 10t-50 30-40-20-50 40-50-10-50 20z" fill="#000" opacity=".9"/>
+    <g fill="none" stroke="#000" stroke-linecap="round">${[[40, 130, 60, 230, 6], [95, 150, 120, 260, 5], [150, 140, 140, 250, 7], [205, 145, 230, 255, 5], [260, 130, 245, 220, 6]].map(([x, y, x2, y2, w]) => `<path d="M${x} ${y}q${(x2 - x) * 2} ${(y2 - y) / 2} ${x2 - x} ${y2 - y}" stroke-width="${w}"/>`).join('')}</g>
+    <circle cx="150" cy="330" r="160" fill="url(#m29g)" opacity=".6"/>
+    <g stroke="#ffd180" stroke-linecap="round">${[[60, 40, 1.8], [190, 25, 1.4], [250, 70, 1.1], [120, 80, 1]].map(([x, y, w]) => `<path d="M${x} ${y}l-28 50" stroke-width="${w * 2}" opacity=".85"/><circle cx="${x - 30}" cy="${y + 54}" r="${w * 2.4}" fill="#fff3e0"/>`).join('')}</g>
+    <path d="M0 330q75-22 150-6t150-8V400H0z" fill="url(#m29h)" opacity=".5"/>
+    ${embers(129, 40, '#ffab40', 220, 400)}
+    ${skyline(129, 400, '#0a0200', { min: 25, max: 110, lit: '#ff9100', litOp: .5 })}`
+});

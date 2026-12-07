@@ -1,0 +1,470 @@
+#0
+d 10 Dec 2025 - 8 Apr 2026
+l 25469 The End 2099 (2026) #1-5
+#1
+d 17 Dec 2025 - 14 Jan 2026
+l 25304 Battleworld (2025) #4-5
+#2
+d 17 Dec 2025 - 8 Apr 2026
+l 25243 Black Cat (2025) #5-9
+#3
+d 17 Dec 2025 - 18 Mar 2026
+l 25475 Black Panther: Intergalactic (2026) #1-4
+#4
+d 17 Dec 2025 - 8 Apr 2026
+l 25264 The Mortal Thor (2025) #5-9
+#5
+d 17 Dec 2025 - 29 Apr 2026
+l 25414 Planet She-Hulk (2025) #2-6
+#6
+d 24 Dec 2025
+l 25486 Marvel Winter Break Special (2025) #1
+#7
+d 24 Dec 2025 - 18 Feb 2026
+l 25022 Amazing Spider-Man (2025) #18-22
+#8
+d 31 Dec 2025 - 22 Apr 2026
+l 25485 Sorcerer Supreme (2026) #1-5
+#9
+d 7 Jan 2026 - 6 May 2026
+l 25251 All-New Spider-Gwen: The Ghost-Spider (2025) #6-10
+#10
+d 7 Jan 2026 - 11 Feb 2026
+l 25324 Venom (2025) #253-254
+#11
+d 7 Jan 2026 - 22 Apr 2026
+l 24466 Wolverine (2024) #14-19
+#12
+d 14 Jan 2026 - 13 May 2026
+l 25460 Doctor Strange (2025) #2-6
+#13
+d 14 Jan 2026 - 25 Mar 2026
+l 25547 Dungeons of Doom (2026) #1-3
+#14
+d 14 Jan 2026 - 1 Apr 2026
+l 25545 Logan: Black, White & Blood (2026) #1-4
+#15
+d 14 Jan 2026 - 29 Apr 2026
+l 24344 Uncanny X-Men (2024) #22-27
+#16
+d 14 Jan 2026 - 8 Apr 2026
+l 25550 Knull (2026) #1-4
+#17
+d 21 Jan 2026
+l 25175 Captain America (2025) #6
+#18
+d 21 Jan 2026 - 20 May 2026
+l 25564 Inglorious X-Force (2026) #1-5
+#19
+d 21 Jan 2026 - 25 Mar 2026
+l 36118 New Avengers (2025) #8-10
+#20
+d 21 Jan 2026 - 27 May 2026
+l 25566 Psylocke: Ninja (2026) #1-5
+#21
+d 21 Jan 2026 - 20 May 2026
+l 25571 Rogue (2026) #1-5
+#22
+d 21 Jan 2026 - 3 Jun 2026
+l 25438 X-Men of Apocalypse (2025) #2-4
+#23
+d 28 Jan 2026
+l 25573 Amazing Spider-Man Annual (2026) #1
+#24
+d 28 Jan 2026 - 27 May 2026
+l 25455 Infernal Hulk (2025) #3-7
+#25
+d 28 Jan 2026 - 3 Jun 2026
+l 36171 Iron Man (2026) #1-6
+#26
+d 4 Feb 2026 - 17 Jun 2026
+l 25590 Magik & Colossus (2026) #1-5
+#27
+d 4 Feb 2026 - 3 Jun 2026
+l 25592 Storm: Earth’s Mightiest Mutant (2026) #1-5
+#28
+d 11 Feb 2026 - 3 Jun 2026
+l 36180 Cyclops (2026) #1-5
+#29
+d 11 Feb 2026 - 3 Jun 2026
+l 25606 Marc Spector: Moon Knight (2026) #1-5
+#30
+d 11 Feb 2026 - 3 Jun 2026
+l 25600 Wade Wilson: Deadpool (2026) #1-5
+#31
+d 18 Feb 2026
+l 25617 Black Panther 60th Anniversary Special (2026) #1
+#32
+d 18 Feb 2026 - 13 May 2026
+l 25173 Captain America (2025) #7-11
+#33
+d 18 Feb 2026 - 17 Jun 2026
+l 25613 Deadly Hands of K’un-Lun (2026) #1-5
+#34
+d 18 Feb 2026 - 24 Jun 2026
+l 25620 Generation X-23 (2026) #1-5
+#35
+d 18 Feb 2026
+l 36189 It’s Jeff Meets Daredevil (2026) #1
+#36
+d 18 Feb 2026 - 20 May 2026
+l 25621 Wolverine: Weapons of Armageddon (2026) #1-4
+#37 CROSS Death Spiral
+d 25 Feb 2026 - 20 May 2026
+l 25026 Free Comic Book Day 2025: Amazing Spider-Man/Ultimate Universe (2025) #1
+n Note: Read only the final story of this issue.
+l 36193 Amazing Spider-Man/Venom: Death Spiral (2026) #1
+l 25034 Amazing Spider-Man (2025) #23
+l 36143 Venom (2025) #255
+l 25036 Amazing Spider-Man (2025) #24-25
+l 25328 Venom (2025) #256
+l 25038 Amazing Spider-Man (2025) #26
+l 25329 Venom (2025) #257
+l 25043 Amazing Spider-Man (2025) #27-28
+l 25696 Amazing Spider-Man/Venom: Death Spiral - Body Count (2026) #1
+l 25331 Venom (2025) #258
+#38
+d 25 Feb 2026 - 17 Jun 2026
+l 25626 Punisher (2026) #1-5
+#39
+d 4 Mar 2026 - 22 Jul 2026
+l 25635 Moonstar (2026) #1-5
+#40
+d 4 Mar 2026 - 27 May 2026
+l 24245 X-Men (2024) #26-30
+#41
+d 4 Mar 2026
+l 25637 X-Men Annual (2026) #1
+#42
+d 11 Mar 2026 - 22 Jul 2026
+l 25643 Imperial Guardians (2026) #1-5
+#43
+d 11 Mar 2026 - 1 Jul 2026
+l 25644 X-Men United (2026) #1-5
+#44
+d Mar 2026
+l 0 Spider-Man: Meals to Astonish (2026) #1
+#45
+d 18 Mar 2026 - 10 Jun 2026
+l 25649 Sentry (2026) #1-4
+#46
+d 1 Apr 2026 - 19 Aug 2026
+l 25654 Captain Marvel: Dark Past (2026) #1-5
+#47
+d 1 Apr 2026 - 19 Aug 2026
+l 25653 Daredevil (2026) #1-5
+#48
+d 1 Apr 2026
+l 25659 Deadpool: April Pool’s Day (2026) #1
+#49
+d 1 Apr 2026
+l 25657 Eternals 50th Anniversary Special (2026) #1
+#50
+d 1 Apr 2026 - 22 Jul 2026
+l 25650 Wonder Man (2026) #1-5
+#51
+d 8 Apr 2026
+l 25660 Uncanny X-Men Annual (2026) #1
+#52
+d 8 Apr 2026
+l 25662 Web of Venom (2026) #1
+#53
+d Apr 2026
+l 0 Ghost-Spider: Broken Chords (2026) #1
+#54
+d Apr 2026
+l 0 Spider-Noir (2026) #1
+#55
+d 15 Apr 2026
+l 25668 Amazing Spider-Man 1000/Queen in Black CGD 2026 (2026) #1
+#56
+d 15 Apr 2026
+l 25670 Spidey & His Amazing Friends CGD 2026 (2026) #1
+#57
+d 22 Apr 2026 - 12 Aug 2026
+l 25666 Amazing Spider-Man: Spider-Versity (2026) #1-5
+#58
+d 29 Apr 2026
+l 25687 Doom 2099: Rage of Doom (2026) #1
+#59
+d 6 May 2026 - 16 Sep 2026
+l 25688 Civil War: Unmasked (2026) #1-5
+#60
+d 6 May 2026
+l 25695 Jubilee: Deadly Reunion (2026) #1
+#61 EVENT Queen in Black
+d 13 May 2026 - 30 Sep 2026
+l 25560 Knull (2026) #5
+l 36145 Venom (2025) #259
+l 36263 Queen in Black (2026) #1
+l 36264 Queen in Black: Hela (2026) #1
+l 36297 Queen in Black: Defenders of Light and Dark (2026) #1
+l 36327 Queen in Black: Venom Unchained (2026) #1
+l 36329 Queen in Black (2026) #2
+l 36355 Queen in Black: Thor (2026) #1
+l 36365 Venom (2025) #260
+l 36338 Queen in Black (2026) #3
+l 36298 Queen in Black: Defenders of Light and Dark (2026) #2
+l 36328 Queen in Black: Venom Unchained (2026) #2
+l 36368 Venom (2025) #261
+l 36397 Black Cat (2025) #14
+l 36337 Queen in Black (2026) #4
+l 36303 Queen in Black: Defenders of Light and Dark (2026) #3
+l 36881 Queen in Black (2026) #5
+l 36875 Queen in Black: Venom Unchained (2026) #3
+l 36883 Venom (2025) #262
+l 36868 Amazing Venom (2026) #1
+#62
+d 13 May 2026 - 26 Aug 2026
+l 36137 Black Cat (2025) #10-13
+#63
+d 13 May 2026 - 29 Jul 2026
+l 25274 The Mortal Thor (2025) #10-13
+#64
+d 13 May 2026 - 5 Aug 2026
+l 24358 Uncanny X-Men (2024) #28-33
+#65
+d 13 May 2026 - 12 Aug 2026
+l 24475 Wolverine (2024) #20-25
+#66 EVENT Armageddon
+d May 2026 - 28 Oct 2026
+l 25669 Armageddon/X-Men CGD 2026 (2026) #1
+l 36240 Avengers: Armageddon (2026) #1
+l 36126 Captain America (2025) #12
+l 36241 Avengers: Armageddon (2026) #2
+l 36127 Captain America (2025) #13-14
+l 36383 Avengers: Armageddon (2026) #3-4
+l 36334 Captain America (2025) #15
+l 36924 Avengers: Armageddon (2026) #5
+l 36953 Captain America (2025) #16
+#67
+d May 2026 - Nov 2026
+l 25694 Spectacular Spider-Man: Brand New Day (2026) #1-6
+#68
+d May 2026 - Dec 2026
+l 36227 Doomquest (2026) #1-6
+#69
+d 20 May 2026 - 2 Sep 2026
+l 25197 Fantastic Four (2025) #11-16
+#70
+d 20 May 2026 - 30 Sep 2026
+l 25497 Sorcerer Supreme (2026) #6-10
+#71
+d 20 May 2026 - 22 Jul 2026
+l 25041 Amazing Spider-Man (2025) #29-33
+#72
+d 27 May 2026
+l 36230 Wiccan & Hulkling: Raid of Ultron (2026) #1
+#73
+d 3 Jun 2026 - 9 Sep 2026
+l 36158 Doctor Strange (2025) #7-10
+#74
+d 10 Jun 2026 - 28 Oct 2026
+l 36239 Bishop (2026) #1-5
+#75
+d 10 Jun 2026 - 29 Jul 2026
+l 36043 X-Men (2024) #31-34
+#76
+d Jun 2026
+l 0 X-Men: Elsewhen (2026) #1
+#77
+d 17 Jun 2026 - 21 Oct 2026
+l 36167 Inglorious X-Force (2026) #6-10
+#78
+d 17 Jun 2026 - 11 Nov 2026
+l 36246 Spider-Man: Long Way Home (2026) #1-4
+#79
+d 24 Jun 2026 - 12 Aug 2026
+l 36157 Infernal Hulk (2025) #8-10
+#80
+d 24 Jun 2026 - 21 Oct 2026
+l 36248 X-Men: Outback (2026) #1-5
+#81
+d 1 Jul 2026
+l 36250 Challenges of Doom: Mr. Fantastic (2026) #1
+#82
+d 1 Jul 2026 - 11 Nov 2026
+l 36186 Wade Wilson: Deadpool (2026) #6-10
+#83
+d 8 Jul 2026 - 11 Nov 2026
+l 36257 Jeff the Land Shark: Superstar (2026) #1-5
+#84
+d Jul 2026 - Dec 2026
+l 36173 Iron Man (2026) #7-12
+#85
+d Jul 2026 - Nov 2026
+l 36194 Punisher (2026) #6-10
+#86
+d Jul 2026 - Nov 2026
+l 36256 Punisher Vs. Spider-Man (2026) #1-5
+#87
+d Jul 2026 - Nov 2026
+l 36260 Gambit: Wanted (2026) #1-4
+#88
+d 22 Jul 2026 - 1 Jan 1990
+l 36185 Marc Spector: Moon Knight (2026) #6-10
+#89
+d 22 Jul 2026
+l 36262 X-Men: The Hellfire Murder (2026) #1
+#90
+d 29 Jul 2026 - 11 Nov 2026
+l 36316 Generation X-23 (2026) #6-10
+#91
+d 29 Jul 2026
+l 36293 Rocket Raccoon: Rocket Rewind (2026) #1
+#92
+d 5 Aug 2026
+l 36330 Mary Jane: Face It, Tiger (2026) #1
+#93
+d 5 Aug 2026 - 26 Aug 2026
+l 36341 Amazing Spider-Man (2025) #34-35
+#94
+d 5 Aug 2026
+l 36320 X-Men of Apocalypse Omega (2026) #1
+#95 EVENT DNX
+d 12 Aug 2026 - 18 Nov 2026
+l 36283 X-Men (2024) #35-36
+l 36419 DNX (2026) #1
+l 36286 X-Men (2024) #37
+l 36871 DNX (2026) #2
+l 36885 X-Men (2024) #38
+l 36879 Fantastic Four (2025) #17
+l 36906 DNX (2026) #3
+l 36913 X-Men (2024) #39
+l 36956 Fantastic Four (2025) #18
+l 36957 X-Men (2024) #40
+l 36970 DNX (2026) #4
+l 36987 X-Men (2024) #41
+l 0 DNX (2026) #5
+#96
+d 12 Aug 2026 - 4 Nov 2026
+l 36359 Miles Morales: Spider-Man (2026) #1-4
+#97
+d 12 Aug 2026 - 11 Nov 2026
+l 36366 X-Men United (2026) #6-9
+#98
+d Aug 2026 - Nov 2026
+l 36375 Spider-Man/Hulk: Fire and Brimstone (2026) #1-4
+#99
+d Aug 2026 - Nov 2026
+l 36387 Thor (2026) #800-803
+#100
+d Aug 2026 - Nov 2026
+l 36336 Uncanny X-Men (2024) #34-39
+#101
+d Aug 2026 - Nov 2026
+l 36396 Tomb of Apocalypse (2026) #1-4
+#102
+d Aug 2026 - Dec 2026
+l 36280 Wolverine (2024) #26-30
+#103
+d 2 Sep 2026 - 11 Nov 2026
+l 36382 Daredevil (2026) #6-9
+#104
+d 2 Sep 2026
+l 36403 Spider-Woman 50th Anniversary Special (2026) #1
+#105
+d 9 Sep 2026
+l 36412 Challenges of Doom: Spider-Man (2026) #1
+#106
+d 9 Sep 2026
+l 36413 Marvel Gold ’76 (2026) #1
+#107
+d Sep 2026
+l 0 Marvel Dimensions (2026) #1
+#108
+d Sep 2026
+l 0 Doctor Strange: Endless Nightmare (2026) #1
+#109
+d Sep 2026 - Nov 2026
+l 36398 Black Panther/Namor: Doomed (2026) #1-3
+#110
+d Sep 2026 - Nov 2026
+l 36402 Marvel Zombies: War Zone (2026) #1-3
+#111
+d Sep 2026 - Nov 2026
+l 36418 Gambit Gone (2026) #1-3
+#112
+d Sep 2026 - Nov 2026
+l 36882 Amazing Spider-Man (2025) #1000-1004
+#113
+d 14 Oct 2026 - 11 Nov 2026
+l 36909 Black Cat (2025) #15-16
+#114
+d 14 Oct 2026
+l 36900 Captain Britain 50th Anniversary Special (2026) #1
+#115
+d 14 Oct 2026
+l 36899 Doom All-On-One (2026) #1
+#116
+d 14 Oct 2026
+l 36901 Meals to Astonish: Avengers (2026) #1
+#117
+d 14 Oct 2026
+l 36902 Nova: Return of the Rings (2026) #1
+#118
+d Oct 2026 - Nov 2026
+l 36891 Midnight Fantastic Four (2026) #1-2
+#119
+d Oct 2026 - Nov 2026
+l 36890 Midnight Spider-Man (2026) #1-2
+#120
+d Oct 2026 - Nov 2026
+l 36887 Midnight X-Men (2026) #1-2
+#121
+d Oct 2026 - Nov 2026
+l 36903 Venom (2026) #1-2
+#122
+d Oct 2026 - Dec 2026
+l 36896 Wolverine: Paradise (2026) #1-2
+#123
+d Oct 2026 - Nov 2026
+l 36940 Amazing Venom (2026) #2-3
+#124
+d 21 Oct 2026
+l 36915 Amazing Spider-Man: Halloween Special (2026) #1
+#125
+d 21 Oct 2026
+l 36919 Iron Man: Racing Towards Doom (2026) #1
+#126
+d 21 Oct 2026
+l 36916 Punisher Showdowns: Black Widow (2026) #1
+#127
+d 4 Nov 2026
+l 36959 Avengers (2026) #1
+#128
+d 4 Nov 2026
+l 36961 Challenges of Doom: Doctor Strange (2026) #1
+#129
+d 4 Nov 2026
+l 36964 Friendly Neighborhood Mary Jane (2026) #1
+#130
+d 4 Nov 2026
+l 36963 Punisher Showdowns: Wolverine (2026) #1
+#131
+d 4 Nov 2026
+l 36965 Spider-Woman (2026) #1
+#132
+d 11 Nov 2026
+l 36988 Captain America (2025) #17
+#133
+d Nov 2026
+l 0 Fantastic Four (2025) #19
+#134
+d Nov 2026
+l 0 X-Men: Incursions (2027) #1
+#135
+d Nov 2026
+l 0 X-Orcists (2027) #1
+#136
+d Nov 2026
+l 0 Jean Grey (2027) #1
+#137
+d Dec 2026
+l 0 Maximum X-Men (2027) #1
+#138
+d Dec 2026
+l 0 Punisher Showdowns: Winter Soldier (2027) #1
+#139
+d Dec 2026
+l 0 Venom: P.O.V. (2027) #1

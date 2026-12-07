@@ -1,0 +1,379 @@
+#0
+d 17 Jul 2024 - 20 Nov 2024
+t Orbital Resonance
+l 36042 Phoenix (2024) #1-5
+#1
+d 24 Jul 2024 - 13 Nov 2024
+t What Comes Next Will Be Marvelous
+l 24263 NYX (2024) #1-5
+#2
+d 31 Jul 2024 - 6 Nov 2024
+t Fractures
+l 24283 X-Force (2024) #1-5
+#3
+d 14 Aug 2024 - 6 Nov 2024
+t Please Like And Share
+l 24335 X-Factor (2024) #1-4
+#4
+d 7 Aug 2024 - 13 Nov 2024
+t Red Wave
+l 24306 Uncanny X-Men (2024) #1
+l 23952 Free Comic Book Day 2024: Blood Hunt/X-Men (2024) #1
+n Note: Now read the X-Men part of this issue.
+l 36052 Uncanny X-Men (2024) #2-5
+#5
+d 10 Jul 2024 - 6 Nov 2024
+t Homecoming
+l 24199 X-Men (2024) #1-7
+#6
+d 14 Aug 2024 - 18 Dec 2024
+t Aliens, Ghosts And Alternate Earths
+l 23234 Fantastic Four (2022) #23-27
+#7
+d 14 Aug 2024 - 6 Nov 2024
+t Enter...the Spider-Versers
+l 24322 Spider-Society (2024) #1-4
+#8
+d 4 Sep 2024 - 10 Nov 2024
+t Duty Calls
+l 24408 Exceptional X-Men (2024) #1-3
+#9
+d 7 Aug 2024 - 19 Mar 2025
+t Storm
+l 23292 Avengers (2023) #17-24
+#10
+d 21 Aug 2024
+l 24360 Giant-Size Thor (2024) #1
+#11
+d 28 Aug 2024 - 12 Feb 2025
+t Blood of the Dragon
+l 24385 Deadpool Team-Up (2024) #1-5
+#12
+d 28 Aug 2024 - 20 Nov 2024
+l 24383 Phases of the Moon Knight (2024) #1-4
+#13
+d 28 Aug 2024 - 20 Nov 2024
+t Curse of Kaine
+l 24378 Chasm: Curse of Kaine (2024) #1-4
+#14
+d 11 Sep 2024 - 16 Apr 2025
+t In The Bones
+l 24447 Wolverine (2024) #1-5
+t Call Of The Adamantine
+l 24457 Wolverine (2024) #6-8
+#15
+d 11 Sep 2024 - 15 Jan 2025
+t The Serpent Scenario
+l 24462 Avengers Assemble (2024) #1-5
+#16
+d 18 Sep 2024
+l 24491 Deathlok 50th Anniversary Special (2024) #1
+#17
+d 18 Sep 2024 - 29 Jan 2025
+t The Death Of Wade Wilson
+l 23938 Deadpool (2024) #6-10
+#18
+d 18 Sep 2024 - 5 Feb 2025
+l 36076 Ghost Rider: Robbie Reyes Special (2024) #1
+t Vengeance Unchained
+l 24481 Spirits of Vengeance (2024) #1-6
+#19 CROSS Dazzler
+d 18 Sep 2024 - 2 Apr 2025
+t World Tour
+l 24470 Dazzler (2024) #1-3
+t Mojo City
+l 24270 NYX (2024) #6
+l 24478 Dazzler (2024) #4
+l 24271 NYX (2024) #7-8
+l 24992 Concert of Champions (2025) #1
+#20
+d 2 Oct 2024 - 12 Feb 2025
+t Unraveled
+l 24001 Spider-Gwen: The Ghost-Spider (2024) #6-10
+#21
+d 2 Oct 2024 - 18 Dec 2024
+t The Son of Thor
+l 23349 Immortal Thor (2023) #16-18
+#22
+d 9 Oct 2024 - 18 Dec 2024
+l 24521 Conquest 2099 (2024) #1-5
+#23
+d 9 Oct 2024 - 26 Feb 2025
+t Necessary Monsters
+l 24525 Sentinels (2024) #1-5
+#24
+d 16 Oct 2024 - 19 Feb 2025
+l 36034 X-Men: Wedding Special (2024) #1
+t Most Wanted
+l 24539 Mystique (2024) #1-5
+#25
+d 16 Oct 2024 - 5 Mar 2025
+l 24535 Crypt of Shadows (2024) #1
+t Amaranth Rising
+l 24079 Scarlet Witch (2024) #6-10
+#26
+d 23 Oct 2024 - 26 Feb 2025
+t The Stark-Roxxon War
+l 24562 Iron Man (2024) #1-5
+#27
+d 13 Nov 2024 - 26 Mar 2025
+t The 8 Deaths of Spider-Man
+l 23181 Amazing Spider-Man (2022) #61-65
+l 23189 Amazing Spider-Man (2022) #65.DEATHS
+l 23191 Amazing Spider-Man (2022) #66-68
+l 23194 Amazing Spider-Man (2022) #68.DEATHS
+l 23193 Amazing Spider-Man (2022) #69-70
+#28
+d 13 Nov 2024 - 20 Aug 2025
+t Guardian
+l 24591 Psylocke (2024) #1-5
+#29
+d 20 Nov 2024 - 19 Mar 2025
+t Webs of Wakanda
+l 23251 Miles Morales: Spider-Man (2022) #26-31
+#30
+d 27 Nov 2024 - 27 Aug 2025
+t The Gospel of Ultron
+l 24617 West Coast Avengers (2024) #1-10
+#31
+d 27 Nov 2024
+t The Change in Ourselves
+l 24320 Uncanny X-Men (2024) #6
+#32 CROSS X-Men
+d 4 Dec 2024 - 29 Jan 2025
+t Raid on Graymalkin
+l 24211 X-Men (2024) #8
+l 36053 Uncanny X-Men (2024) #7
+l 36040 X-Men (2024) #9
+l 36054 Uncanny X-Men (2024) #8
+l 24218 X-Men (2024) #10
+#33
+d 22 Jan 2025 - 19 Feb 2025
+t The Dark Artery
+l 24323 Uncanny X-Men (2024) #9-10
+#34
+d 4 Dec 2024 - 19 Feb 2025
+l 24291 X-Force (2024) #6-8
+#35
+d 4 Dec 2024
+l 24635 Deadpool/Wolverine: Weapon X-Traction (2024) #1
+#36
+d 4 Dec 2024 - 3 Sep 2025
+t Who Is All-New Venom?
+l 24641 All-New Venom (2024) #1-10
+#37
+d 11 Dec 2024 - 9 Apr 2025
+t Cosmic Ascent
+l 24249 Phoenix (2024) #6-10
+#38
+d 11 Dec 2024 - 1 Jan 2025
+l 24343 X-Factor (2024) #5-6
+#39
+d 11 Dec 2024 - 4 Jun 2025
+t One-Mutant Army
+l 24678 Laura Kinney: Wolverine (2024) #1-7
+#40
+d 11 Dec 2024 - 21 May 2025
+t Gods Drink Blood
+l 23314 Incredible Hulk (2023) #20-25
+#41
+d 11 Dec 2024 - 28 May 2025
+t Universal Destruction
+l 24692 Infinity Watch (2024) #1-5
+#42
+d 25 Dec 2024 - 15 Jan 2025
+l 24412 Exceptional X-Men (2024) #4-5
+#43
+d 1 Jan 2025 - 28 May 2025
+l 24763 Cable: Love & Chrome (2025) #1-5
+#44
+d 1 Jan 2025 - 1 Oct 2025
+l 24772 Deadpool/Wolverine (2025) #1-10
+#45
+d 1 Jan 2025 - 7 May 2025
+t Better Angels
+l 24795 Sam Wilson: Captain America (2025) #1-5
+#46
+d 8 Jan 2025 - 17 Sep 2025
+t Unleashed
+l 24807 Magik (2025) #1-10
+#47
+d 8 Jan 2025 - 28 May 2025
+t Change Is Coming
+l 24817 New Champions (2025) #1-5
+#48
+d 15 Jan 2025 - 2 Jul 2025
+l 23358 Immortal Thor (2023) #19-25
+#49
+d 2 Apr 2025 - 23 Jul 2025
+l 24136 Moon Knight: Fist of Khonshu (2024) #7-10
+#50
+d 18 Dec 2024 - 30 Apr 2025
+l 24709 TVA (2024) #1-5
+#51
+d 2 Oct 2024 - 19 Feb 2025
+l 0 Storm: Lifedream (2024) #1
+t Earth’s Mightiest Mutant
+l 36077 Storm (2024) #1-5
+#52
+d 5 Mar 2025 - 9 Jul 2025
+l 24967 Doctor Strange of Asgard (2025) #1-5
+#53 EVENT One World Under Doom
+d 22 Jan 2025 - 24 Dec 2025
+l 36002 Fantastic Four (2022) #28
+l 24906 One World Under Doom (2025) #1
+l 24348 X-Factor (2024) #7
+l 24927 Weapon X-Men (2025) #1-5
+l 24948 Red Hulk (2025) #1
+l 23237 Fantastic Four (2022) #29
+l 24577 Iron Man (2024) #6
+l 24905 One World Under Doom (2025) #2
+l 23238 Fantastic Four (2022) #30-33
+l 24934 Thunderbolts: Doomstrike (2025) #1-5
+l 25209 G.O.D.S.: One World Under Doom (2025) #1
+l 36098 Doom Academy (2025) #1-5
+l 24949 Red Hulk (2025) #2-5
+l 24982 Doom’s Division (2025) #1-4
+l 24574 Iron Man (2024) #7
+l 24993 Superior Avengers (2025) #1
+l 24907 One World Under Doom (2025) #3
+l 36004 Avengers (2023) #25-27
+l 24994 Superior Avengers (2025) #2
+l 24957 Red Hulk (2025) #6-8
+l 36125 Fantastic Four (2025) #1-3
+l 24909 One World Under Doom (2025) #4-5
+l 23301 Avengers (2023) #28
+l 24579 Iron Man (2024) #8-10
+l 25123 Runaways (2025) #1-4
+l 24998 Superior Avengers (2025) #3-6
+l 24985 Doom’s Division (2025) #5
+l 24964 Red Hulk (2025) #9
+l 24916 One World Under Doom (2025) #6
+l 25133 Runaways (2025) #5
+l 24960 Red Hulk (2025) #10
+l 24912 One World Under Doom (2025) #7-9
+l 25490 The Will of Doom (2025) #1
+#54
+d 12 Feb 2025 - 12 Mar 2025
+l 23941 Deadpool (2024) #11-12
+#55
+d 12 Feb 2025 - 26 Feb 2025
+l 24215 X-Men (2024) #11-12
+#56
+d 19 Feb 2025
+l 24420 Exceptional X-Men (2024) #6
+#57
+d 5 Mar 2025 - 2 Jul 2025
+l 24014 Spider-Gwen: The Ghost-Spider (2024) #11-15
+#58
+d 5 Mar 2025 - 25 Jun 2025
+l 23582 Spider-Boy (2023) #17-20
+#59 CROSS X-Manhunt
+d 5 Mar 2025 - 26 Mar 2025
+l 24326 Uncanny X-Men (2024) #11
+l 24275 NYX (2024) #9
+l 24510 Storm (2024) #6
+l 24219 X-Men (2024) #13
+l 24352 X-Factor (2024) #8
+l 24296 X-Force (2024) #9
+l 24423 Exceptional X-Men (2024) #7
+l 24979 X-Manhunt Omega (2025) #1
+#60
+d 26 Mar 2025 - 25 Jun 2025
+l 24330 Uncanny X-Men (2024) #12-16
+#61
+d 2 Apr 2025 - 25 Jun 2025
+l 24983 Pooluminati (2025) #1
+l 23949 Deadpool (2024) #13-15
+#62
+d 2 Apr 2025 - 13 Aug 2025
+l 23258 Miles Morales: Spider-Man (2022) #32-36
+#63
+d 2 Apr 2025 - 18 Jun 2025
+l 24221 X-Men (2024) #14-18
+#64
+d 9 Apr 2025 - 4 Jun 2025
+l 24515 Storm (2024) #7-9
+#65
+d 9 Apr 2025 - 24 Sep 2025
+l 23412 Daredevil (2023) #20-25
+#66
+d 16 Apr 2025 - 14 May 2025
+l 36056 X-Factor (2024) #9-10
+#67
+d 16 Apr 2025 - 11 Jun 2025
+l 36067 Exceptional X-Men (2024) #8-10
+#68
+d 2 Apr 2025 - 20 Aug 2025
+t Nightmares of the Past
+l 24591 Psylocke (2024) #6-10
+#69
+d 23 Apr 2025
+l 24297 X-Force (2024) #10
+#70
+d 30 Apr 2025
+l 24276 NYX (2024) #10
+#71
+d 14 May 2025 - 17 Sep 2025
+t Astral Bond
+l 24262 Phoenix (2024) #11-15
+#72
+d 14 May 2025 - 3 Sep 2025
+l 24463 Wolverine (2024) #9-13
+#73
+d 21 May 2025 - 24 Sep 2025
+l 25068 Vision and the Scarlet Witch (2025) #1-5
+#74
+d 25 Jun 2025 - 15 Oct 2025
+l 23321 Incredible Hulk (2023) #26-30
+#75
+d 2 Jul 2025 - 10 Sep 2025
+l 25171 Wolverines & Deadpools (2025) #1-3
+#76
+d 2 Jul 2025 - 24 Sep 2025
+l 24230 X-Men (2024) #19-22
+#77
+d 2 Jul 2025 - 19 Nov 2025
+l 25161 Captain America (2025) #1-5
+#78
+d 9 Jul 2025 - 23 Jul 2025
+l 24340 Uncanny X-Men (2024) #17-18
+#79
+d 9 Jul 2025 - 3 Sep 2025
+l 24687 Laura Kinney: Wolverine (2024) #8-10
+#80
+d 11 Jun 2025 - 13 Aug 2025
+l 24826 New Champions (2025) #6-8
+#81
+d 16 Jul 2025 - 10 Sep 2025
+l 24426 Exceptional X-Men (2024) #11-12
+l 24431 Exceptional X-Men (2024) #13
+#82
+d 23 Jul 2025 - 24 Sep 2025
+l 24517 Storm (2024) #10-12
+#83
+d 30 Jul 2025
+l 25212 Savage Wolverine (2025) #1
+#84
+d 6 Aug 2025 - 17 Dec 2025
+l 24145 Moon Knight: Fist of Khonshu (2024) #11-15
+#85
+d 6 Aug 2025 - 17 Sep 2025
+l 24345 Uncanny X-Men (2024) #19-21
+#86
+d 27 Aug 2025
+l 25256 Doomed 2099 (2025) #1
+#87
+d 27 Aug 2025 - 4 Mar 2026
+l 23302 Avengers (2023) #29-30
+t The Grail
+l 23307 Avengers (2023) #31-36
+#88
+d 3 Sep 2025
+l 25285 Doctor Strange (2025) #450
+#89
+d 1 Oct 2025 - 4 Feb 2026
+l 25309 Spirits of Violence (2025) #1-5
+#90
+d 22 Oct 2025
+l 25185 Fantastic Four (2025) #4

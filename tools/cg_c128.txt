@@ -1,0 +1,414 @@
+#0 EVENT Ultimate Universe
+d 21 Jun 2023 - Sep 2026
+l 35256 Ultimate Invasion (2023) #1-4
+l 23552 Ultimate Universe (2023) #1
+l 23719 Ultimate Spider-Man (2024) #1
+l 23789 Ultimate Black Panther (2024) #1
+l 23722 Ultimate Spider-Man (2024) #2
+l 23860 Ultimate X-Men (2024) #1
+l 23790 Ultimate Black Panther (2024) #2
+l 36023 Ultimate Spider-Man (2024) #3
+l 23861 Ultimate X-Men (2024) #2
+l 23794 Ultimate Black Panther (2024) #3
+l 23724 Ultimate Spider-Man (2024) #4
+l 23954 Free Comic Book Day: 2024: Ultimate Universe/Spider-Man (2024) #1
+l 23862 Ultimate X-Men (2024) #3
+l 23795 Ultimate Black Panther (2024) #4
+l 23728 Ultimate Spider-Man (2024) #5
+l 24020 Ultimates (2024) #1
+l 23867 Ultimate X-Men (2024) #4
+l 23730 Ultimate Spider-Man (2024) #6
+l 23793 Ultimate Black Panther (2024) #5
+l 24025 Ultimates (2024) #2
+l 23868 Ultimate X-Men (2024) #5
+l 23799 Ultimate Black Panther (2024) #6
+l 23731 Ultimate Spider-Man (2024) #7
+l 23798 Ultimate Black Panther (2024) #7
+l 24022 Ultimates (2024) #3
+l 23732 Ultimate Spider-Man (2024) #8
+l 36027 Ultimate X-Men (2024) #6
+l 24026 Ultimates (2024) #4
+l 23800 Ultimate Black Panther (2024) #8
+l 23872 Ultimate X-Men (2024) #7
+l 23729 Ultimate Spider-Man (2024) #9
+l 23804 Ultimate Black Panther (2024) #9
+l 24029 Ultimates (2024) #5
+l 23737 Ultimate Spider-Man (2024) #10
+l 23870 Ultimate X-Men (2024) #8
+l 24032 Ultimates (2024) #6
+l 23876 Ultimate X-Men (2024) #9
+l 23733 Ultimate Spider-Man (2024) #11
+l 23808 Ultimate Black Panther (2024) #10
+l 36274 Ultimates (2024) #7
+l 24698 Ultimate Universe: One Year In (2024) #1
+l 23878 Ultimate X-Men (2024) #10
+l 23734 Ultimate Spider-Man (2024) #12
+l 23805 Ultimate Black Panther (2024) #11
+l 24028 Ultimates (2024) #8
+l 23806 Ultimate Black Panther (2024) #12
+l 24827 Ultimate Wolverine (2025) #1
+l 23736 Ultimate Spider-Man (2024) #13
+l 23875 Ultimate X-Men (2024) #11
+l 24035 Ultimates (2024) #9
+l 23816 Ultimate Black Panther (2024) #13
+l 24829 Ultimate Wolverine (2025) #2
+l 23744 Ultimate Spider-Man (2024) #14
+l 23881 Ultimate X-Men (2024) #12
+l 24039 Ultimates (2024) #10
+l 23812 Ultimate Black Panther (2024) #14
+l 23883 Ultimate X-Men (2024) #13
+l 23742 Ultimate Spider-Man (2024) #15
+l 24831 Ultimate Wolverine (2025) #3
+l 23882 Ultimate X-Men (2024) #14
+l 24037 Ultimates (2024) #11
+l 24832 Ultimate Wolverine (2025) #4
+l 23815 Ultimate Black Panther (2024) #15
+l 23745 Ultimate Spider-Man (2024) #16
+l 25026 Free Comic Book Day 2025: Amazing Spider-Man/Ultimate Universe (2025) #1
+l 24836 Ultimate Wolverine (2025) #5
+l 23884 Ultimate X-Men (2024) #15
+l 23822 Ultimate Black Panther (2024) #16
+l 24034 Ultimates (2024) #12
+l 23746 Ultimate Spider-Man (2024) #17
+l 25102 Ultimate Spider-Man: Incursion (2025) #1
+l 24842 Ultimate Wolverine (2025) #6
+l 23818 Ultimate Black Panther (2024) #17
+l 23885 Ultimate X-Men (2024) #16
+l 24043 Ultimates (2024) #13
+l 23739 Ultimate Spider-Man (2024) #18
+l 24837 Ultimate Wolverine (2025) #7
+l 36116 Ultimate Spider-Man: Incursion (2025) #2
+l 23819 Ultimate Black Panther (2024) #18
+l 23886 Ultimate X-Men (2024) #17
+l 23748 Ultimate Spider-Man (2024) #19
+l 24045 Ultimates (2024) #14
+l 24840 Ultimate Wolverine (2025) #8
+l 36028 Ultimate X-Men (2024) #18
+l 25108 Ultimate Spider-Man: Incursion (2025) #3
+l 24044 Ultimates (2024) #15
+l 23825 Ultimate Black Panther (2024) #19
+l 23749 Ultimate Spider-Man (2024) #20
+l 23891 Ultimate X-Men (2024) #19
+l 25104 Ultimate Spider-Man: Incursion (2025) #4
+l 24843 Ultimate Wolverine (2025) #9
+l 23828 Ultimate Black Panther (2024) #20
+l 24050 Ultimates (2024) #16
+l 36141 Ultimate Hawkeye (2025) #1
+l 23750 Ultimate Spider-Man (2024) #21
+l 24845 Ultimate Wolverine (2025) #10
+l 23892 Ultimate X-Men (2024) #20
+l 23827 Ultimate Black Panther (2024) #21
+l 23755 Ultimate Spider-Man (2024) #22
+l 25112 Ultimate Spider-Man: Incursion (2025) #5
+l 23265 Miles Morales: Spider-Man (2022) #37-41
+l 24048 Ultimates (2024) #17
+l 23890 Ultimate X-Men (2024) #21
+l 23833 Ultimate Black Panther (2024) #22
+l 24848 Ultimate Wolverine (2025) #11
+l 24052 Ultimates (2024) #18
+l 23897 Ultimate X-Men (2024) #22
+l 25462 Ultimate Universe: Two Years In (2025) #1
+l 23834 Ultimate Black Panther (2024) #23
+l 23756 Ultimate Spider-Man (2024) #23
+l 24850 Ultimate Wolverine (2025) #12
+l 36163 Ultimate Endgame (2025) #1
+l 24056 Ultimates (2024) #19
+l 24851 Ultimate Wolverine (2025) #13
+l 23895 Ultimate X-Men (2024) #23
+l 24057 Ultimates (2024) #20
+l 23832 Ultimate Black Panther (2024) #24
+l 23270 Miles Morales: Spider-Man (2022) #42
+l 25498 Ultimate Endgame (2025) #2
+l 24854 Ultimate Wolverine (2025) #14
+l 23899 Ultimate X-Men (2024) #24
+l 23763 Ultimate Spider-Man (2024) #24
+l 24059 Ultimates (2024) #21
+l 24855 Ultimate Wolverine (2025) #15
+l 24064 Ultimates (2024) #22
+l 25500 Ultimate Endgame (2025) #3
+l 36092 Ultimate Wolverine (2025) #16
+l 24065 Ultimates (2024) #23
+l 25505 Ultimate Endgame (2025) #4
+l 36037 Ultimates (2024) #24
+l 36165 Ultimate Endgame (2025) #5
+l 36247 Ultimate Universe: Finale (2026) #1
+l 25698 Ultimate Impact: Reborn (2026) #1-5
+#1
+d 21 Aug 2024 - 26 Mar 2025
+l 24363 Wolverine: Revenge (2024) #1-5
+#2
+d 18 Dec 2024 - 2 Apr 2025
+l 24711 Hellverine (2024) #1-5
+#3
+d 25 Dec 2024 - 30 Apr 2025
+l 24746 Hellhunters (2024) #1-5
+#4
+d 5 Feb 2025 - 18 Jun 2025
+l 36096 Power Man: Timeless (2025) #1-4
+#5
+d 12 Feb 2025 - 11 Jun 2025
+l 24915 Eddie Brock: Carnage (2025) #1-5
+#6
+d 26 Feb 2025
+l 24947 Captain America & Volstagg (2025) #1
+#7
+d 26 Feb 2025
+l 24950 Women of Marvel: She-Devils (2025) #1
+#8
+d 2 Apr 2025 - 6 Aug 2025
+l 35572 Daredevil: Cold Day in Hell (2025) #1-3
+#9
+d 2 Apr 2025 - 6 Aug 2025
+l 24987 Deadpool Kills the Marvel Universe One Last Time (2025) #1-5
+#10
+d 2 Apr 2025
+l 24991 Ironheart: Bad Chemistry (2025) #1
+#11
+d 9 Apr 2025 - 18 Jun 2025
+l 36103 Amazing Spider-Man (2025) #1-6
+#12
+d 30 Apr 2025 - 27 Aug 2025
+l 25020 Wolverine and Kitty Pryde (2025) #1-5
+#13
+d 3 May 2025
+l 25035 Free Comic Book Day 2025 (Fantastic Four/Giant-Size X-Men) #1
+#14
+d 3 May 2025
+l 25037 Free Comic Book Day 2025 (Ironheart/Marvel’s Voices) (2025) #1
+#15
+d 3 May 2025
+l 25033 Free Comic Book Day 2025: Iron Man & His Awesome Friends/Spider-Man & His Amazing Friends (2025) #1
+#16
+d 7 May 2025 - 27 Aug 2025
+l 36113 Fantastic Four Fanfare (2025) #1-4
+#17
+d 14 May 2025 - 3 Sep 2025
+l 25056 Gwenpool (2025) #1-5
+#18
+d 14 May 2025
+l 36114 Spider-Verse vs. Venomverse (2025) #1
+#19
+d 14 May 2025 - 10 Sep 2025
+l 24723 Hellverine (2024) #6-10
+#20
+d 21 May 2025 - 24 Sep 2025
+l 25075 Spider-Man & Wolverine (2025) #1-5
+#21
+d 21 May 2025 - 24 Sep 2025
+l 25070 The Thing (2025) #1-5
+#22
+d 21 May 2025
+l 25067 Hulk & Doctor Strange (2025) #1
+#23
+d 28 May 2025
+l 25096 Giant-Size X-Men (2025) #1
+#24 EVENT Imperial War
+d 4 Jun 2025 - 29 Oct 2025
+l 25094 Imperial (2025) #1-3
+l 25260 Imperial War: Black Panther (2025) #1
+l 25261 Imperial War: Planet She-Hulk (2025) #1
+l 25283 Imperial War: Exiles (2025) #1
+l 25288 Imperial War: Nova Centurion (2025) #1
+l 25016 Amazing Spider-Man (2025) #13
+l 25334 Imperial War: Imperial Guardians (2025) #1
+l 25098 Imperial (2025) #4
+#25
+d 4 Jun 2025
+l 25101 Ghost Rider vs. Galactus (2025) #1
+#26
+d 4 Jun 2025 - 2 Sep 2026
+l 30659 Marvel Knights: The World to Come (2025) #1-6
+#27
+d 11 Jun 2025
+l 36121 Giant-Size Amazing Spider-Man (2025) #1
+#28
+d 11 Jun 2025 - 10 Dec 2025
+l 25122 New Avengers (2025) #1-7
+#29
+d 11 Jun 2025 - 12 Nov 2025
+l 25131 Spider-Girl (2025) #1-6
+#30
+d 11 Jun 2025 - 29 Oct 2025
+l 25110 Death of the Silver Surfer (2025) #1-5
+#31
+d 11 Jun 2025
+l 25114 Giant-Size Dark Phoenix Saga (2025) #1
+#32
+d 11 Jun 2025
+l 36120 Marvel United: A Pride Special (2025) #1
+#33
+d 18 Jun 2025 - 29 Oct 2025
+l 25149 Emma Frost: The White Queen (2025) #1-5
+#34
+d 18 Jun 2025 - 22 Oct 2025
+l 25153 Jeff the Land Shark (2025) #1-5
+#35
+d 18 Jun 2025
+l 25144 Bring on the Bad Guys: Doom (2025) #1
+#36
+d 18 Jun 2025 - 10 Sep 2025
+l 25060 Spider-Verse vs. Venomverse (2025) #2-5
+#37
+d 25 Jun 2025
+l 25159 Giant-Size Age of Apocalypse (2025) #1
+#38
+d 2 Jul 2025 - 17 Sep 2025
+l 25002 Amazing Spider-Man (2025) #7-12
+#39
+d 2 Jul 2025
+l 25166 Bring on the Bad Guys: Green Goblin (2025) #1
+#40
+d 2 Jul 2025
+l 25162 X-Men: Hellfire Vigil (2025) #1
+#41 EVENT Age of Revelation
+d 16 Jul 2025 - Feb 2026
+l 25198 X-Men: Age of Revelation (2025) #0
+l 25308 X-Men: Age of Revelation Overture (2025) #1
+l 25348 Amazing X-Men (2025) #1-2
+l 25351 World of Revelation (2025) #1
+l 25369 Iron & Frost (2025) #1-3
+l 25342 Longshots (2025) #1-3
+l 25339 Binary (2025) #1-3
+l 25381 Radioactive Spider-Man (2025) #1-3
+l 25399 Cloak or Dagger (2025) #1-3
+l 25364 Unbreakable X-Men (2025) #1-3
+l 25357 Rogue Storm (2025) #1-3
+l 25388 X-Men: Book of Revelation (2025) #1
+l 25361 Sinister’s Six (2025) #1-3
+l 25389 X-Men: Book of Revelation (2025) #2
+l 25341 Laura Kinney: Sabretooth (2025) #1-3
+l 25403 X-Vengers (2025) #1-3
+l 25396 Undeadpool (2025) #1-3
+l 25406 Expatriate X-Men (2025) #1-3
+l 36147 Omega Kids (2025) #1-3
+l 25352 Amazing X-Men (2025) #3
+l 25402 X-Men: Book of Revelation (2025) #3
+l 25386 The Last Wolverine (2025) #1-3
+l 25499 X-Men: Age of Revelation Finale (2026) #1
+l 24235 X-Men (2024) #23-25
+#42
+d 16 Jul 2025
+l 25194 Giant-Size House of M (2025) #1
+#43
+d 16 Jul 2025
+l 25199 Bring on the Bad Guys: Abomination (2025) #1
+#44
+d 16 Jul 2025 - 12 Nov 2025
+l 24921 Eddie Brock: Carnage (2025) #6-10
+#45
+d 30 Jul 2025
+l 25232 Giant-Size X-Men (2025) #2
+#46
+d 30 Jul 2025
+l 25207 Bring on the Bad Guys: Loki (2025) #1
+#47
+d 30 Jul 2025
+l 25210 Spider-Man vs. The Sinister Sixteen (2025) #1
+#48
+d 30 Jul 2025
+l 36131 Werewolf by Night: Blood Moon Rise (2025) #1
+#49
+d 6 Aug 2025 - 26 Nov 2025
+l 25240 Black Cat (2025) #1-4
+#50
+d 13 Aug 2025
+l 25230 Bring on the Bad Guys: Red Skull (2025) #1
+#51
+d 20 Aug 2025 - 10 Dec 2025
+l 25246 All-New Spider-Gwen: The Ghost-Spider (2025) #1-5
+#52
+d 20 Aug 2025
+l 25239 Marvel All-On-One (2025) #1
+#53
+d 20 Aug 2025 - 26 Nov 2025
+l 35578 Venom: Black, White & Blood (2025) #1-4
+#54
+d 27 Aug 2025 - 26 Nov 2025
+l 25257 The Mortal Thor (2025) #1-4
+#55
+d 27 Aug 2025
+l 25253 Bring on the Bad Guys: Dormammu (2025) #1
+#56
+d 27 Aug 2025
+l 25259 Bring on the Bad Guys: Mephisto (2025) #1
+#57
+d 3 Sep 2025
+l 25281 X-Men of Apocalypse Alpha (2025) #1
+#58
+d 10 Sep 2025 - 22 Oct 2025
+l 25280 The Undead Iron Fist (2025) #1-2
+#59
+d 24 Sep 2025 - 26 Nov 2025
+l 25299 Battleworld (2025) #1-3
+#60
+d 1 Oct 2025 - 10 Dec 2025
+l 25013 Amazing Spider-Man (2025) #14-17
+#61
+d 1 Oct 2025 - 3 Dec 2025
+l 25322 Venom (2025) #250-252
+#62
+d 1 Oct 2025 - 11 Feb 2026
+l 25310 Spider-Man Noir (2025) #1-5
+#63
+d 1 Oct 2025
+l 25321 White Tiger: Reborn (2025) #1
+#64
+d 8 Oct 2025 - 11 Feb 2026
+l 25325 Amazing Spider-Man: Torn (2025) #1-5
+#65
+d 8 Oct 2025 - 25 Mar 2026
+l 30663 Marvel Knights: Punisher (2025) #1-4
+#66
+d 8 Oct 2025 - 7 Jan 2026
+l 25330 Marvel: Black, White & Blood and Guts (2025) #1-4
+#67
+d 8 Oct 2025
+l 25353 Return to Planet Hulk (2025) #1
+#68
+d 8 Oct 2025 - 25 Feb 2026
+l 25089 Spider-Man & Wolverine (2025) #6-10
+#69
+d 8 Oct 2025 - 28 Jan 2026
+l 25332 Strange Tales (2025) #1-4
+#70
+d 5 Nov 2025
+l 25413 Planet She-Hulk (2025) #1
+#71
+d 5 Nov 2025
+l 25427 Echo: Seeker of Truth (2025) #1
+#72
+d 12 Nov 2025 - 11 Mar 2026
+l 25428 1776 (2025) #1-5
+#73
+d 12 Nov 2025 - 6 May 2026
+l 25184 Fantastic Four (2025) #5-10
+#74
+d 19 Nov 2025
+l 25442 X-Men of Apocalypse (2025) #1
+#75
+d 19 Nov 2025 - 1 Apr 2026
+l 25436 Nova: Centurion (2025) #1-6
+#76
+d 19 Nov 2025
+l 25445 Spider-Man: Holiday Spectacular (2025) #1
+#77
+d 26 Nov 2025 - 10 Dec 2025
+l 25444 Infernal Hulk (2025) #1-2
+#78
+d 26 Nov 2025 - 4 Mar 2026
+l 25454 Daredevil/Punisher: The Devil’s Trigger (2025) #1-5
+#79
+d 26 Nov 2025 - 31 Dec 2025
+l 25291 The Undead Iron Fist (2025) #3-4
+#80
+d 3 Dec 2025
+l 25456 Doctor Strange (2025) #1
+#81
+d 3 Dec 2025 - 22 Apr 2026
+l 25468 Hulk: Smash Everything (2025) #1-5
+#82
+d 3 Dec 2025
+l 25141 Spider-Girl (2025) #7
+#83
+d 3 Dec 2025 - 29 Apr 2026
+l 25466 Wiccan: Witches’ Road (2025) #1-5

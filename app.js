@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.9.0';
+const APP_VERSION = '3.10.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -49,8 +49,8 @@ const chList = c => (isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era
    Star Wars (added Nov. 29, 2026) is its own universe: its own chapters, galactic timeline and stats,
    in Comic Book Reading Orders order. The daily goal, streak and calendar count both.
    Star Wars has two eras of its own: Canon (Marvel, 2015 on) and Legends (Dark Horse, 1991-2014, added Nov. 29, 2026).
-   Marvel's third tab, Ultimate (added Nov. 29, 2026), is the 2023 Ultimate Universe in Comic Book Herald's issue-by-issue order.
-   It's its own universe on Earth-6160, so it gets its own timeline, but it shares Marvel's plan and stats.
+   Marvel's Ultimate tab (Nov. 29, 2026) was retired Dec. 7, 2026: the guide's Chapter 28, New Ultimate, now carries that run.
+   Its code paths stay so the tab could come back, but no chapter has era 'ult'.
    DC (added Dec. 6, 2026) is a third universe from the Continuity Guide's DC pages, with two eras: New 52 and Rebirth
    (the Rebirth guide's Prologue sits at the front of Rebirth). The Absolute Universe, DC's third era, follows the r/AbsoluteUniverse
    reading guide instead (Kyle's pick, Dec. 6, 2026), since the Continuity Guide's Absolute page isn't finished.
@@ -58,7 +58,7 @@ const chList = c => (isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era
    and Wrapped all count one universe at a time. Only the reading streak, and the daily goal it rides on, count every universe. */
 const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['ult', 'Ultimate'], ['n52', 'New 52'], ['reb', 'Rebirth'], ['abs', 'Absolute'], ['sw', 'Canon'], ['swl', 'Legends']];
 const UNIS = [['marvel', 'Marvel'], ['dc', 'DC'], ['sw', 'Star Wars']];
-let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'ult', 'n52', 'reb', 'abs', 'sw', 'swl'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
+let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'n52', 'reb', 'abs', 'sw', 'swl'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
 const eraOf = c => isDC(c) ? c.era : isUlt(c) ? 'ult' : isLeg(c) ? 'swl' : isSW(c) ? 'sw' : isPre(c) ? 'pre' : 'modern';
 const eraCh = (e = era) => chapters.filter(c => eraOf(c) === e);
 const uniOfEra = e => e === 'sw' || e === 'swl' ? 'sw' : e === 'n52' || e === 'reb' || e === 'abs' ? 'dc' : 'marvel';
@@ -1114,10 +1114,10 @@ function chapterCelebration(sid) {
 /* ================= timeline ================= */
 /* Publishing time. Marvel runs 1961 to 2025 with a lane for each era; DC (New 52 and Rebirth) runs 2011 to 2021. */
 const TLS = {
-  marvel: { t0: 1961, t1: 2025, title: 'Marvel time', lanes: [['pre', 'Pre-Modern'], ['modern', 'Modern']], ticks: [1960, 1970, 1980, 1990, 2000, 2010, 2020] },
+  marvel: { t0: 1961, t1: 2027, title: 'Marvel time', lanes: [['pre', 'Pre-Modern'], ['modern', 'Modern']], ticks: [1960, 1970, 1980, 1990, 2000, 2010, 2020] },
   dc: { t0: 2011, t1: 2021, title: 'DC time', lanes: [['n52', 'New 52'], ['reb', 'Rebirth']], ticks: [2011, 2013, 2015, 2017, 2019] }
 };
-let TL0 = 1961, TL1 = 2025;
+let TL0 = 1961, TL1 = 2027;
 const tlx = y => Math.max(0, Math.min(100, (y - TL0) / (TL1 - TL0) * 100));
 function chYears(c) { const m = String(c.years).match(/(\d{4})s?\D+(\d{4})s?/); if (!m) { const y = /\d{4}/.exec(String(c.years)); return y ? [+y[0], +y[0] + 1] : [TL0, TL0 + 1]; } let a = +m[1], b = +m[2]; if (c.num === 0 && !isPre(c)) { a = 1961; b = 2001; } return [a, b + 1]; }
 function dateYear(s) { const m = /(\d{1,2})?\s*([A-Za-z]{3})[a-z]*\.?\s+(\d{4})/.exec(s || ''); if (!m) return null; const mo = MON.indexOf(m[2].slice(0, 1).toUpperCase() + m[2].slice(1, 3).toLowerCase()); return +m[3] + (mo < 0 ? 0 : mo / 12); }
