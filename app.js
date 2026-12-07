@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.1.0';
+const APP_VERSION = '4.1.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -628,7 +628,7 @@ function home() {
     if (nxt.length) qh = `<div class="sec"><h2>Next in the pile</h2><button data-act="nav" data-h="ch-${cur.id}/${nx[1]}">Chapter</button></div><div class="rail pile">${nxt.map((r, k) => {
       const g = arcOfIssue(cur.id, r[1]), si = splitIssue(r[2]), h = charHue(r[5]) || cur.colors[1];
       return `<div class="pc2"><button class="pcv cover" style="${coverStyle(cur)};--h:${h};--px:${(k * 37) % 100}%" data-act="nav" data-h="ch-${cur.id}/${r[1]}" aria-label="${esc(r[2])}">${coverArt(cur)}<i class="tint"></i><b class="pser">${esc(si.series)}</b><b class="pnum${numCls(si.num)}">${esc(si.num.replace('#', ''))}</b><i class="gl"></i></button>
-        <span class="pt"><span>${esc(si.series)} ${esc(si.num)}</span><small>${esc(g && g.a && g.a[2] ? g.a[2] : si.year ? si.year + ' series' : '')}</small></span><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
+        <span class="pilet"><span>${esc(si.series)} ${esc(si.num)}</span><small>${esc(g && g.a && g.a[2] ? g.a[2] : si.year ? si.year + ' series' : '')}</small></span><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
     }).join('')}</div>`;
   }
   // this week, Monday to Sunday, in this universe
