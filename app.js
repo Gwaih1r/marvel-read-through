@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.0.0';
+const APP_VERSION = '4.0.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -668,17 +668,29 @@ function spines(days) {
   const show = out.slice(-48);
   return `<span class="spn" role="img" aria-label="${plural(out.length, 'issue')} read this week">${show.map(x => `<i style="background:${x[1]};height:${58 + x[2]}%"></i>`).join('')}</span>`;
 }
-/* The chapters fanned out like a longbox, the one you're reading pulled up. */
+/* The chapters fanned out like a longbox: a strip you swipe through, the card in the middle pulled up and flat,
+   the rest tilted away like covers you're flipping past. lbFan() sets the tilt from each card's distance to the center. */
 function longbox(cur) {
-  const L = eraCh(), i = Math.max(0, L.indexOf(cur)), pick = [-2, -1, 1, 2].map(d => L[i + d]);
-  const card = (c, cls) => c ? `<button class="lbc cover ${cls}" style="${coverStyle(c)}" data-act="nav" data-h="ch-${c.id}" aria-label="${esc(chLabel(c))}">${coverArt(c)}</button>` : '';
-  const r = readCount(cur.id), p = r / cur.total * 100, guide = guideTotal(), et = eraRead();
-  return `<div class="sec"><h2>Your longbox</h2><button data-act="nav" data-h="chapters">All ${eraCh().length}</button></div>
-  <div class="lbox">${card(pick[0], 'l2')}${card(pick[1], 'l1')}${card(pick[3], 'r2')}${card(pick[2], 'r1')}
-    <button class="lbc cover cur" style="${coverStyle(cur)}" data-act="nav" data-h="ch-${cur.id}" aria-label="${esc(chLabel(cur))}, ${fmt(r)} of ${fmt(cur.total)} read">${coverArt(cur)}<i class="gl"></i><span class="glass lbt"><span>${esc(chAbbr(cur))}</span><span>${p >= 99.95 || p === 0 ? Math.round(p) : p.toFixed(0)}%</span></span></button>
-    <i class="lglow" style="--c:${cur.colors[1]}"></i>
+  const L = eraCh(), guide = guideTotal(), et = eraRead();
+  return `<div class="sec"><h2>Your longbox</h2><button data-act="nav" data-h="chapters">All ${L.length}</button></div>
+  <div class="lbox"><i class="lglow" style="--c:${cur.colors[1]}"></i><div class="lbs" id="lbs">${L.map(c => { const r = readCount(c.id), p = r / c.total * 100;
+    return `<button class="lbc cover${c === cur ? ' cur' : ''}" style="${coverStyle(c)}" data-act="nav" data-h="ch-${c.id}" aria-label="${esc(chLabel(c))}, ${fmt(r)} of ${fmt(c.total)} read">${coverArt(c)}<i class="gl"></i><span class="glass lbt"><span>${esc(chAbbr(c))}</span><span>${p >= 99.95 ? 'Done' : p === 0 ? '0%' : p.toFixed(0) + '%'}</span></span></button>`; }).join('')}</div>
     <button class="glass lbf" data-act="nav" data-h="stats"><span>${esc(era === 'sw' && !eraCh('swl').length ? 'Star Wars' : era === 'reb' && !eraCh('n52').length ? 'DC Rebirth' : ERA_TITLE[era])}</span><small>${fmt(et)} of ${fmt(guide)} · ${(et / guide * 100).toFixed(1)}%</small></button></div>`;
 }
+let lbRaf = 0;
+function lbFan() {
+  lbRaf = 0; const s = $('lbs'); if (!s) return;
+  const mid = s.getBoundingClientRect().left + s.clientWidth / 2;
+  for (const el of s.children) {
+    const b = el.getBoundingClientRect(), d = Math.max(-3, Math.min(3, (b.left + b.width / 2 - mid) / (b.width * .62))), a = Math.abs(d);
+    el.style.transform = `translateY(${-Math.max(0, 1 - a) * 18}px) rotateY(${Math.max(-48, Math.min(48, -d * 40))}deg) scale(${1 - Math.min(a, 2.5) * .07})`;
+    el.style.zIndex = String(100 - Math.round(a * 10)); el.style.opacity = String(Math.max(.45, 1 - a * .17));
+    el.classList.toggle('mid', a < .5);
+    if (a < .5) { const g = s.parentNode.querySelector('.lglow'); if (g) g.style.setProperty('--c', el.style.getPropertyValue('--c2')); }
+  }
+}
+document.addEventListener('scroll', e => { if (e.target && e.target.id === 'lbs' && !lbRaf) lbRaf = requestAnimationFrame(lbFan); }, { capture: true, passive: true });
+function lbCenter(smooth) { const s = $('lbs'), c = s && s.querySelector('.cur'); if (!c) return; s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'instant' }); lbFan(); }
 /* Letterboxd-style diary: the arcs you finished most recently, newest first, with your rating. */
 function diary() {
   const out = [];
@@ -1425,10 +1437,11 @@ function render(fresh) {
   navHost.innerHTML = navBar();
   if (!synced) { app.innerHTML = skHome(); return; }
   const y = window.scrollY, foc = document.activeElement && document.activeElement.id;
-  const em = $('em')?.value, pw = $('pw')?.value, rx = $('rail')?.scrollLeft;
+  const em = $('em')?.value, pw = $('pw')?.value, rx = $('rail')?.scrollLeft, lx = $('lbs')?.scrollLeft;
   app.innerHTML = view === 'home' ? home() : view === 'chapters' ? chaptersView() : view === 'stats' ? statsView() : view === 'search' ? searchView() : view === 'settings' ? settingsView() : chapterView(view, focus);
   if (em !== undefined && $('em')) { $('em').value = em; $('pw').value = pw || ''; }
   if (rx !== undefined && $('rail')) $('rail').scrollLeft = rx;
+  if ($('lbs')) { if (lx !== undefined && !fresh) { $('lbs').scrollLeft = lx; lbFan(); } else lbCenter(); }
   if (foc && $(foc) && foc !== 'q') $(foc).focus();
   ambient(); popKey = ''; const hadFlash = flashN;
   if (typeof view === 'number' && cat[view]) flashN = null;
