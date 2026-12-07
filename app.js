@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '3.11.0';
+const APP_VERSION = '4.0.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -154,7 +154,7 @@ function applyEraVis() {
   chapters = h ? allCh.filter(c => !isPre(c)) : allCh.slice();
   if (h && era === 'pre') era = 'modern';
   searchIdx = null; allLoaded = chapters.every(c => cat[c.id]);
-  if (!allLoaded && (view === 'stats' || view === 'search')) loadAll().then(() => render());
+  if (!allLoaded && (view === 'stats' || view === 'search' || view === 'home')) loadAll().then(() => render());
 }
 const visTwins = () => preHidden() ? 0 : twinPairs; // twin pairs are only counted twice when both eras show
 const visEvents = u => meta.events.filter(e => Object.keys(e.issues).some(sid => chapters.some(c => c.id === +sid && (!u || uniOf(c) === u))));
@@ -609,45 +609,95 @@ function home() {
   else {
     const g = arcOfIssue(cur.id, nx[1]), list = g ? g.iss : [nx], pos = list.findIndex(r => r[1] === nx[1]);
     const rdc = list.filter(r => isRead(cur.id, r[1])).length, si = splitIssue(nx[2]);
-    const arcN = g && g.a && g.a[2] ? g.a[2] : '', by = [si.year ? si.year + ' series' : '', writerNames(nx[6])[0]].filter(Boolean).join(', ');
+    const arcN = g && g.a && g.a[2] ? g.a[2] : '', by = writerNames(nx[6])[0] || '';
     const u = issueUrl(cur.id, nx);
     hero = `<section class="hero cover" style="${coverStyle(cur)}">${coverArt(cur)}
       <div class="htop"><span class="pill solid"><i></i>Up next</span><button class="pill glass" data-act="nav" data-h="ch-${cur.id}/${nx[1]}">${esc(cur.name)}, ${cpct}%</button></div>
       <div class="hpanel glass">
-        <div class="hrow"><div class="htitle"><h1>${esc(si.series)}</h1>${arcN || by ? `<p>${esc(arcN)}${arcN && by ? '<br>' : ''}${esc(by)}</p>` : ''}</div>${si.num ? `<div class="hnum${numCls(si.num)}">${esc(si.num)}</div>` : ''}</div>
+        <div class="hrow"><div class="htitle">${arcN || by ? `<p>${esc([arcN, by].filter(Boolean).join(' · '))}</p>` : ''}<h1>${esc(si.series)}${si.year ? ` <span class="hy">${esc(si.year)}</span>` : ''}</h1></div>${si.num ? `<div class="hnum${numCls(si.num)}">${esc(si.num)}</div>` : ''}</div>
         ${list.length > 1 ? `<div class="hprog">${list.length <= 24 ? `<div class="arcbar">${list.map(r => `<i class="${isRead(cur.id, r[1]) ? 'on' : r[1] === nx[1] ? 'nx' : ''}"></i>`).join('')}</div>` : `<div class="meter"><i style="width:${rdc / list.length * 100}%"></i></div>`}<span>${pos + 1} of ${list.length}</span></div>` : ''}
         <div class="acts"><button class="btn prim" data-act="read" data-s="${cur.id}" data-n="${nx[1]}">${I.checkDark}Mark as read</button>${u ? `<a class="btn sq" href="${esc(u)}" target="_blank" rel="noopener" aria-label="Read in ${appName(cur.id)}">${I.book}</a>` : ''}</div>
       </div></section>`;
   }
-  // coming up: the next eight unread after the hero issue, in guide order
+  // next in the pile: the next eight unread after the hero issue, in guide order, as covers
   let qh = '';
   if (nx) {
     const list = issues(cur.id), i0 = list.findIndex(r => r[1] === nx[1]), rd = P(cur.id).reads, nxt = [];
     for (let i = i0 + 1; i < list.length && nxt.length < 8; i++) if (rd[list[i][1]] === undefined) nxt.push(list[i]);
-    if (nxt.length) qh = `<div class="sec"><h2>Coming up</h2><button data-act="nav" data-h="ch-${cur.id}/${nx[1]}">See chapter</button></div><div class="rail">${nxt.map(r => {
-      const g = arcOfIssue(cur.id, r[1]), si = splitIssue(r[2]);
-      return `<div class="it" style="--h:${charHue(r[5]) || cur.colors[1]}"><button class="itb" data-act="nav" data-h="ch-${cur.id}/${r[1]}"><span class="its">${esc(si.series)}</span><span><span class="itn${numCls(si.num)}">${esc(si.num)}</span><span class="ita">${esc(g && g.a && g.a[2] ? g.a[2] : si.year ? si.year + ' series' : '')}</span></span></button><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
+    if (nxt.length) qh = `<div class="sec"><h2>Next in the pile</h2><button data-act="nav" data-h="ch-${cur.id}/${nx[1]}">Chapter</button></div><div class="rail pile">${nxt.map((r, k) => {
+      const g = arcOfIssue(cur.id, r[1]), si = splitIssue(r[2]), h = charHue(r[5]) || cur.colors[1];
+      return `<div class="pc2"><button class="pcv cover" style="${coverStyle(cur)};--h:${h};--px:${(k * 37) % 100}%" data-act="nav" data-h="ch-${cur.id}/${r[1]}" aria-label="${esc(r[2])}">${coverArt(cur)}<i class="tint"></i><b class="pser">${esc(si.series)}</b><b class="pnum${numCls(si.num)}">${esc(si.num.replace('#', ''))}</b><i class="gl"></i></button>
+        <span class="pt"><span>${esc(si.series)} ${esc(si.num)}</span><small>${esc(g && g.a && g.a[2] ? g.a[2] : si.year ? si.year + ' series' : '')}</small></span><button class="tap" data-act="read" data-s="${cur.id}" data-n="${r[1]}" aria-label="Mark ${esc(r[2])} read"><span class="chk">${I.check}</span></button></div>`;
     }).join('')}</div>`;
   }
-  // this week, Monday to Sunday
+  // this week, Monday to Sunday, in this universe
   const mon = monday(new Date()), wk = [];
-  for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); wk.push([k, m[k] || 0]); }
-  // The goal ring, the week, the era tile's pace and the forecast count this universe against its own goal; only the streak counts every universe.
-  const wku = wk.map(([k]) => [k, mu[k] || 0]), wsum = wku.reduce((a, x) => a + x[1], 0), goal = goalFor(), s = streakFrom(m);
+  for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); wk.push([k, mu[k] || 0]); }
+  // The goal ring, the week, the era's pace and the forecast count this universe against its own goal; only the streak counts every universe.
+  const wsum = wk.reduce((a, x) => a + x[1], 0), goal = goalFor(), s = streakFrom(m), t = mu[today()] || 0;
   let last7 = 0, hit = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(new Date(), -i)); last7 += mu[k] || 0; if (goal && (mu[k] || 0) >= goal) hit++; }
   const ep = etot / guide * 100, u = allLoaded ? unratedArcs().length : 0, f = chapterForecast(mu)[0];
-  return `<div class="amb" style="--c:${cur.colors[1]}"></div>${appbar('', '', true)}${multiUni() ? eraSwitch() : ''}
+  const R = 54, C = 2 * Math.PI * R, pct = goal ? Math.min(1, t / goal) : 0, un = multiUni() ? uniName() + ' ' : '';
+  const ring = `<button class="tile gring${goal && t >= goal ? ' met' : ''}" data-act="goalset" data-u="${uni()}" aria-label="Today ${t} of ${goal || 'no'} ${esc(un)}goal. Change goal">
+    <span class="rw"><svg viewBox="0 0 130 130" aria-hidden="true"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs><circle cx="65" cy="65" r="${R}" class="rb"/><circle cx="65" cy="65" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg>
+    <span class="rn"><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></span>
+    <span class="gl1">${goal && t >= goal ? 'Goal hit' : esc(un) + 'goal'}</span><small>${goal ? t >= goal ? fmt(t - goal) + ' past it today' : fmt(goal - t) + ' to go today' : 'Tap to set one'}</small></button>`;
+  const streakT = `<button class="tile stk" data-act="nav" data-h="stats"><span class="th"><span>Streak</span><span class="flame">${I.flame}</span></span><span class="big"><b>${fmt(s)}</b> ${s === 1 ? 'day' : 'days'}</span>${goal ? `<small>Goal met ${hit} of the last 7</small>` : ''}</button>`;
+  const weekT = `<button class="tile wkt" data-act="nav" data-h="stats"><span class="th"><span>This week</span><b>${fmt(wsum)}</b></span>${spines(wk.map(x => x[0]))}</button>`;
+  const lb = longbox(cur);
+  return `${appbar('', '', true)}${multiUni() ? eraSwitch() : ''}
   ${banner()}${hero}
-  <div class="bento">${goalCard(mu, wku, wsum)}
-    <div class="tile streak"><span class="flame">${I.flame}</span><div><b>${fmt(s)}</b><span class="lbl">day streak</span>${goal ? `<small>${multiUni() ? esc(uniName()) + ' goal' : 'Goal'} met ${hit} of the last 7 days</small>` : ''}</div></div>
-    <button class="tile era" data-act="nav" data-h="stats"><span class="trow"><span>${era === 'sw' && !eraCh('swl').length ? 'Star Wars' : era === 'reb' && !eraCh('n52').length ? 'DC Rebirth' : ERA_TITLE[era]}</span><span>${(last7 / 7).toFixed(1)} a day</span></span><span><b>${ep.toFixed(1)}%</b><span class="meter" style="display:block"><i style="width:${Math.min(100, ep)}%"></i></span><small>${fmt(etot)} of ${fmt(guide)} issues</small></span></button>
+  <div class="bento">${ring}<div class="bcol">${streakT}${weekT}</div>
     ${u ? `<button class="nudge" data-act="unratednav">${I.star}<span>${plural(u, 'finished arc')} to rate</span>${I.chev}</button>` : ''}
   </div>
-  ${f ? `<p class="fc">At your pace, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
-  ${timeline(false)}
+  ${f ? `<p class="fc">At ${(last7 / 7).toFixed(1)} a day, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
   ${qh}
-  <div class="sec"><h2>Chapters</h2><button data-act="nav" data-h="chapters">See all ${eraCh().length}</button></div>
-  <div class="rail" id="rail">${eraCh().map(c => coverTile(c, cur)).join('')}</div>`;
+  ${lb}
+  ${diary()}
+  ${ratingSpread()}
+  ${timeline(false)}`;
+}
+/* This week's reads as a shelf of spines, one per issue, colored by its character. Heights vary like real comics. */
+function spines(days) {
+  const set = new Set(days), out = [], ids = new Set(uniCh().map(c => c.id));
+  for (const sid in prog) { if (!ids.has(+sid)) continue; const rd = prog[sid].reads, c = chById[sid];
+    for (const n in rd) { if (!set.has(rd[n]) || TWP.has(sid + ':' + n)) continue; const r = cat[sid] && issues(+sid).find(x => x[1] === +n);
+      out.push([rd[n], (r && charHue(r[5])) || (c && c.colors[1]) || '#888', (+n * 7919 + +sid) % 37]); } }
+  if (!out.length) return '<span class="spn empty">Nothing yet this week</span>';
+  out.sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const show = out.slice(-48);
+  return `<span class="spn" role="img" aria-label="${plural(out.length, 'issue')} read this week">${show.map(x => `<i style="background:${x[1]};height:${58 + x[2]}%"></i>`).join('')}</span>`;
+}
+/* The chapters fanned out like a longbox, the one you're reading pulled up. */
+function longbox(cur) {
+  const L = eraCh(), i = Math.max(0, L.indexOf(cur)), pick = [-2, -1, 1, 2].map(d => L[i + d]);
+  const card = (c, cls) => c ? `<button class="lbc cover ${cls}" style="${coverStyle(c)}" data-act="nav" data-h="ch-${c.id}" aria-label="${esc(chLabel(c))}">${coverArt(c)}</button>` : '';
+  const r = readCount(cur.id), p = r / cur.total * 100, guide = guideTotal(), et = eraRead();
+  return `<div class="sec"><h2>Your longbox</h2><button data-act="nav" data-h="chapters">All ${eraCh().length}</button></div>
+  <div class="lbox">${card(pick[0], 'l2')}${card(pick[1], 'l1')}${card(pick[3], 'r2')}${card(pick[2], 'r1')}
+    <button class="lbc cover cur" style="${coverStyle(cur)}" data-act="nav" data-h="ch-${cur.id}" aria-label="${esc(chLabel(cur))}, ${fmt(r)} of ${fmt(cur.total)} read">${coverArt(cur)}<i class="gl"></i><span class="glass lbt"><span>${esc(chAbbr(cur))}</span><span>${p >= 99.95 || p === 0 ? Math.round(p) : p.toFixed(0)}%</span></span></button>
+    <i class="lglow" style="--c:${cur.colors[1]}"></i>
+    <button class="glass lbf" data-act="nav" data-h="stats"><span>${esc(era === 'sw' && !eraCh('swl').length ? 'Star Wars' : era === 'reb' && !eraCh('n52').length ? 'DC Rebirth' : ERA_TITLE[era])}</span><small>${fmt(et)} of ${fmt(guide)} · ${(et / guide * 100).toFixed(1)}%</small></button></div>`;
+}
+/* Letterboxd-style diary: the arcs you finished most recently, newest first, with your rating. */
+function diary() {
+  const out = [];
+  for (const c of uniCh()) { if (!cat[c.id]) continue; const rd = P(c.id).reads, rt = P(c.id).ratings;
+    for (const a of arcs(c.id).values()) if (a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)) out.push({ a, c, v: rt[a.ai], fin: a.iss.map(r => rd[r[1]]).sort().pop() || '' }); }
+  if (!out.length) return '';
+  out.sort((x, y) => x.fin < y.fin ? 1 : x.fin > y.fin ? -1 : 0);
+  const rows = out.slice(0, 5).map(({ a, c, v, fin }) => { const [, mm, dd] = fin.split('-'), w = writerNames(a.writers)[0];
+    return `<button class="dr" data-act="nav" data-h="ch-${c.id}/${a.iss[0][1]}"><span class="dd"><small>${fin ? APM[+mm - 1].replace('.', '') : ''}</small><b>${fin ? +dd : ''}</b></span><span class="dcv cover" style="${coverStyle(c)};--h:${charHue(a.char) || c.colors[1]}">${coverArt(c)}<i class="tint"></i></span><span class="dt2"><b>${esc(a.name)}</b><small>${esc(a.series)}${w ? ' · ' + esc(w.split(' ').pop()) : ''}</small></span><span class="ds">${v ? starTxt(v) : '<em>Rate</em>'}</span></button>`; }).join('');
+  return `<div class="sec"><h2>Diary</h2><button data-act="nav" data-h="stats">Stats</button></div><div class="panel diary">${rows}</div>`;
+}
+/* Your ratings in this universe, half a star to five, with the most common one lit. */
+function ratingSpread() {
+  const b = Array(10).fill(0); let n = 0, sum = 0;
+  for (const c of uniCh()) for (const k in P(c.id).ratings) { const v = +P(c.id).ratings[k]; if (!(v > 0)) continue; b[Math.min(9, Math.round(v * 2) - 1)]++; n++; sum += v; }
+  if (n < 3) return '';
+  const mx = Math.max(...b), top = b.indexOf(mx);
+  return `<button class="panel rspread" data-act="nav" data-h="stats"><span class="th"><span>Ratings</span><small>${plural(n, 'arc')} · avg ${(sum / n).toFixed(1)}</small></span>
+    <span class="rbars"><span class="st">★</span><span class="rb2" role="img" aria-label="Rating spread">${b.map((v, i) => `<i class="${i === top ? 'top' : ''}" style="height:${Math.max(4, v / mx * 100)}%"></i>`).join('')}</span><span class="st">★★★★★</span></span></button>`;
 }
 
 /* ================= CHAPTERS ================= */
@@ -702,8 +752,8 @@ function patchChapter(sid, test) {
   if (hit.some(g => !$('g' + g.gi))) return false;
   const foc = document.activeElement && document.activeElement.id;
   for (const g of hit) $('g' + g.gi).outerHTML = arcHtml(sid, g, nx);
-  const pr = app.querySelector('.chead .prog'), mt = app.querySelector('.chead .meter i'), p = r / c.total * 100;
-  if (pr) pr.innerHTML = `<span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span>`;
+  const pr = app.querySelector('.cstat .prog'), mt = app.querySelector('.cstat .meter i'), p = r / c.total * 100;
+  if (pr) pr.innerHTML = `${fmt(r)}<span> / ${fmt(c.total)}</span>`;
   if (mt) mt.style.width = p + '%';
   if (foc && $(foc)) $(foc).focus({ preventScroll: true });
   popKey = ''; sticky(); nextBar(); return true;
@@ -715,14 +765,18 @@ function nextBar() {
   host.innerHTML = nx ? `<div class="nextbar glass"><button class="nbt" data-act="jump" aria-label="Jump to ${esc(nx[2])}"><small>Next up</small><b>${titleHtml(nx[2])}</b></button><button class="btn" data-act="read" data-s="${view}" data-n="${nx[1]}">${I.checkDark}Read</button></div>` : '';
   document.body.classList.toggle('hasnext', !!nx);
 }
+function chStats(c) {
+  const r = readCount(c.id), p = r / c.total * 100, rated = Object.keys(P(c.id).ratings).length, done = r >= c.total;
+  const f = done ? null : chapterForecast(allDays(uniOf(c)), eraCh(eraOf(c)).filter(x => !isSkipped(x))).find(x => x.c === c);
+  return `<p class="csum">${esc(c.summary)}</p><div class="panel cstat"><div class="cs3"><div><small>Read</small><b class="prog">${fmt(r)}<span> / ${fmt(c.total)}</span></b></div><div><small>Arcs rated</small><b>${fmt(rated)}</b></div><div><small>${done ? 'Finished' : 'Done around'}</small><b>${done ? 'Yes' : f ? esc(shortDate(f.date)) : '—'}</b></div></div><div class="meter"><i style="width:${p}%"></i></div></div>`;
+}
 function chapterView(sid, focus) {
   const c = chById[sid]; if (!c) return home();
   const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
   const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c)}
     <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite ? `<button class="ibtn glass" data-act="skipsheet" data-s="${sid}" aria-label="${isSkipped(c) ? 'Stop skipping this chapter' : 'Skip this chapter'}">${I.skipi}</button><button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
-    <div class="cbody"><div class="k">${c.num || isPre(c) || isSW(c) || isDC(c) ? chNo(c) + ', ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1><p>${esc(c.summary)}</p>
-    <div class="prog"><span>${fmt(r)} of ${fmt(c.total)} read</span><span>${p.toFixed(1)}%</span></div><div class="meter"><i style="width:${p}%"></i></div></div>
-  </header>`;
+    <div class="cbody"><div class="k">${c.num || isPre(c) || isSW(c) || isDC(c) ? chNo(c) + ' · ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1></div>
+  </header>${chStats(c)}`;
   const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated" aria-pressed="${filter === 'unrated'}">To rate</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
   if (rows === undefined) return head + banner() + skList('Loading issues');
   if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
@@ -1054,7 +1108,8 @@ function settingsView() {
   <section class="panel"><h3>Account</h3>${acct}</section>
   <section class="panel"><h3>${multiUni() ? 'Daily goals' : 'Daily goal'}</h3>${multiUni() ? '<p class="k" style="margin:0 0 12px">Each universe has its own goal. The streak still counts any reading.</p>' : ''}${(multiUni() ? uniList() : [[uni(), 'Issues per day']]).map(([k, l]) => `<button class="row tog" data-act="goalset" data-u="${k}"><span><b>${esc(multiUni() ? l : 'Issues per day')}</b><small>${goalFor(k) ? fmt(goalFor(k)) + ' issues a day' : 'No goal set'}</small></span>${I.chev}</button>`).join('')}</section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
-    <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button></section>
+    <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button>
+    <button class="row tog" data-act="ambtog" role="switch" aria-checked="${ambOn()}"><span><b>Chapter color</b><small>Tint every screen with the art of the chapter you're reading</small></span><i class="sw${ambOn() ? ' on' : ''}"></i></button></section>
   ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks, ratings and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark, rating and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
@@ -1224,16 +1279,7 @@ function unratedArcs(L = uniCh()) {
     for (const a of arcs(c.id).values()) if (a.iss.length && !rt[a.ai] && a.iss.every(r => rd[r[1]] !== undefined)) out.push({ ...a, ch: c, fin: a.iss.map(r => rd[r[1]]).sort().pop() || '' }); }
   return out.sort((x, y) => (x.fin < y.fin ? 1 : x.fin > y.fin ? -1 : 0));
 }
-/* ================= goal card ================= */
-function goalCard(m, wk, wsum) {
-  const goal = goalFor(), td = today(), t = m[td] || 0, un = multiUni() ? uniName() + ' ' : '';
-  const pct = goal ? Math.min(1, t / goal) : 0, R = 38, C = 2 * Math.PI * R, wmax = Math.max(1, ...wk.map(x => x[1]));
-  return `<section class="tile today${goal && t >= goal ? ' met' : ''}">
-    <button class="ring" data-act="goalset" data-u="${uni()}" aria-label="Today ${t} of ${goal} ${esc(un)}issues. Change goal"><svg viewBox="0 0 92 92"><circle cx="46" cy="46" r="${R}" class="rb"/><circle cx="46" cy="46" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg><span><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></button>
-    <div class="tbody"><div class="thead"><b>${goal && t >= goal ? esc(un) + (un ? 'goal hit' : 'Goal hit') : goal ? fmt(goal - t) + ' ' + esc(un) + 'to go today' : 'No ' + esc(un) + 'goal set'}</b><button data-act="nav" data-h="stats">${fmt(wsum)} this week</button></div>
-    <div class="week" role="img" aria-label="${esc(un)}issues read each day this week">${wk.map(([k, v], i) => `<div class="${k === td ? 't' : ''}"><strong>${v || ''}</strong><span class="b"><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(12, v / wmax * 100) : 12}%"></i></span><span class="d">${DOW[i].slice(0, 1)}</span></div>`).join('')}</div></div>
-  </section>`;
-}
+/* ================= goal sheet ================= */
 function goalSheet(u = uni()) {
   const cur = goalFor(u), nm = multiUni() ? uniName(u) + ' daily goal' : 'Daily goal';
   openSheet(`<h3>${esc(nm)}</h3><p>How many ${multiUni() ? esc(uniName(u)) + ' ' : ''}issues do you want to read each day? It syncs to your other devices.</p>
@@ -1305,13 +1351,13 @@ async function saveWrapped() {
   } catch (e) { }
   const sh = x.createLinearGradient(0, 0, 0, h); sh.addColorStop(0, 'rgba(0,0,0,.15)'); sh.addColorStop(.45, 'rgba(0,0,0,.55)'); sh.addColorStop(1, 'rgba(0,0,0,.88)'); x.fillStyle = sh; x.fillRect(0, 0, w, h);
   x.fillStyle = '#fff'; x.textBaseline = 'alphabetic';
-  x.font = '600 34px "Instrument Sans", sans-serif'; x.globalAlpha = .85; x.fillText('LONGBOX WRAPPED' + (multiUni() ? ' · ' + uniName().toUpperCase() : ''), 80, 120); x.globalAlpha = 1;
-  x.font = '800 104px "Bricolage Grotesque", sans-serif'; x.fillText(monthName(wrapMonth), 80, 230);
-  x.font = '800 300px "Bricolage Grotesque", sans-serif'; x.fillText(fmt(W.tot), 72, 540);
-  x.font = '500 40px "Instrument Sans", sans-serif'; x.globalAlpha = .9; x.fillText('issues read', 84, 600); x.globalAlpha = 1;
+  x.font = '600 34px "Geist", sans-serif'; x.globalAlpha = .85; x.fillText('LONGBOX WRAPPED' + (multiUni() ? ' · ' + uniName().toUpperCase() : ''), 80, 120); x.globalAlpha = 1;
+  x.font = '700 104px "Geist", sans-serif'; x.fillText(monthName(wrapMonth), 80, 230);
+  x.font = '700 300px "Geist", sans-serif'; x.fillText(fmt(W.tot), 72, 540);
+  x.font = '500 40px "Geist", sans-serif'; x.globalAlpha = .9; x.fillText('issues read', 84, 600); x.globalAlpha = 1;
   const cells = [[W.readingDays, 'reading days'], [W.longest, 'longest streak'], [W.best ? W.best[1] : 0, 'best day'], [W.arcsFin, 'arcs finished']];
-  cells.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 720 + Math.floor(i / 2) * 150; x.font = '800 96px "Bricolage Grotesque", sans-serif'; x.fillText(String(v), cx, cy); x.font = '500 32px "Instrument Sans", sans-serif'; x.globalAlpha = .85; x.fillText(l, cx, cy + 44); x.globalAlpha = 1; });
-  let y = 1060; const line = (k, v) => { if (!v) return; x.font = '700 26px "Instrument Sans", sans-serif'; x.fillStyle = '#f5b51b'; x.fillText(k.toUpperCase(), 80, y); x.fillStyle = '#fff'; x.font = '600 40px "Instrument Sans", sans-serif'; x.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 80, y + 48); y += 110; };
+  cells.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 720 + Math.floor(i / 2) * 150; x.font = '700 96px "Geist", sans-serif'; x.fillText(String(v), cx, cy); x.font = '500 32px "Geist", sans-serif'; x.globalAlpha = .85; x.fillText(l, cx, cy + 44); x.globalAlpha = 1; });
+  let y = 1060; const line = (k, v) => { if (!v) return; x.font = '700 26px "Geist", sans-serif'; x.fillStyle = '#f5b51b'; x.fillText(k.toUpperCase(), 80, y); x.fillStyle = '#fff'; x.font = '600 40px "Geist", sans-serif'; x.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 80, y + 48); y += 110; };
   line('Top arc', W.topArc ? W.topArc.name + '  ' + starTxt(W.topArc.v) : '');
   line('Most-read writer', W.topWriter ? W.topWriter[0] : '');
   if (y < 1250) line('Most-read character', W.topChar ? W.topChar[0] : '');
@@ -1362,6 +1408,17 @@ function route() {
   if (document.startViewTransition && synced && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.startViewTransition(() => render(true)); return; } catch (e) { } }
   render(true);
 }
+/* The current chapter's art, blurred, behind every screen: the page takes on the chapter's color.
+   Drawn only when the chapter changes, so check-offs never repaint it. Off in Settings, Chapter color. */
+let ambKey = '';
+const ambOn = () => { try { return localStorage.getItem('rt-amb') !== 'off'; } catch (e) { return true; } };
+function ambient() {
+  const host = $('ambHost'); if (!host) return;
+  const c = !synced || !ambOn() ? null : typeof view === 'number' ? chById[view] : curChapter();
+  const k = c ? c.id + (covers[c.id] && covers[c.id].img ? 'p' : '') : '';
+  if (k === ambKey) return; ambKey = k;
+  host.innerHTML = c ? `<div class="ambart cover" style="${coverStyle(c)}">${coverArt(c)}</div>` : '';
+}
 function render(fresh) {
   if (!loaded) return;
   applyEraVis();
@@ -1373,7 +1430,7 @@ function render(fresh) {
   if (em !== undefined && $('em')) { $('em').value = em; $('pw').value = pw || ''; }
   if (rx !== undefined && $('rail')) $('rail').scrollLeft = rx;
   if (foc && $(foc) && foc !== 'q') $(foc).focus();
-  popKey = ''; const hadFlash = flashN;
+  ambient(); popKey = ''; const hadFlash = flashN;
   if (typeof view === 'number' && cat[view]) flashN = null;
   if (fresh) {
     if (typeof view === 'number' && hadFlash && cat[view]) { const el = $('i' + hadFlash); if (el) { el.scrollIntoView({ block: 'center' }); } else window.scrollTo(0, 0); }
@@ -1475,6 +1532,7 @@ document.addEventListener('click', e => {
     case 'signup': authSubmit(true); break;
     case 'update': if (swWaiting) swWaiting.postMessage('skipWaiting'); break;
     case 'checkupdate': checkUpdate(); break;
+    case 'ambtog': try { localStorage.setItem('rt-amb', ambOn() ? 'off' : 'on'); } catch (e) { } ambKey = '-'; render(); break;
   }
 });
 document.addEventListener('submit', e => { if (e.target.id === 'auth') { e.preventDefault(); authSubmit(false); } });

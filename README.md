@@ -17,7 +17,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `data/c801.json` to `data/c803.json`: DC's Absolute Universe era, built by `tools/build_absolute.py` from the [r/AbsoluteUniverse reading guide](https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/) (current through Nov. 4, 2026) plus the issues released after it. New issues go in that script's ORDER list; the chapter breaks are Longbox's own
 - `firestore.rules`: database rules to paste into the Firebase console
 - `sw.js`, `manifest.json`, `icons/`: what makes it installable and work offline
-- `fonts/`: Bricolage Grotesque and Instrument Sans, self-hosted (SIL Open Font License 1.1)
+- `fonts/`: Geist, variable weight, self-hosted (SIL Open Font License 1.1, see `fonts/GEIST-LICENSE.txt`)
 - `art.js`: original chapter cover art, drawn as SVG
 - `tools/guide_update_2026_12_01.py`: one-off record of the Dec. 1, 2026 guide update (Amazing Spider-Man #617-621 to the end of Chapter 7, #622-626 ahead of Siege, Wolverine (1988) #101 into Pre-Modern 11). A pattern for later moves: it renumbers issues and carries recaps, flagged recaps and event issue lists along with the rows
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026

@@ -1,8 +1,8 @@
 // Bump VERSION whenever the app changes so installed copies pick up the update.
-const VERSION = 'mrt-v3.11.0';
+const VERSION = 'mrt-v4.0.0';
 const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'art.js', 'config.js', 'manifest.json', 'data/chapters.json', 'data/meta.json', 'data/recaps.json', 'data/twins.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
-  'fonts/bricolage-latin.woff2', 'fonts/bricolage-latin-ext.woff2', 'fonts/instrument-latin.woff2', 'fonts/instrument-latin-ext.woff2'];
+  'fonts/geist-variable.woff2'];
 // Chapter files come from the chapter list itself, so a newly added chapter is cached without touching this file.
 
 self.addEventListener('install', e => {
