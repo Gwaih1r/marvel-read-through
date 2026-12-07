@@ -2,13 +2,14 @@
  "110": {
   "21": {
    "name": "Like Lightning",
-   "reason": "Thunderbolts #163.1 and #166-174 have no Marvel Database synopses, and the Luke Cage, Moonstone and Songbird histories on Marvel Database do not cite these issues; plot and ending still unconfirmed.",
+   "reason": "Thunderbolts #163.1 and #166-174 have no Marvel Database synopses, and the Luke Cage, Moonstone and Songbird histories on Marvel Database do not cite these issues; plot and ending still unconfirmed. Wikipedia has no plot for this run either; try Marvel Heroes Library issue pages (find the series code via Google) or Comic Vine issue pages.",
    "tried": [
     "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174",
-    "Marvel Database character histories via api.php: Luke Cage, Karla Sofen, Norbert Ebersol, Phillip Sterns (missing)"
+    "Marvel Database character histories via api.php: Luke Cage, Karla Sofen, Norbert Ebersol, Phillip Sterns (missing)",
+    "Wikipedia Thunderbolts article (no plot for this run)"
    ],
-   "attempts": 2,
-   "last": "2026-12-06"
+   "attempts": 3,
+   "last": "2026-12-07"
   }
  },
  "112": {
@@ -17,25 +18,6 @@
    "reason": "Marvel Database has no synopsis for History of the Marvel Universe Vol 2 5, only a solicit about Secret Invasion and Captain Marvel; need what span of history the issue covers.",
    "tried": [
     "Marvel Database History of the Marvel Universe Vol 2 5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "12": {
-   "name": "My Life as a Weapon",
-   "reason": "Only Hawkeye (2012) #1 has a synopsis (Clint buys his building from the tracksuit landlord); #2-3 have solicits only.",
-   "tried": [
-    "Marvel Database Hawkeye Vol 4 1-3 via api.php",
-    "Wikipedia Clint Barton and Kate Bishop articles"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "13": {
-   "name": "The Tape",
-   "reason": "Hawkeye (2012) #4-7 mostly lack synopses; #6 (Christmas week) has one; The Tape #4-5 plot and #7 (Hurricane Sandy) unconfirmed.",
-   "tried": [
-    "Marvel Database Hawkeye Vol 4 4-7 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -72,45 +54,6 @@
    "reason": "Daredevil (2011) #23-24 have synopses (a masked mastermind in a metal coffin is behind Klaw, Coyote and the Wilders); #25-27 have solicits only, so the mastermind's identity and the ending are unconfirmed.",
    "tried": [
     "Marvel Database Daredevil Vol 3 23-27 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "64": {
-   "name": "Little Hits",
-   "reason": "Hawkeye (2012) #8-12 have no synopses on Marvel Database; solicits only (Cherry, Valentine's Day, the clown killer, the Pizza Dog issue).",
-   "tried": [
-    "Marvel Database Hawkeye Vol 4 8-12 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "71": {
-   "name": "Thanos Rising",
-   "reason": "Only Thanos Rising #1 has a synopsis on Marvel Database; Wikipedia's Thanos article mentions the miniseries without plot detail.",
-   "tried": [
-    "Marvel Database Thanos Rising Vol 1 1-5 via api.php",
-    "Wikipedia Thanos"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "74": {
-   "name": "Alternative Culture",
-   "reason": "Young Avengers (2013) #6-10 have no synopses on Marvel Database; Wikipedia gives only a series-wide overview.",
-   "tried": [
-    "Marvel Database Young Avengers Vol 2 6-10 via api.php",
-    "Wikipedia Young Avengers"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "75": {
-   "name": "Mic-Drop at the Edge of Time and Space",
-   "reason": "Young Avengers (2013) #11-13 have no synopses on Marvel Database; Wikipedia covers the Leah and Patriot reveals but not which issues hold them.",
-   "tried": [
-    "Marvel Database Young Avengers Vol 2 11-13 via api.php",
-    "Wikipedia Young Avengers"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -166,15 +109,6 @@
    "tried": [
     "Marvel Database Captain Marvel Vol 7 9-12 via api.php",
     "Wikipedia Carol Danvers"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "139": {
-   "name": "Resolution",
-   "reason": "Young Avengers (2013) #14-15 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database Young Avengers Vol 2 14-15 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-02"
@@ -552,6 +486,67 @@
    ],
    "attempts": 2,
    "last": "2026-12-06"
+  }
+ },
+ "115": {
+  "103": {
+   "name": "Everybody Loves Team-Ups",
+   "reason": "Marvel Database has no synopses for Astonishing Ant-Man (2015) #1-5, only solicits (Raz Malhotra as Giant-Man in #5); main plot and villain unconfirmed.",
+   "tried": [
+    "Marvel Database Astonishing Ant-Man Vol 1 1-5 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
+  },
+  "110": {
+   "name": "Queen of Hel",
+   "reason": "Marvel Database has no synopses for Angela: Queen of Hel #1-5; the #5 solicit says Angela and Sera clash with Hela, but the plot and outcome are unconfirmed.",
+   "tried": [
+    "Marvel Database Angela: Queen of Hel Vol 1 1-5 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
+  },
+  "113": {
+   "name": "Millionaire with a Mouth",
+   "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed.",
+   "tried": [
+    "Marvel Database Deadpool Vol 6 1-5 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
+  },
+  "116": {
+   "name": "Burnout",
+   "reason": "Nova (2015) #1-6 have no synopses on Marvel Database (tried Vol 6 and Vol 7); #6 solicit says Sam learns the truth about the man posing as his father, but the plot is unconfirmed.",
+   "tried": [
+    "Marvel Database Nova Vol 6 and Vol 7 1-6 via api.php",
+    "Google: Nova 2015 #6 review",
+    "Comic Book Herald Marvel THEN Nova (covers 2013 series only)",
+    "Wikipedia Nova (Sam Alexander)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
+  },
+  "128": {
+   "name": "Global Outreach",
+   "reason": "All-New Inhumans #1-2 have synopses (Crystal staged Frenzy attack in Sydney, Sin-Cong mission with Daisy Johnson) but #3-4 and the Sin-Cong ending are unconfirmed.",
+   "tried": [
+    "Marvel Database All-New Inhumans Vol 1 1-4 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
+  },
+  "130": {
+   "name": "Citizen of Earth",
+   "reason": "Slings & Arrows review is vague (Earth threat, Surfer vs. Thing on Yancy Street, Zenn-La twist, Surfer celebrated); issue-level plot unconfirmed and Marvel Database volume numbering for Silver Surfer (2016) unclear.",
+   "tried": [
+    "Slings & Arrows Silver Surfer: Citizen of Earth review",
+    "Google: Silver Surfer 2016 Citizen of Earth review",
+    "Marvel Database Silver Surfer Vol 7 and Vol 8 1-4 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-07"
   }
  }
 }
