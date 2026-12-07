@@ -23,6 +23,10 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
 
+## Look (4.0, Dec. 7, 2026)
+
+Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, a diary of recently finished arcs and the ratings spread.
+
 ## Stats
 
 Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
