@@ -2,14 +2,18 @@
  "110": {
   "21": {
    "name": "Like Lightning",
-   "reason": "Thunderbolts #163.1 and #166-174 have no Marvel Database synopses, and the Luke Cage, Moonstone and Songbird histories on Marvel Database do not cite these issues; plot and ending still unconfirmed. Wikipedia has no plot for this run either; try Marvel Heroes Library issue pages (find the series code via Google) or Comic Vine issue pages.",
+   "reason": "Only #174 is partly confirmed (CBR review: Fixer accidentally killed his younger self, threatening the timeline, and a Moonstone scheme fixes it); the stops of the time-lost Thunderbolts Tower in #163.1 and #166-173 and the exact fix are still unconfirmed. Next: Comic Vine issue pages or a full-run review blog.",
    "tried": [
     "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174",
     "Marvel Database character histories via api.php: Luke Cage, Karla Sofen, Norbert Ebersol, Phillip Sterns (missing)",
-    "Wikipedia Thunderbolts article (no plot for this run)"
+    "Wikipedia Thunderbolts article (no plot for this run)",
+    "Marvel Heroes Library code probes (TBOLTS, TB; no 2006-series pages)",
+    "DuckDuckGo: Thunderbolts 174 review 2012 Jeff Parker time travel",
+    "cbr.com/thunderbolts-174 review (confirms Fixer accidentally killed his younger self and a Moonstone scheme resolves it, no specifics)",
+    "GameFAQs #174 spoiler thread (blocked by bot check)"
    ],
-   "attempts": 3,
-   "last": "2026-12-07"
+   "attempts": 4,
+   "last": "2026-12-08"
   }
  },
  "112": {
