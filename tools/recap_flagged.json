@@ -548,5 +548,47 @@
    "attempts": 1,
    "last": "2026-12-07"
   }
+ },
+ "116": {
+  "26": {
+   "name": "Skyspears",
+   "reason": "All-New Inhumans #5-6: only solicits and a trade-level review found; no issue summary confirming what happens with the Skyspear in China or how Crystal's turn resolves.",
+   "tried": [
+    "Marvel Database issue pages (no synopsis)",
+    "DuckDuckGo: All-New Inhumans 6 Skyspears review spoilers",
+    "theslingsandarrows.com Skyspears trade review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-08"
+  },
+  "57": {
+   "name": "Father Lost",
+   "reason": "All-New Wolverine #7 verified (Marvel Database), but All-New Wolverine Annual #1 (2016) has no synopsis found yet.",
+   "tried": [
+    "Marvel Database issue pages",
+    "uncannyxmen.net slug guesses (404)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-08"
+  },
+  "59": {
+   "name": "Through the Lens",
+   "reason": "Squadron Supreme #6 and #8 summarized on Marvel Database, but #7 has no synopsis, so it is unclear how Doctor Spectrum's confrontation with Black Bolt plays out.",
+   "tried": [
+    "Marvel Database issue pages",
+    "Wikipedia Squadron Supreme article"
+   ],
+   "attempts": 1,
+   "last": "2026-12-08"
+  },
+  "167": {
+   "name": "After Burn",
+   "reason": "Nova #11 verified (Marvel Database), but #10 has no synopsis, so the main conflict of the two-parter is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages"
+   ],
+   "attempts": 1,
+   "last": "2026-12-08"
+  }
  }
 }
