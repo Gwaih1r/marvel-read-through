@@ -593,6 +593,123 @@
    ],
    "attempts": 1,
    "last": "2026-12-08"
+  },
+  "28": {
+   "name": "Sibling Rivalry",
+   "reason": "All-New Inhumans #7-11 have only solicits on Marvel Database and Comic Vine; Ikelli's page covers only the arrival in Utolan, so Gorgon's trial, Flint's fight with Ikelli and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (All-New Inhumans Vol 1 7-11)",
+    "Marvel Database character pages: Jaycen, Ikelli, Ana Kravinoff",
+    "Wikipedia search",
+    "attilanrising.com Inhumans recap (no plot)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "54": {
+   "name": "The Strongest Viking There Is",
+   "reason": "Mighty Thor (2015) #6-7 have only solicits; a Retcon Punch review of #12 mentions a folk tale about Bodolf the Black, but the plot of #6-7 is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Mighty Thor Vol 2 6-7",
+    "Retcon Punch search (no #6-7 review)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "73": {
+   "name": "Lords of Midgard",
+   "reason": "Mighty Thor #8-14: Retcon Punch #8 and #12 plus Dario Agger's Marvel Database page cover the Dark Council, S.H.I.E.L.D. grilling Jane, Roxxon Island and Mjolnir's origin, but #13-14 and the arc's ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Mighty Thor Vol 2 8-14",
+    "Retcon Punch Mighty Thor 8 and 12",
+    "Marvel Database Dario Agger page (refs to #8-11)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "60": {
+   "name": "I Kissed a Squirrel and I Liked It",
+   "reason": "Only #10 is partly confirmed (Mole Man pesters Doreen for a date and Nancy sics squirrels on him, per Nancy Whitehead's Marvel Database page); #7-9, #11 and the Beats Up the Marvel Universe OGN are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Unbeatable Squirrel Girl Vol 2 6-14",
+    "Marvel Database Doreen Green and Nancy Whitehead pages",
+    "Retcon Punch search (no reviews of #7-14)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "62": {
+   "name": "Good Night, and Good Duck",
+   "reason": "Retcon Punch's #11 review confirms Howard dies at the hands of in-story creators Chipp and Jho and realizes he is already home, but #7-10 are unconfirmed and it is unclear how his death resolves.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Howard the Duck Vol 6 7-11",
+    "Retcon Punch Howard the Duck 11"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "67": {
+   "name": "Cosmic Cuties",
+   "reason": "Lunella Lafayette's Marvel Database page covers #7-9 (body swaps with Devil Dinosaur, Captain Kree tries to haul her to trial, Ms. Marvel arrives) but #10-12 and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Moon Girl and Devil Dinosaur Vol 1 7-12",
+    "Marvel Database Lunella Lafayette page"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "70": {
+   "name": "Blind Man's Bluff",
+   "reason": "Daredevil (2015) #8-9 have only solicits; Matt Murdock's page cites #8 only for resisting a telepath, so the plot is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Daredevil Vol 5 8-9",
+    "Marvel Database Matthew Murdock and Samuel Chung pages"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "63": {
+   "name": "Nova (2015) #7",
+   "reason": "Nova (2015) #7 has only a solicit on Marvel Database and Sam Alexander's page does not cite it; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Nova Vol 6 7",
+    "Marvel Database Samuel Alexander page",
+    "AIPT WordPress API search (no review)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "69": {
+   "name": "Temporary Insanitation",
+   "reason": "Only the AIPT preview solicit is found: Deadpool guards a banker who betrayed his cartel partners, who turn to ADA Matt Murdock, Luke Cage and Iron Fist; what happens is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Deadpool Vol 6 13",
+    "Marvel Database Wade Wilson page",
+    "AIPT Deadpool #13 preview"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "78": {
+   "name": "Itsy Bitsy",
+   "reason": "AIPT reviews of Spider-Man/Deadpool #10, #13 and #14 confirm Patient Zero's clone Itsy Bitsy, the Weirdworld detour and a confession to Nightcrawler, but Patient Zero's identity and the #17-18 ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Spider-Man/Deadpool Vol 1 8-18",
+    "AIPT WordPress API: Spider-Man/Deadpool #10, #13, #14 reviews; #8, #9, #17, #18 previews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  },
+  "169": {
+   "name": "Deadpool 2099",
+   "reason": "Only the AIPT preview of Deadpool #25 (Wade's two daughters battle for his legacy) is found; Deadpool (2015) #19-20 and #25 pages are missing on Marvel Database under Vol 6, and #6 and #12 have solicits only.",
+   "tried": [
+    "Marvel Database issue pages via api.php (solicits only) Deadpool Vol 6 6, 12 (19, 20, 25 missing)",
+    "Marvel Database Warda Wilson (Earth-15513) page (missing)",
+    "AIPT Deadpool #25 preview"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
   }
  }
 }
