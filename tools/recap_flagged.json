@@ -26,93 +26,21 @@
    "attempts": 1,
    "last": "2026-12-02"
   },
-  "15": {
-   "name": "Enter the War Zone",
-   "reason": "Only Punisher: War Zone (2012) #1 has a synopsis; solicits say the Avengers beat him while he tries to break Rachel Cole out of jail, but the ending is unconfirmed.",
-   "tried": [
-    "Marvel Database Punisher: War Zone Vol 3 1-5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "58": {
-   "name": "The Land Where Killers Dwell",
-   "reason": "Venom (2011) #36-42 mostly lack synopses; only #38 and #42 (Mephisto says the hell mark bargain was with the symbiote; Andi is marked) are on Marvel Database.",
-   "tried": [
-    "Marvel Database Venom Vol 2 36-42 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "60": {
-   "name": "King of Thieves",
-   "reason": "Gambit (2012) #13-17 have no synopses on Marvel Database.",
-   "tried": [
-    "Marvel Database Gambit Vol 5 13-17 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "63": {
-   "name": "Men Without Fear",
-   "reason": "Daredevil (2011) #23-24 have synopses (a masked mastermind in a metal coffin is behind Klaw, Coyote and the Wilders); #25-27 have solicits only, so the mastermind's identity and the ending are unconfirmed.",
-   "tried": [
-    "Marvel Database Daredevil Vol 3 23-27 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
   "76": {
    "name": "Invasive Exotics",
-   "reason": "X-Men: Legacy (2012) #7-12 have no synopses on Marvel Database.",
+   "reason": "David Haller's Marvel Database page confirms #7-9 (he frames a mutant-hater with Dire Wraiths to infiltrate the Jean Grey School, courts Blindfold and telepathically shuts down Aarkus) but #10-12 and the arc's ending are unconfirmed.",
    "tried": [
-    "Marvel Database X-Men: Legacy Vol 2 7-12 via api.php"
+    "Marvel Database X-Men: Legacy Vol 2 7-12 via api.php",
+    "Marvel Database David Haller page refs via api.php (covers #7-9: Dire Wraith frame-up, Blindfold romance, Aarkus put in a coma)"
    ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "86": {
-   "name": "Iliad",
-   "reason": "Only Secret Avengers (2013) #6 has a synopsis on Marvel Database; #7-9 are unconfirmed.",
-   "tried": [
-    "Marvel Database Secret Avengers Vol 2 6-9 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "87": {
-   "name": "Angela",
-   "reason": "Only Guardians of the Galaxy (2013) #5 has a synopsis (Star-Lord meets Mantis); #6-7 and Angela's arrival are unconfirmed.",
-   "tried": [
-    "Marvel Database Guardians of the Galaxy Vol 3 5-7 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
+   "attempts": 2,
+   "last": "2026-12-09"
   },
   "92": {
    "name": "Dead or Alive",
    "reason": "Cable and X-Force #6-7 have partial synopses (Colossus jailed on the Raft, Cable explains his mission to Cyclops); #8-9 have none.",
    "tried": [
     "Marvel Database Cable and X-Force Vol 1 6-9 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "97": {
-   "name": "Revenants",
-   "reason": "X-Men: Legacy #15-18 have synopses (Legion fights Cyclops, his mind collapses and an evil Professor X possesses Luca) but #13-14 (Legion vs. Pete Wisdom in Britain) have solicits only.",
-   "tried": [
-    "Marvel Database X-Men: Legacy Vol 2 13-18 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
-  "103": {
-   "name": "Stay Fly",
-   "reason": "Captain Marvel (2012) #9-12 have no synopses on Marvel Database; Wikipedia only mentions the brain lesion storyline in general terms.",
-   "tried": [
-    "Marvel Database Captain Marvel Vol 7 9-12 via api.php",
-    "Wikipedia Carol Danvers"
    ],
    "attempts": 1,
    "last": "2026-12-02"
