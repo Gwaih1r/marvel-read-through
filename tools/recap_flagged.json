@@ -711,5 +711,17 @@
    "attempts": 1,
    "last": "2026-12-09"
   }
+ },
+ "117": {
+  "1": {
+   "name": "Harlem Burns",
+   "reason": "Power Man and Iron Fist (2016) #10-12: Mariah Dillard's Marvel Database page cites #10 only for a flashback about her old gang; the arc's plot and ending are unconfirmed.",
+   "tried": [
+    "Marvel Database character pages via api.php: Carl Lucas, Daniel Rand, Mariah Dillard",
+    "AIPT WordPress API search (no reviews)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-09"
+  }
  }
 }
