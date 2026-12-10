@@ -650,6 +650,16 @@
    ],
    "attempts": 1,
    "last": "2026-12-09"
+  },
+  "165": {
+   "name": "Techno Superior",
+   "reason": "Only solicits found: Gambit gets in over his head (#4) and a mutated Sentinel threatens the team as one X-Man considers a fatal sacrifice (#6); #5 and the outcome are unconfirmed.",
+   "tried": [
+    "Marvel Database X-Men: Gold Vol 2 4, 6 via api.php",
+    "Goodreads X-Men Gold Vol. 1 and Vol. 2 reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-10"
   }
  }
 }
