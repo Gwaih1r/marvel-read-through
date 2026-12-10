@@ -650,17 +650,6 @@
    ],
    "attempts": 1,
    "last": "2026-12-09"
-  },
-  "115": {
-   "name": "Anchor Points",
-   "reason": "Goodreads reviews and solicits confirm Kate moves to Los Angeles as a P.I. and teams with Jessica Jones in #6, but the main case of #1-5 and its villain are unconfirmed.",
-   "tried": [
-    "Goodreads Hawkeye: Kate Bishop Vol. 1 reviews",
-    "Marvel Database Hawkeye Vol 5 1, 6 via api.php",
-    "Marvel Database Katherine Bishop (Earth-616)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-10"
   }
  }
 }
