@@ -661,5 +661,84 @@
    "attempts": 1,
    "last": "2026-12-10"
   }
+ },
+ "118": {
+  "95": {
+   "name": "Evil Empires",
+   "reason": "Only found X-Men: Gold #12 coverage (Kologoth's backstory as a Brotherhood recruit on his own mission) and #9-10 described as Secret Empire tie-ins; plot of #9-11 and the ending unconfirmed.",
+   "tried": [
+    "Marvel Database X-Men: Gold Vol 2 9-12 via api.php",
+    "AIPT X-Men Gold #12 review and Evil Empires collection review via WP API"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "104": {
+   "name": "Red Ledger",
+   "reason": "Confirmed premise only (Black Widow dead, someone killing her enemies, Hawkeye and Winter Soldier team up); who the killer is and how #104 ends unconfirmed.",
+   "tried": [
+    "AIPT Tales of Suspense #100 and #101 reviews via WP API",
+    "Marvel Database Tales of Suspense Vol 1 104 (solicit only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "106": {
+   "name": "Girl-Moon",
+   "reason": "Only solicits found (first appearance of Girl-Moon, Lunella and Devil land in a new cosmos); no synopsis of #19-24 or ending.",
+   "tried": [
+    "Marvel Database Moon Girl and Devil Dinosaur Vol 1 24",
+    "Google: Moon Girl and Devil Dinosaur Girl-Moon review Kree #24"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "108": {
+   "name": "Fire from Heaven",
+   "reason": "No synopsis found for Royals #9-12 (final arc); Marvel Database #12 solicit only.",
+   "tried": [
+    "Marvel Database Royals Vol 1 12 via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "114": {
+   "name": "Same as the Old Boss",
+   "reason": "Only a Google AI overview (not a source) and a #12 review snippet say Roberto resigned from A.I.M. leaving Toni Ho in charge and set out to find Cannonball; need a real #10 review or synopsis.",
+   "tried": [
+    "Marvel Database U.S.Avengers Vol 1 10 (solicit only)",
+    "Google: U.S.Avengers #10 #12 review (marvelheroeslibrary.com #10 review link seen but not read)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "115": {
+   "name": "Girls' Night",
+   "reason": "No synopsis or review found yet for The Mighty Captain Marvel #9 (Sept. 2017).",
+   "tried": [
+    "Marvel Database Captain Marvel Vol 10 9 (no synopsis)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "123": {
+   "name": "Coming Home",
+   "reason": "AIPT #306 review confirms Peter, Teresa and Jameson make a last stand against the Vedomi with a weapon from the past, but how #307 resolves it is unconfirmed.",
+   "tried": [
+    "AIPT Peter Parker: The Spectacular Spider-Man #306 review via WP API"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  },
+  "135": {
+   "name": "Cannonball Run",
+   "reason": "Only a Google AI overview describes the deep-space rescue of Cannonball (Glenbrook, Smasher reunion); need a real review or synopsis of #11-12, such as marvelheroeslibrary.com.",
+   "tried": [
+    "Google: U.S.Avengers #10 #12 review",
+    "Marvel Database U.S.Avengers Vol 1 12 (solicit only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-11"
+  }
  }
 }
