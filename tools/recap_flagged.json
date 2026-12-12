@@ -17,44 +17,40 @@
   }
  },
  "112": {
-  "0": {
-   "name": "History of the Marvel Universe (2019) #5",
-   "reason": "Marvel Database has no synopsis for History of the Marvel Universe Vol 2 5, only a solicit about Secret Invasion and Captain Marvel; need what span of history the issue covers.",
-   "tried": [
-    "Marvel Database History of the Marvel Universe Vol 2 5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-02"
-  },
   "76": {
    "name": "Invasive Exotics",
-   "reason": "David Haller's Marvel Database page confirms #7-9 (he frames a mutant-hater with Dire Wraiths to infiltrate the Jean Grey School, courts Blindfold and telepathically shuts down Aarkus) but #10-12 and the arc's ending are unconfirmed.",
+   "reason": "Issues #10-12 are known only from solicits and snippets: a Blindfold moon date, Legion fated to destroy mutantkind and a Red Skull-backed anti-mutant group; the actual resolution is still unconfirmed. Try reading the IGN #12 review page or uncannyxmen.net X-Men Legacy (2nd series) #10-12.",
    "tried": [
     "Marvel Database X-Men: Legacy Vol 2 7-12 via api.php",
-    "Marvel Database David Haller page refs via api.php (covers #7-9: Dire Wraith frame-up, Blindfold romance, Aarkus put in a coma)"
+    "Marvel Database David Haller page refs via api.php (covers #7-9: Dire Wraith frame-up, Blindfold romance, Aarkus put in a coma)",
+    "Google: X-Men Legacy #12 2013 Spurrier review Legion Invasive Exotics (IGN #12 review, CBR solicit note naming the Red Skull as backer, snippets only)",
+    "Google: Invasive Exotics Legion Red Skull Blindfold ending (Marvel.com, Key Collector, Amazon solicits)"
    ],
-   "attempts": 2,
-   "last": "2026-12-09"
+   "attempts": 3,
+   "last": "2026-12-12"
   },
   "140": {
    "name": "Human After All",
-   "reason": "Avengers A.I. #1-4 and the team history page cover Pym's virus becoming Dimitrios, Alexis's mystery and Victor Mancha's apparent death and survival in the Diamond, but #5-6 and the ending are unconfirmed.",
+   "reason": "Know that Dimitrios and Alexis are two of the original six AIs spawned by Pym's anti-Ultron virus, but how #5-6 end is still unconfirmed. Try the Marvel Database Dimitrios character page in full or a #6 review.",
    "tried": [
     "Marvel Database Avengers A.I. Vol 1 1-6 via api.php",
-    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)"
+    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)",
+    "Google: Avengers A.I. #6 2013 review spoilers Dimitrios ending (reddit: Dimitrios is one of the Six AIs born from Pym's virus, like Alexis; Marvel Database Dimitrios page snippet)"
    ],
-   "attempts": 2,
-   "last": "2026-12-11"
+   "attempts": 3,
+   "last": "2026-12-12"
   },
   "141": {
    "name": "12000 AD",
-   "reason": "Avengers A.I. #7-12 have no synopses on Marvel Database (#7 page missing).",
+   "reason": "Only solicits found: the arc jumps to 12,000 AD for a final fight with Dimitrios over the galaxy. Read the comicbookwire.com Avengers A.I. Vol. 2 review and the CBR #12 coverage.",
    "tried": [
     "Marvel Database Avengers A.I. Vol 1 7-12 via api.php",
-    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)"
+    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)",
+    "Google: Avengers A.I. #12 final issue review spoilers (Comic Vine and Marvel Database solicits: year 12,000 AD, Avengers vs. Dimitrios for the galaxy)",
+    "Google: comicbookwire 12000 A.D. review (link seen, not read)"
    ],
-   "attempts": 2,
-   "last": "2026-12-11"
+   "attempts": 3,
+   "last": "2026-12-12"
   }
  },
  "113": {
