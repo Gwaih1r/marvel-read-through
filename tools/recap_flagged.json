@@ -702,5 +702,38 @@
    "attempts": 1,
    "last": "2026-12-11"
   }
+ },
+ "119": {
+  "62": {
+   "name": "Cracked Hourglass",
+   "reason": "Only solicits found (Bachalo Sandman story in #308); plot of Spectacular Spider-Man Annual (2018) #1 and #308-310 unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Peter Parker: The Spectacular Spider-Man Vol 1 308-310, Annual Vol 1 1)",
+    "Wikipedia Peter Parker: The Spectacular Spider-Man"
+   ],
+   "attempts": 1,
+   "last": "2026-12-13"
+  },
+  "100": {
+   "name": "Are You Okay, Annie?",
+   "reason": "Only #19 (Parker vacation flashback) and #22 (Mister Sinister doppelgangers, Normie at Oscorp) confirmed; overall arc and ending of #19-23 unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Amazing Spider-Man: Renew Your Vows Vol 2 19-23)",
+    "DuckDuckGo: Renew Your Vows #19 and #23 reviews",
+    "Wikipedia The Amazing Spider-Man: Renew Your Vows"
+   ],
+   "attempts": 1,
+   "last": "2026-12-13"
+  },
+  "122": {
+   "name": "Next of Kin",
+   "reason": "Trade solicit covers #7-12 (powerless Ben and Johnny, the Spider, Doom, search for the Richards); what specifically happens in #11-12 unconfirmed.",
+   "tried": [
+    "DuckDuckGo: Marvel 2-in-One #12 review Next of Kin",
+    "Marvel.com and Goodreads Next of Kin TPB descriptions"
+   ],
+   "attempts": 1,
+   "last": "2026-12-13"
+  }
  }
 }
