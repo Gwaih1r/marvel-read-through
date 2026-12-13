@@ -1,77 +1,5 @@
 {
- "110": {
-  "21": {
-   "name": "Like Lightning",
-   "reason": "Only #174 is partly confirmed (CBR review: Fixer accidentally killed his younger self, threatening the timeline, and a Moonstone scheme fixes it); the stops of the time-lost Thunderbolts Tower in #163.1 and #166-173 and the exact fix are still unconfirmed. Next: Comic Vine issue pages or a full-run review blog.",
-   "tried": [
-    "Marvel Database issue pages via api.php: Thunderbolts Vol 1 163.1 (missing), 166, 174",
-    "Marvel Database character histories via api.php: Luke Cage, Karla Sofen, Norbert Ebersol, Phillip Sterns (missing)",
-    "Wikipedia Thunderbolts article (no plot for this run)",
-    "Marvel Heroes Library code probes (TBOLTS, TB; no 2006-series pages)",
-    "DuckDuckGo: Thunderbolts 174 review 2012 Jeff Parker time travel",
-    "cbr.com/thunderbolts-174 review (confirms Fixer accidentally killed his younger self and a Moonstone scheme resolves it, no specifics)",
-    "GameFAQs #174 spoiler thread (blocked by bot check)"
-   ],
-   "attempts": 4,
-   "last": "2026-12-08"
-  }
- },
- "112": {
-  "76": {
-   "name": "Invasive Exotics",
-   "reason": "Issues #10-12 are known only from solicits and snippets: a Blindfold moon date, Legion fated to destroy mutantkind and a Red Skull-backed anti-mutant group; the actual resolution is still unconfirmed. Try reading the IGN #12 review page or uncannyxmen.net X-Men Legacy (2nd series) #10-12.",
-   "tried": [
-    "Marvel Database X-Men: Legacy Vol 2 7-12 via api.php",
-    "Marvel Database David Haller page refs via api.php (covers #7-9: Dire Wraith frame-up, Blindfold romance, Aarkus put in a coma)",
-    "Google: X-Men Legacy #12 2013 Spurrier review Legion Invasive Exotics (IGN #12 review, CBR solicit note naming the Red Skull as backer, snippets only)",
-    "Google: Invasive Exotics Legion Red Skull Blindfold ending (Marvel.com, Key Collector, Amazon solicits)"
-   ],
-   "attempts": 3,
-   "last": "2026-12-12"
-  },
-  "140": {
-   "name": "Human After All",
-   "reason": "Know that Dimitrios and Alexis are two of the original six AIs spawned by Pym's anti-Ultron virus, but how #5-6 end is still unconfirmed. Try the Marvel Database Dimitrios character page in full or a #6 review.",
-   "tried": [
-    "Marvel Database Avengers A.I. Vol 1 1-6 via api.php",
-    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)",
-    "Google: Avengers A.I. #6 2013 review spoilers Dimitrios ending (reddit: Dimitrios is one of the Six AIs born from Pym's virus, like Alexis; Marvel Database Dimitrios page snippet)"
-   ],
-   "attempts": 3,
-   "last": "2026-12-12"
-  },
-  "141": {
-   "name": "12000 AD",
-   "reason": "Only solicits found: the arc jumps to 12,000 AD for a final fight with Dimitrios over the galaxy. Read the comicbookwire.com Avengers A.I. Vol. 2 review and the CBR #12 coverage.",
-   "tried": [
-    "Marvel Database Avengers A.I. Vol 1 7-12 via api.php",
-    "Marvel Database Avengers Artificial Intelligence Squad (Earth-616) team history (covers Dimitrios, Alexis, Victor Mancha in the Diamond; no ending)",
-    "Google: Avengers A.I. #12 final issue review spoilers (Comic Vine and Marvel Database solicits: year 12,000 AD, Avengers vs. Dimitrios for the galaxy)",
-    "Google: comicbookwire 12000 A.D. review (link seen, not read)"
-   ],
-   "attempts": 3,
-   "last": "2026-12-12"
-  }
- },
  "113": {
-  "11": {
-   "name": "The Good, the Bad and the Ugly",
-   "reason": "Marvel Database has only solicits for Deadpool (2012) #15-19 (Weapon Plus past, Cap and Wolverine guest); plot and ending unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Deadpool Vol 4 15-19)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "12": {
-   "name": "Madcapped",
-   "reason": "Deadpool Annual (2013) #1 has only a solicit (white caption boxes, Acker and Blacker); plot unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Deadpool Annual Vol 2 1)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "37": {
    "name": "Jester's Court",
    "reason": "Daredevil (2011) #31-33 have only solicits (Jester returns, new law partner, Hank Pym news); plot unconfirmed.",
@@ -113,36 +41,6 @@
    "reason": "Avengers (2012) #24 synopsis is fragmentary (3030 AD, Franklin Richards, Mandarin Zhang, rogue planet weapon); main thread unclear.",
    "tried": [
     "Marvel Database issue pages via api.php (Avengers Vol 5 24)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "61": {
-   "name": "A.I.M.pire",
-   "reason": "Wikipedia Avengers World plot covers Madripoor dragon, Velletri city of the dead and A.I.M. Island setups but cuts off before the arc's resolution; Marvel Database #5 solicit only.",
-   "tried": [
-    "Wikipedia Avengers World article",
-    "Marvel Database issue pages via api.php (Avengers World Vol 1 5)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "62": {
-   "name": "Ascension",
-   "reason": "Avengers World (2014) #6-9: only a #9 solicit (Cannonball and Sunspot in the future) found.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Avengers World Vol 1 9)",
-    "Wikipedia Avengers World article"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "63": {
-   "name": "Next World",
-   "reason": "Avengers World (2014) #10-14: only a #14 solicit (A.I.M., Gorgon and Morgan le Fay win, Next Avengers) found.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Avengers World Vol 1 14)",
-    "Wikipedia Avengers World article"
    ],
    "attempts": 1,
    "last": "2026-12-03"
