@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.1.2';
+const APP_VERSION = '4.2.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -140,7 +140,7 @@ const STAR = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7
 const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect width="12" height="24"/></clipPath></defs><path class="bg" d="${STAR}"/>${fill === 1 ? `<path class="fg" d="${STAR}"/>` : fill === .5 ? `<path class="fg" d="${STAR}" clip-path="url(#h)"/>` : ''}</svg>`;
 
 /* ================= state ================= */
-let recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
+let core = {}, recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
 let user = null, canWrite = false, fb = null, lastServer = null;
 const dirty = {}, timers = {}, open = {};
 let sf = { w: '', c: '', e: '', r: '', s: '' };
@@ -217,9 +217,9 @@ function groups(sid) {
   for (const row of rows) {
     if (row[0] === 'a') {
       ai++; const nm = row[2]; if (nm && first[nm] === undefined) first[nm] = ai;
-      if (g && g.a && nm && g.a[2] === nm && !(split.has(nm) && row[3])) { g.items.push(['s', row]); continue; } // a dated header is a new guide entry
-      if (g && g.a && !nm && !row[3]) { g.items.push(['s', row]); continue; }
-      g = { a: row, ai: nm && !split.has(nm) ? first[nm] : ai, items: [], gi: out.length }; out.push(g);
+      if (g && g.a && nm && g.a[2] === nm && !(split.has(nm) && row[3])) { g.items.push(['s', row]); g.hi.push(ai); continue; } // a dated header is a new guide entry
+      if (g && g.a && !nm && !row[3]) { g.items.push(['s', row]); g.hi.push(ai); continue; }
+      g = { a: row, ai: nm && !split.has(nm) ? first[nm] : ai, hi: [ai], items: [], gi: out.length }; out.push(g);
     } else {
       if (row[0] === 'i' && hid(sid, row[1])) { if (g) g.hid = true; continue; } // left out of this chapter; the arc number above still counts, so ratings and recaps keep their places
       if (!g) { g = { a: null, ai: -1, items: [], gi: out.length }; out.push(g); } g.items.push(row); }
@@ -251,6 +251,8 @@ function arcs(sid) {
   }
   return arcMemo[sid] = m;
 }
+/* Core list (data/core.json): arcs that carry the main story or rank among the era's best. A label only; nothing is hidden. */
+const isCore = (sid, g) => { const c = core[sid]; return !!(c && g && g.hi && g.hi.some(i => c.includes(i))); };
 function arcOfIssue(sid, n) { for (const g of groups(sid)) if (g.iss.some(r => r[1] === n)) return g; return null; }
 
 async function loadCat(sid) {
@@ -732,7 +734,7 @@ function arcHtml(sid, g, nx) {
     let hd = '';
     if (g.a) {
       const A = arcs(sid).get(g.ai), v = rt[g.ai], rdn = iss.filter(x => rd[x[1]] !== undefined).length;
-      const tags = [...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
+      const tags = [isCore(sid, g) ? '<span class="tag core">Core</span>' : '', ...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
       hd = `${A.event ? `<div class="evbar"><span>Event</span>${esc(A.event)}</div>` : ''}<div class="ah"><div class="t${done ? ' done-t' : ''}">${esc(g.a[2] || g.a[1])}</div>
         <div class="hbtns">${readBtn(readLink(sid, iss, g.a))}<button class="more" data-act="arcsheet" data-s="${sid}" data-a="${g.ai}" aria-label="Arc options">${I.dots}</button></div>
         <span class="s">${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
@@ -1763,6 +1765,7 @@ if ('serviceWorker' in navigator) {
     const [c, m] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/meta.json').then(r => r.json()).catch(() => null)]);
     allCh = c; meta = m || { characters: [], writers: [], events: [] };
     try { const tj = await fetch('data/twins.json'); if (tj.ok) setTwins(await tj.json()); } catch (e) { }
+    fetch('data/core.json').then(r => r.ok ? r.json() : {}).then(j => { core = j || {}; render(); }).catch(() => { });
     fetch('data/recaps.json').then(r => r.ok ? r.json() : {}).then(j => { recaps = j || {}; render(); }).catch(() => { });
   } catch (e) { app.innerHTML = '<p class="status">Couldn’t load the chapter list. Check your connection.</p>'; return; }
   allCh.forEach(c => chById[c.id] = c); applyEraVis();
