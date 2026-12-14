@@ -99,15 +99,6 @@
    "attempts": 1,
    "last": "2026-12-03"
   },
-  "72": {
-   "name": "Infamous",
-   "reason": "Magneto (2014) #1, #4 and #6 solicits only; plot unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Magneto Vol 3 1, 4, 6)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "49": {
    "name": "Genesis",
    "reason": "Wikipedia Inhuman (comics) gives only the premise (Medusa leads NuHumans); Inhuman #1-3 plot unconfirmed.",
@@ -119,13 +110,14 @@
   },
   "83": {
    "name": "Starstruck",
-   "reason": "uncannyxmen.net has Cyclops (2014) #1 and #3 (Corsair has 27 days to live) but 404 for #5; Marvel Database pages Cyclops Vol 2 4-8 missing under that name.",
+   "reason": "Cyclops (2014) #1-4 covered on uncannyxmen.net (dying Corsair and Scott stranded, bounty hunters lured in) but #5 is 404 there and on Marvel Database; ending unconfirmed.",
    "tried": [
     "uncannyxmen.net cyclops-2nd-series-1/3/5",
-    "Marvel Database issue pages via api.php (Cyclops Vol 2 4-8)"
+    "Marvel Database issue pages via api.php (Cyclops Vol 2 4-8)",
+    "uncannyxmen.net cyclops-2nd-series-2, 4, 5 (Dec. 14: #2 and #4 found, #5 still 404)"
    ],
-   "attempts": 1,
-   "last": "2026-12-03"
+   "attempts": 2,
+   "last": "2026-12-14"
   },
   "150": {
    "name": "A Pirate's Life For Me",
@@ -510,29 +502,9 @@
    ],
    "attempts": 1,
    "last": "2026-12-09"
-  },
-  "165": {
-   "name": "Techno Superior",
-   "reason": "Only solicits found: Gambit gets in over his head (#4) and a mutated Sentinel threatens the team as one X-Man considers a fatal sacrifice (#6); #5 and the outcome are unconfirmed.",
-   "tried": [
-    "Marvel Database X-Men: Gold Vol 2 4, 6 via api.php",
-    "Goodreads X-Men Gold Vol. 1 and Vol. 2 reviews"
-   ],
-   "attempts": 1,
-   "last": "2026-12-10"
   }
  },
  "118": {
-  "95": {
-   "name": "Evil Empires",
-   "reason": "Only found X-Men: Gold #12 coverage (Kologoth's backstory as a Brotherhood recruit on his own mission) and #9-10 described as Secret Empire tie-ins; plot of #9-11 and the ending unconfirmed.",
-   "tried": [
-    "Marvel Database X-Men: Gold Vol 2 9-12 via api.php",
-    "AIPT X-Men Gold #12 review and Evil Empires collection review via WP API"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
   "104": {
    "name": "Red Ledger",
    "reason": "Confirmed premise only (Black Widow dead, someone killing her enemies, Hawkeye and Winter Soldier team up); who the killer is and how #104 ends unconfirmed.",
