@@ -20,12 +20,15 @@
   },
   "52": {
    "name": "No Single Hero",
-   "reason": "Mighty Avengers Vol 2 4-5 pages missing on Marvel Database under that title; try the correct volume name or other sources.",
+   "reason": "AIPT #4 review covers only the setup (Luke Cage forms a hotline-based Mighty Avengers, Superior Spider-Man objects, Spider Hero hears troubling news from Kaluu, Inhumanity tie-in); #5 and the resolution are unconfirmed.",
    "tried": [
-    "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 4-5)"
+    "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 4-5)",
+    "AIPT Mighty Avengers #4 review",
+    "Wikipedia Mighty Avengers",
+    "Marvel Database Kaluu page"
    ],
-   "attempts": 1,
-   "last": "2026-12-03"
+   "attempts": 2,
+   "last": "2026-12-15"
   },
   "53": {
    "name": "How to M.A.I.M. a Mockingbird",
@@ -36,29 +39,11 @@
    "attempts": 1,
    "last": "2026-12-03"
   },
-  "55": {
-   "name": "Rogue Planet",
-   "reason": "Avengers (2012) #24 synopsis is fragmentary (3030 AD, Franklin Richards, Mandarin Zhang, rogue planet weapon); main thread unclear.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Avengers Vol 5 24)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "69": {
    "name": "Family Bonding",
    "reason": "Mighty Avengers (2013) #6 synopsis (Falcon catches Gideon Mace's firebomber, White Tiger's family killer) and #9 solicit only; resolution unconfirmed.",
    "tried": [
     "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 6, 9)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "70": {
-   "name": "The Last Days of Midgard",
-   "reason": "Thor: God of Thunder #24 synopsis covers Dario Agger and Broxton; #19 page missing; the Galaxy-era King Thor and Galactus thread unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Thor: God of Thunder Vol 1 19, 24)"
    ],
    "attempts": 1,
    "last": "2026-12-03"
@@ -200,13 +185,15 @@
   },
   "68": {
    "name": "Open For Business",
-   "reason": "Captain America & the Mighty Avengers #4-7 have no Marvel Database synopses (#4-7 pages appear missing under Vol 1); Slings & Arrows review gives only the Fast Five, Jason Quantrell's Cortex and a surreal turn tied to a member's past, not what happens or how it ends.",
+   "reason": "AIPT reviews confirm #4 (Axis fallout, public doubts about Sam Wilson as Captain America) and #5 (Luke and Jessica confront Cortex CEO Jason Quantrell, Power Man and White Tiger find something horrific in a refinery, a twist about Quantrell), but the twist itself and #6-7 are unconfirmed.",
    "tried": [
     "Marvel Database api.php Captain America & the Mighty Avengers Vol 1 4-7 (missing)",
-    "theslingsandarrows.com captain-america-and-the-mighty-avengers-open-for-business"
+    "theslingsandarrows.com captain-america-and-the-mighty-avengers-open-for-business",
+    "AIPT Captain America and the Mighty Avengers #4, #5 and #8 reviews",
+    "AIPT WordPress search for #6-7 (none)"
    ],
-   "attempts": 1,
-   "last": "2026-12-05"
+   "attempts": 2,
+   "last": "2026-12-15"
   },
   "23": {
    "name": "Big City",
