@@ -605,5 +605,39 @@
    "attempts": 1,
    "last": "2026-12-13"
   }
+ },
+ "120": {
+  "76": {
+   "name": "Bad Dream",
+   "reason": "Only solicits found for Moon Girl and Devil Dinosaur (2015) #38-41: Lunella's adventures in a dream world draw Sleepwalker's attention; plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses)",
+    "Marvel Database Lunella Lafayette page (history lines for #37-47 blank)",
+    "AIPT WordPress API search and Moon Girl #41 preview"
+   ],
+   "attempts": 1,
+   "last": "2026-12-15"
+  },
+  "82": {
+   "name": "No Restraints Play",
+   "reason": "AIPT trade review gives only the setup (Natasha back from the dead, New Year's Eve with Captain America, a move to a new location, child victims, fake-death cliffhangers); villain, setting and ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses)",
+    "Wikipedia Black Widow (Natasha Romanova)",
+    "AIPT Black Widow: No Restraints Play review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-15"
+  },
+  "164": {
+   "name": "Give and Take",
+   "reason": "Only the Champions (2019) #10 solicit found (the team must live up to its vow); plot of #7-10 unconfirmed.",
+   "tried": [
+    "AIPT WordPress API search (Champions 10 preview only; no Vol. 2 review)",
+    "Marvel Database issue pages via api.php (no synopses)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-15"
+  }
  }
 }
