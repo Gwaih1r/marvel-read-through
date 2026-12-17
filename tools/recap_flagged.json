@@ -1,14 +1,5 @@
 {
  "113": {
-  "37": {
-   "name": "Jester's Court",
-   "reason": "Daredevil (2011) #31-33 have only solicits (Jester returns, new law partner, Hank Pym news); plot unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Daredevil Vol 3 31-33)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "42": {
    "name": "Deadpool vs. S.H.I.E.L.D.",
    "reason": "Deadpool (2012) #21-24 solicits only (S.H.I.E.L.D. stiffs Deadpool, Preston suspected traitor); #25 page missing; ending unconfirmed.",
