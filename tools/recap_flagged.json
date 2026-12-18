@@ -86,16 +86,6 @@
    "attempts": 2,
    "last": "2026-12-14"
   },
-  "150": {
-   "name": "A Pirate's Life For Me",
-   "reason": "Cyclops (2014) #6-8 not on uncannyxmen.net under cyclops-2nd-series and missing on Marvel Database under Vol 2.",
-   "tried": [
-    "uncannyxmen.net cyclops-2nd-series-6/8",
-    "Marvel Database issue pages via api.php (Cyclops Vol 2 6-8)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "110": {
    "name": "Nova Corpse",
    "reason": "Original Sin #0 (Uatu tells Sam his father lives) and Nova #17 (gold boulder) confirmed, but Nova #13 missing and the Beta Ray Bill team-up arc unconfirmed.",
