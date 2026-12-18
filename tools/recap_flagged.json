@@ -23,12 +23,13 @@
   },
   "53": {
    "name": "How to M.A.I.M. a Mockingbird",
-   "reason": "Secret Avengers (2013) #12 solicit only and #16 missing on Marvel Database under Vol 3; plot unconfirmed.",
+   "reason": "Solicits only (Mockingbird undercover in A.I.M.'s High Council, Maria Hill strikes a deal with A.I.M., team changes in #16); who dies or quits and how the arc ends are unconfirmed. Try issue reviews (comicon, AIPT, CBR) next.",
    "tried": [
-    "Marvel Database issue pages via api.php (Secret Avengers Vol 3 12, 16)"
+    "Marvel Database issue pages via api.php (Secret Avengers Vol 3 12, 16)",
+    "Marvel Database Secret Avengers Vol 2 12, 16 via api.php (solicits only)"
    ],
-   "attempts": 1,
-   "last": "2026-12-03"
+   "attempts": 2,
+   "last": "2026-12-18"
   },
   "69": {
    "name": "Family Bonding",
