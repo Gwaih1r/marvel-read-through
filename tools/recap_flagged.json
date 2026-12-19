@@ -40,24 +40,6 @@
    "attempts": 1,
    "last": "2026-12-03"
   },
-  "50": {
-   "name": "Iron Metropolitan",
-   "reason": "Iron Man (2012) #18 synopsis (Korvac, Tony's self-reflection) and #22 (Martinelli murder, Source Control) don't cover the main arc or its end.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Iron Man Vol 5 18, 22)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "74": {
-   "name": "Rings of the Mandarin",
-   "reason": "Iron Man (2012) #23 synopsis (Macau, Source Control, Cobalt Man gets the rings) only; #28 missing; ending unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Iron Man Vol 5 23, 28)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "76": {
    "name": "Higher, Further, Faster, More",
    "reason": "Captain Marvel (2014) #1 and #6 solicits only (Spartax and Haffensye turf war); plot unconfirmed.",
@@ -93,15 +75,6 @@
    "tried": [
     "Wikipedia Original Sin (comics)",
     "Marvel Database issue pages via api.php (Nova Vol 5 13, 17)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "143": {
-   "name": "Adapt or Die",
-   "reason": "Avengers (2012) #25 (alternate Avengers, Pym's corpse) and #28 (Banner detained, Adaptoids meet Mapmakers) synopses don't tie the arc together.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Avengers Vol 5 25, 28)"
    ],
    "attempts": 1,
    "last": "2026-12-03"
@@ -690,6 +663,58 @@
    ],
    "attempts": 1,
    "last": "2026-12-16"
+  }
+ },
+ "122": {
+  "17": {
+   "name": "Fight Me",
+   "reason": "Strikeforce (2019) #7-9 have only solicits (Vridai on King Deadpool's Monster Island, Birgit, Angela in Svartalfheim); plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Strikeforce Vol 1 7-9, solicits only)",
+    "AIPT WP API search (previews only, no reviews)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-19"
+  },
+  "67": {
+   "name": "Freefall",
+   "reason": "AIPT reviews confirm Clint hunting the Hood and Bullseye joining the fight in Ronin's costume, but no source gives the ending of #6; Marvel Database has no synopses.",
+   "tried": [
+    "AIPT WP API reviews of Hawkeye: Freefall #2-6",
+    "Marvel Database Hawkeye: Freefall Vol 1 1, 6 via api.php",
+    "Wikipedia Hawkeye (Clint Barton) (post-Freefall only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-19"
+  },
+  "187": {
+   "name": "New Mutants (2019) #14-15",
+   "reason": "Comic Book Revolution #14 synopsis covers Karma's nightmare and the Shadow King gathering students, but #15 is unconfirmed.",
+   "tried": [
+    "Marvel Database New Mutants Vol 4 14-15 via api.php (no synopses)",
+    "Comic Book Revolution WP API New Mutants #14 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-19"
+  },
+  "194": {
+   "name": "World War M",
+   "reason": "Wikipedia Maestro (character) covers Maestro (2020) and War & Pax but not World War M; no issue synopses found yet.",
+   "tried": [
+    "Wikipedia Maestro (character)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-19"
+  },
+  "57": {
+   "name": "Pottersville",
+   "reason": "Marvel Database has no synopses for Doctor Doom (2019) #1-5; AIPT lists only previews and reviews of #7 and #9.",
+   "tried": [
+    "Marvel Database Doctor Doom Vol 1 1, 5 via api.php",
+    "AIPT WP API title search"
+   ],
+   "attempts": 1,
+   "last": "2026-12-19"
   }
  }
 }
