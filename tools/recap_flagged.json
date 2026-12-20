@@ -1,14 +1,5 @@
 {
  "113": {
-  "42": {
-   "name": "Deadpool vs. S.H.I.E.L.D.",
-   "reason": "Deadpool (2012) #21-24 solicits only (S.H.I.E.L.D. stiffs Deadpool, Preston suspected traitor); #25 page missing; ending unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Deadpool Vol 4 21-25)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
   "52": {
    "name": "No Single Hero",
    "reason": "AIPT #4 review covers only the setup (Luke Cage forms a hotline-based Mighty Avengers, Superior Spider-Man objects, Spider Hero hears troubling news from Kaluu, Inhumanity tie-in); #5 and the resolution are unconfirmed.",
@@ -30,33 +21,6 @@
    ],
    "attempts": 2,
    "last": "2026-12-18"
-  },
-  "69": {
-   "name": "Family Bonding",
-   "reason": "Mighty Avengers (2013) #6 synopsis (Falcon catches Gideon Mace's firebomber, White Tiger's family killer) and #9 solicit only; resolution unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Mighty Avengers Vol 2 6, 9)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "76": {
-   "name": "Higher, Further, Faster, More",
-   "reason": "Captain Marvel (2014) #1 and #6 solicits only (Spartax and Haffensye turf war); plot unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Captain Marvel Vol 8 1, 6)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
-  },
-  "49": {
-   "name": "Genesis",
-   "reason": "Wikipedia Inhuman (comics) gives only the premise (Medusa leads NuHumans); Inhuman #1-3 plot unconfirmed.",
-   "tried": [
-    "Wikipedia Inhuman (comics)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
   },
   "83": {
    "name": "Starstruck",
