@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.4.0';
+const APP_VERSION = '4.4.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -133,7 +133,7 @@ function logo(k, n = 3) {
   return `<svg class="lg" width="${k}" height="${k}" viewBox="0 0 100 100" aria-hidden="true">${cols.map((c, j) => { const i = cols.length - 1 - j, up = c === '#FF3B4E' ? 14 : 0; return `<rect class="lg-i" x="${14 + st * i}" y="${37 - st * 2 / 3 * i - up}" width="42" height="${18 + up}" rx="1.5" fill="${c}"/>`; }).join('')}<path class="lg-s" d="M56 48 90 25.3V67.3L56 90Z"/><rect class="lg-b" x="12" y="48" width="46" height="42" rx="3"/><rect class="lg-h" x="25" y="62" width="20" height="8" rx="4"/></svg>`;
 }
 /* "Amazing Spider-Man (1999) #52" -> series, volume year and issue number, so the number can be set big on its own. */
-function splitIssue(t) { const m = /^(.*?)(?:\s*\((\d{4})\))?\s+#(.+)$/.exec(t || ''); return m ? { series: m[1], year: m[2] || '', num: '#' + m[3] } : { series: t || '', year: '', num: '' }; }
+function splitIssue(t) { const m = /^(.*?)(?:\s*\((\d{4}(?:-\d{4})?)\))?\s+#(.+)$/.exec(t || ''); return m ? { series: m[1], year: m[2] || '', num: '#' + m[3] } : { series: t || '', year: '', num: '' }; }
 /* Issue title with the volume year and number kept together, so a wrapped line never strands a lone number. */
 function titleHtml(t) { const si = splitIssue(t); return si.num ? `${esc(si.series)} <span class="nb">${si.year ? '(' + si.year + ') ' : ''}${esc(si.num)}</span>` : esc(t); }
 const numCls = n => n.length > 5 ? ' xlong' : n.length > 3 ? ' long' : '';

@@ -29,6 +29,8 @@ A card is one Continuity Guide entry. An arc row with a release date starts a ne
 
 `tools/guide_update_2026_12_21.py` lined up all 35 Modern and DC chapters with the guide: every guide entry has one entry here, in the same order. The app differs on purpose where the guide has a wrong date or volume year, where the guide leaves an arc untitled and the real title is known, and where one entry holds separate stories (Generations inside Secret Empire, the three acts of No Surrender). Pre-Modern chapters weren't part of that pass.
 
+Second volumes: when a series relaunched within a year of its first volume, the guide gives both the same name and year (Uncanny Avengers (2015) #1 is two comics). The later volume carries its year range here, `Uncanny Avengers (2015-2017) #1`, which is how Marvel's app and League of Comic Geeks list it. The nightly League of Comic Geeks sync matches by title, so any title that appears twice outside Pre-Modern has to be the same comic. `tools/volumes_2026_12_21.py` made that change and fixed 18 Marvel app links that opened the wrong comic, mostly the first volume. To check a link by hand, `marvelcomicsapp.com/issues/<viewer id>` shows the comic's title and release date.
+
 ## Look (4.0, Dec. 7, 2026)
 
 Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.

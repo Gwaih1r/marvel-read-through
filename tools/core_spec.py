@@ -155,7 +155,7 @@ KEEP = {
  "Ms. Marvel (2014)": ALL, "Ms. Marvel (2015)": ALL,
  "Moon Knight (2014)": R((1, 6)), "Moon Knight (2016)": R((1, 14)),
  "Vision (2016)": ALL,
- "The Unbeatable Squirrel Girl (2015)": ALL, "Unbeatable Squirrel Girl (2015)": ALL,
+ "The Unbeatable Squirrel Girl (2015)": ALL, "The Unbeatable Squirrel Girl (2015-2019)": ALL,
  "Venom (2018)": ALL,
 
  # ---------- Ultimate (2000-2014) ----------
