@@ -9,13 +9,17 @@ Usage: python3 tools/recap_todo.py [chapter_id ...]
   --flagged lists every flagged arc, oldest and least-tried first.
 
 Recaps live in data/recaps.json as {"<chapter_id>": {"<arc_key>": "One sentence."}}.
-arc_key is the index of the FIRST arc header in that chapter file with the same arc
-name (column 3 of an "a" row), counting "a" rows from 0. Arcs that share a name share
-one key and one recap, unless the name is in the chapter's "split" list in chapters.json:
-then each separate run of that name gets its own key, and a dated header starts a new run. Each line printed below is: arc_key | arc name | every series
+arc_key is the index of the card's first arc header in that chapter file, counting "a" rows from 0.
+A header with a release date is a new guide entry and starts a card; inside an entry each new arc
+title starts one too. Cards with the same title AND the same series are one arc in parts and share
+the first part's key. Cards that only share a title (Dark Reign, Last Days) each get their own key
+and recap, and so does a tie-in that sits apart from its event (an event is a card with more than
+three series). Chapters that don't come from the Continuity Guide (Star Wars, Absolute) go by title
+alone. A chapter's "join" list in chapters.json names the few titles kept on one card across
+entries. This matches groups() in app.js. Each line printed below is: arc_key | arc name | every series
 range filed under that name | release dates.
 """
-import json, os, sys
+import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 recaps = json.load(open(os.path.join(ROOT, 'data', 'recaps.json')))
@@ -40,30 +44,39 @@ if '--flagged' in sys.argv:
     sys.exit(0)
 
 
-SPLIT = {c['id']: set(c.get('split', [])) for c in json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))}
+CHS = {c['id']: c for c in json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))}
+
+
+def ser(t):
+    return re.sub(r' Annual$', '', re.sub(r'\s*[(#].*$', '', t or '')).strip()
 
 
 def arcs(sid):
     rows = json.load(open(os.path.join(ROOT, 'data', f'c{sid}.json')))
-    split = SPLIT.get(sid, set())
-    out, first, ai, last = {}, {}, -1, None
+    ch = CHS.get(sid, {})
+    guide, join = 'continuityguide.net' in ch.get('url', ''), set(ch.get('join', []))
+    cards, ai = [], -1
     for r in rows:
         if r[0] != 'a':
             continue
         ai += 1
-        # Untitled, undated headers belong to the guide entry above them.
-        if last is not None and not r[2] and not r[3]:
-            out[last]['series'].append(r[1])
+        nm = r[2]
+        same = bool(cards) and cards[-1]['title'] == nm
+        if cards and ((not nm or same) if not r[3] else bool(nm) and same and (not guide or nm in join)):
+            cards[-1]['series'].append(r[1])
             continue
-        name = r[2] or r[1]
-        # Names in the chapter's "split" list share a key only within one unbroken run (same as the app).
-        if r[2] in split:
-            key = last if last is not None and out[last]['name'] == name and not r[3] else ai
-        else:
-            key = first.setdefault(name, ai) if r[2] else ai
-        a = out.setdefault(key, {'name': name, 'series': [], 'dates': r[3]})
-        a['series'].append(r[1])
-        last = key
+        cards.append({'key': ai, 'title': nm, 'name': nm or r[1], 'series': [r[1]], 'dates': r[3]})
+    out, seen = {}, {}
+    for c in cards:
+        mine = {ser(x) for x in c['series']}
+        part = next((o for o in seen.get(c['title'], [])
+                     if not guide or (len(mine) < 4 and o[2] < 4 and o[1] & mine)), None) if c['title'] else None
+        if part:
+            part[1].update(mine)
+            out[part[0]]['series'] += c['series']
+            continue
+        seen.setdefault(c['title'], []).append((c['key'], mine, len(mine)))
+        out[c['key']] = {'name': c['name'], 'series': c['series'], 'dates': c['dates']}
     return out
 
 

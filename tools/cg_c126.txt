@@ -50,7 +50,7 @@ l 23448 Ghost Rider Annual (2023) #1
 l 33833 Ghost Rider (2022) #19-21
 #13
 d 25 Oct 2023 - 22 Nov 2023
-n Note: The internal chronology doesn’t make total sense.
+n The internal chronology doesn’t make total sense.
 l 23528 Hallows’ Eve: The Big Night (2023) #1
 t Rek-Rap Story-Time Adventure
 l 34130 Amazing Spider-Man (2022) #36-38
@@ -60,7 +60,7 @@ t Bad Blood
 l 34820 Miles Morales: Spider-Man (2022) #8-12
 #15 EVENT Gang War
 d 8 Nov 2023 - 6 Mar 2024
-n Note: Spider-Man’s appearances in the various titles doesn’t make much sense with the ASM through line.
+n Spider-Man’s appearances in the various titles doesn’t make much sense with the ASM through line.
 l 23590 Punisher (2023) #1-2
 l 23623 Luke Cage: Gang War (2023) #1
 l 23618 Amazing Spider-Man: Gang War - First Strike (2023) #1
@@ -114,7 +114,7 @@ d 28 Feb 2024
 l 23838 Women of Marvel (2024) #1
 #24
 d 4 Sep 2024 - 12 Feb 2025
-n Note: Follows the previous arc pretty closely, but we jump in time.
+n Follows the previous arc pretty closely, but we jump in time.
 t The Dragon’s Challenge
 l 23568 Spider-Boy (2023) #11-16
 #25
@@ -153,109 +153,109 @@ d 28 Feb 2024 - 17 Apr 2024
 t Retribution
 l 23242 Miles Morales: Spider-Man (2022) #17-19
 #33
-d 3 Apr 2024 - 23 Aug 2024
-t Blood Bond
-l 23925 Deadpool (2024) #1-5
-#34
 d 6 Mar 2024 - 4 Sep 2024
-n Note: Skip Weapon X-Traction.
+n Skip Weapon X-Traction.
 t Arachnobatics
 l 23849 The Spectacular Spider-Men (2024) #1-7
-#35
+#34
 d 6 Mar 2024 - 28 Aug 2024
 t Trying to Come Home
 l 23435 Captain America (2023) #7-13
-#36
+#35
 d 17 Apr 2024 - 17 Jul 2024
 t Reuben’s Train
 l 23947 Giant-Size Hulk (2024) #1
 t Soul Cages
 l 35294 Incredible Hulk (2023) #12-14
-#37
+#36
 d 13 Mar 2024 - 21 Aug 2024
 l 23887 Ghost Rider: Final Vengeance (2024) #1-6
-#38
+#37
 d 20 Mar 2024 - 17 Apr 2024
 l 23634 Spider-Woman (2023) #5-6
-#39
+#38
 d 16 Oct 2024 - 10 Dec 2024
 t Strange Love
 l 23859 The Spectacular Spider-Men (2024) #8-15
-#40
+#39
 d 17 Jan 2024 - 4 Sep 2024
 t Hell to Pay
 l 35413 Daredevil (2023) #5-9
 l 24078 Giant-Size Daredevil (2024) #1
 t Last Rites
 l 35417 Daredevil (2023) #10-13
-#41
+#40
 d 6 Mar 2024 - 14 Aug 2024
 t All In
 l 26396 Sensational She-Hulk #6-10
-#42
+#41
 d 28 Feb 2024 - 8 May 2024
 t Imperius Rex!
 l 23841 Giant-Size Fantastic Four (2024) #1
 t Fortune Favors the Fantastic
 l 23227 Fantastic Four (2022) #18-20
-#43
+#42
 d 24 Jan 2024 - 1 May 2024
 t All Trials Are One
 l 35397 Immortal Thor (2023) #6-9
 l 23955 Roxxon Presents: Thor (2024) #1
 l 35400 Immortal Thor (2023) #10
-#44
+#43
 d 2 Oct 2024 - 26 Mar 2025
 t Last Rites
 l 23400 Daredevil (2023) #14-19
-#45
+#44
 d 13 Mar 2024 - 26 Jun 2024
 t Broken Arrow
 l 23900 Black Widow & Hawkeye (2024) #1-4
-#46
+#45
 d 13 Mar 2024 - 27 Mar 2024
 l 34155 Amazing Spider-Man (2022) #45-46
-#47
+#46
 d 27 Mar 2024 - 21 Jun 2024
 l 23919 Jackpot & Black Cat (2024) #1-4
-#48
+#47
 d 17 Dec 2008 - 31 Jul 2024
-n Note: Only the first story.
+n Only the first story.
 t The Punch
 l 22312 Amazing Spider-Man Family (2008) #3
 l 23924 Spider-Man: Shadow of the Green Goblin (2024) #1-4
-#49
+#48
 d 22 May 2024 - 4 Sep 2024
 t The End of All Songs
 l 35721 Immortal Thor (2023) #11-15
-#50
+#49
 d 30 Oct 2024 - 18 Dec 2024
 t Broxton Rising
 l 23443 Captain America (2023) #14-16
+#50
+d 21 Feb 2024 - 6 Nov 2024
+n The Spider-Men story in Web of Spider-Man #1 doesn’t fit here chronologically, so see that as a flashback.
+t Spider-Society
+l 23824 Edge of Spider-Verse (2024) #1-3
+l 23913 Web of Spider-Man (2024) #1
+l 23826 Edge of Spider-Verse (2024) #4
+t Enter...the Spider-Versers
+l 24322 Spider-Society (2024) #1-4
 #51
 d 15 May 2024
 t Retribution
 l 23244 Miles Morales: Spider-Man (2022) #20
 #52
-d 21 Feb 2024 - 20 Mar 2024
-n Note: The Spider-Men story in this issue doesn’t fit here chronologically, so see that as a flashback.
-t Spider-Society
-l 23824 Edge of Spider-Verse (2024) #1
-l 23913 Web of Spider-Man (2024) #1
-#53
 d 10 Apr 2024 - 24 Apr 2024
 l 34154 Amazing Spider-Man (2022) #47-48
-#54
+#53
 d 3 Jan 2024 - 3 Apr 2024
 t Blood Hunt
 l 35015 Doctor Strange (2023) #11-14
-#55
+#54
 d 3 Jan 2024 - 1 May 2024
 t New Moon
 l 36021 Vengeance of the Moon Knight (2024) #1-5
-#56 EVENT Blood Hunt
+#55 EVENT Blood Hunt
 d 1 May 2024 - 31 Jul 2024
 l 23952 Free Comic Book Day 2024: Blood Hunt/X-Men (2024) #1
+n Read only the Blood Hunt part of this issue. You’ll get back to the X-Men story in the next chapter.
 l 23968 Blood Hunt (2024) #1
 l 36031 Dracula: Blood Hunt (2024) #1
 l 23229 Fantastic Four (2022) #21
@@ -297,27 +297,26 @@ l 23976 Strange Academy: Blood Hunt (2024) #3
 l 23232 Fantastic Four (2022) #22
 l 24164 Werewolf by Night: Blood Hunt (2024) #1
 l 24011 Midnight Sons: Blood Hunt (2024) #3
-#57
+#56
 d 14 Aug 2024 - 11 Sep 2024
 t Blood Hunt
 l 23714 Vengeance of the Moon Knight (2024) #8-9
-#58
+#57
 d 20 Mar 2024 - 1 May 2024
 t The Assembly
 l 23641 Spider-Woman (2023) #7-10
+#58
+d 1 May 2024 - 24 Jul 2024
+l 35557 Deadpool & Wolverine: WWIII (2024) #1-3
 #59
 d 22 May 2024 - 11 Sep 2024
 t Haunted
 l 23996 Spider-Gwen: The Ghost-Spider (2024) #1-5
 #60
-d 27 Mar 2024 - 29 May 2024
-t Spider-Society
-l 23820 Edge of Spider-Verse (2024) #2-4
-#61
 d 15 May 2024 - 11 Sep 2024
 t The King in Purple
 l 23977 Venom: Separation Anxiety (2024) #1-5
-#62 EVENT Venom War
+#61 EVENT Venom War
 d 3 Jul 2024 - 27 Nov 2024
 l 33576 Venom (2021) #35
 l 24288 Black Widow: Venomous (2024) #1
@@ -350,9 +349,13 @@ l 24484 Venom War: Deadpool (2024) #3
 l 24452 Venom War: Wolverine (2024) #3
 l 24338 Venom War: Spider-Man (2024) #4
 l 24613 Venom War: It’s Jeff! (2024) #1
-#63
+#62
 d 19 Jun 2024 - 11 Sep 2024
 l 24091 Venomverse Reborn (2024) #1-4
+#63
+d 3 Apr 2024 - 23 Aug 2024
+t Blood Bond
+l 23925 Deadpool (2024) #1-5
 #64
 d 4 May 2024 - 31 Jul 2024
 l 23954 Free Comic Book Day: 2024: Ultimate Universe/Spider-Man (2024) #1
@@ -381,51 +384,35 @@ l 24496 Avengers Annual (2024) #1
 d 3 Jul 2024 - 31 Jul 2024
 l 24161 Annihilation 2099 (2024) #1-5
 #69
-d 10 Jul 2024 - 6 Nov 2024
-l 36034 X-Men: Wedding Special (2024) #1
-t Homecoming
-l 24199 X-Men (2024) #1-7
+d 3 Jul 2024 - 5 Mar 2025
+t Leave Home
+l 24123 Moon Knight: Fist of Khonshu (2024) #0-6
 #70
 d 17 Jul 2024 - 16 Oct 2024
 t Bloody Reunion
 l 24233 Daredevil: Woman Without Fear (2024) #1-4
 #71
-d 17 Jul 2024 - 20 Nov 2024
-t Orbital Resonance
-l 36042 Phoenix (2024) #1-5
-#72
 d 17 Jul 2024 - 12 Mar 2025
 t Last King of Atlantis
 l 24224 Namor (2024) #1-8
+#72
+d 22 Jul 2024 - 5 Aug 2024
+t Don’t Sound Like No Sonnet
+l 24041 X-Men: From the Ashes Infinity Comic (2024) #7-9
 #73
-d 24 Jul 2024 - 13 Nov 2024
-t What Comes Next Will Be Marvelous
-l 24263 NYX (2024) #1-5
-#74
-d 31 Jul 2024 - 6 Nov 2024
-t Fractures
-l 24283 X-Force (2024) #1-5
-#75
 d 7 Aug 2024
 l 35026 Doctor Strange (2023) #18
-#76
+#74
 d 7 Aug 2024 - 17 Nov 2024
 t City of Idols
 l 35301 Incredible Hulk (2023) #15-19
-#77
-d 7 Aug 2024 - 27 Nov 2024
-t Red Wave
-l 24306 Uncanny X-Men (2024) #1-6
-#78
-d 7 Aug 2024 - 19 Mar 2025
-t Storm
-l 23292 Avengers (2023) #17-24
-#79
-d 14 Aug 2024 - 16 Oct 2024
+#75
+d 14 Aug 2024 - 20 Nov 2024
 t Blood Hunt
-l 23247 Miles Morales: Spider-Man (2022) #23-25
+l 23247 Miles Morales: Spider-Man (2022) #23
 l 24359 Miles Morales: Spider-Man Annual (2024) #1
-#80
+l 23248 Miles Morales: Spider-Man (2022) #24-26
+#76
 d 14 Aug 2024 - 30 Oct 2024
 t Dead Wrong
 l 34167 Amazing Spider-Man (2022) #55-60

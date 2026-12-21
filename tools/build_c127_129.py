@@ -1,6 +1,6 @@
 """Build Modern Chapters 27 to 29 (One World Under Doom, New Ultimate, Armageddon) and their events in data/meta.json.
 Input: tools/cg_c127.txt, cg_c128.txt and cg_c129.txt, dumps of continuityguide.net/owud, /newultimate and /armageddon
-taken Dec. 7, 2026, while the guide still marked all three chapters "under construction". One line per element:
+taken Dec. 7, 2026 (Chapter 27 again on Dec. 21), while the guide still marked all three chapters "under construction". One line per element:
   #<entry> [EVENT <name> | CROSS <name>]  a guide entry (one card on the site); EVENT marks the site's event banners,
                                           CROSS its crossover banners (the name labels series lines with no arc title)
   d <dates>                 release dates for the entry
@@ -21,6 +21,7 @@ FIX = {'Free Comic Book Day: 2024: Ultimate Universe/Spider-Man (2024)': 'Free C
        'Punisher Vs. Spider-Man (2026)': 'Punisher vs. Spider-Man (2026)'}
 DATEFIX = {'22 Jul 2026 - 1 Jan 1990': '22 Jul 2026'}  # Marc Spector: Moon Knight #6-10 ends before it starts
 NOTES = {'Now read the X-Men part of this issue.': 'This time, read the X-Men story in this one.',
+         'This takes place just after the Blood Hunt event, but is best read here among other arcs released at the same date.': "Happens right after Blood Hunt, but reads best here with the arcs that came out around it.",
          'Read only the final story of this issue.': 'Only read the last story in this one.'}
 
 # Lead character for series Longbox hasn't seen before: first matching rule wins

@@ -9024,11 +9024,6 @@
   "status": "Verified",
   "note": "Comic Vine and Marvel.com agree"
  },
- "Civil War: Choosing Sides (2006) #0": {
-  "writers": "Ed Brubaker; Matt Fraction; Marc Guggenheim; Robert Kirkman; Michael Avon Oeming; Ty Templeton; Jim McCann",
-  "status": "Verified",
-  "note": "Comic Vine and Marvel.com agree on Brubaker, Fraction, Guggenheim, Kirkman, Oeming and Templeton; Comic Vine adds Jim McCann. Both sources number the one-shot #1"
- },
  "Ms. Marvel (2006) #6": {
   "writers": "Brian Reed",
   "status": "Verified",
@@ -17873,5 +17868,10 @@
   "writers": "Fred Van Lente; Greg Weisman",
   "status": "Verified",
   "note": "Comic Vine and Marvel.com agree"
+ },
+ "Civil War: Choosing Sides (2006) #1": {
+  "writers": "Ed Brubaker; Matt Fraction; Marc Guggenheim; Robert Kirkman; Michael Avon Oeming; Ty Templeton; Jim McCann",
+  "status": "Verified",
+  "note": "Comic Vine and Marvel.com agree on Brubaker, Fraction, Guggenheim, Kirkman, Oeming and Templeton; Comic Vine adds Jim McCann. Both sources number the one-shot #1"
  }
 }

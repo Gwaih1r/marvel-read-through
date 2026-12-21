@@ -6,10 +6,10 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 
 - `index.html`, `app.js`, `app.css`: the app
 - `config.js`: Firebase web config (public values; the Firestore rules protect the data)
-- `data/chapters.json`: chapter list, years and summaries. An optional `split` list names arc titles that the guide reuses for separate arcs in that chapter (Chapter 26 has "Blood Hunt"): each guide entry with that name gets its own card, rating and recap
+- `data/chapters.json`: chapter list, years and summaries. An optional `join` list names arc titles that stay on one card across two guide entries (Chapter 14 has "Friend From Foe", one story told in The Punisher #9 and Black Widow #9)
 - `data/c100.json` to `data/c129.json`: each chapter's reading order. Rows are `["a", series, arc, release dates]` for an arc, `["n", text]` for a guide note and `["i", number, issue, arc, release]` for an issue
-- `tools/build_c127_129.py`: builds Chapters 27 to 29 (One World Under Doom, New Ultimate, Armageddon) from `tools/cg_c127.txt` to `tools/cg_c129.txt`, dumps of the guide pages taken Dec. 7, 2026 while the guide marked all three "under construction," and adds their events to data/meta.json. Rerun it from fresh dumps when the guide finishes them, and check what moved before pushing, since check marks are keyed by issue number
-- `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page, and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
+- `tools/build_c127_129.py`: builds Chapters 27 to 29 (One World Under Doom, New Ultimate, Armageddon) from `tools/cg_c127.txt` to `tools/cg_c129.txt`, dumps of the guide pages taken Dec. 7, 2026 (Chapter 27 again Dec. 21) while the guide marked all three "under construction," and adds their events to data/meta.json. Rerun it from fresh dumps when the guide finishes them, and check what moved before pushing, since check marks are keyed by issue number
+- `tools/build_c126.py`: builds Chapter 26, Blood Hunt, from `tools/cg_c126.txt`, a dump of the guide page (Dec. 21, 2026), and adds its Gang War, Blood Hunt and Venom War events to data/meta.json
 - `data/c301.json` to `data/c312.json`: the Star Wars chapters, built by `tools/build_starwars.py` from `tools/starwars_cbro.txt`. Arc rows add a sixth field, the galactic year (BBY negative), and issue rows add an eighth, the issue's Marvel app id (0 when the reading order has no link)
 - `data/c401.json` to `data/c407.json`: Star Wars Legends, one chapter per era on the [Dark Horse order](https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/), built by `tools/build_starwars_legends.py` from `tools/starwars_legends_cbro.txt` in the same row format. Marvel's original Star Wars series (1977-86, #108 from 2019), its Annuals and the 1983 Return of the Jedi adaptation are woven in by Wookieepedia's Timeline of Legends media (`tools/starwars_legends_wookieepedia.txt`)
 - Retired Dec. 7, 2026: the Ultimate tab (`data/c501.json` to `data/c504.json`, built by `tools/build_ultimate.py` from Comic Book Herald's order). The guide's Chapter 28, New Ultimate, carries that run now; the build script and its source stay in `tools/` if the tab ever comes back
@@ -23,13 +23,19 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
 
+## Arc cards (4.4, Dec. 21, 2026)
+
+A card is one Continuity Guide entry. An arc row with a release date starts a new entry, so it starts a new card; inside an entry, each new arc title starts one too. An arc the guide breaks up (same title, same series) shows as "Part 1 of 2", and its recap stays hidden until every part is read. Cards that only share a title, like the Dark Reign tie-ins, are separate arcs with their own recaps, and a tie-in is never tied to its event's card. Chapters from other orders (Star Wars, Absolute) date every line, so there a run of lines with one title is one card. `groups()` in `app.js` and `arcs()` in `tools/recap_todo.py` hold the same rule and have to change together.
+
+`tools/guide_update_2026_12_21.py` lined up all 35 Modern and DC chapters with the guide: every guide entry has one entry here, in the same order. The app differs on purpose where the guide has a wrong date or volume year, where the guide leaves an arc untitled and the real title is known, and where one entry holds separate stories (Generations inside Secret Empire, the three acts of No Surrender). Pre-Modern chapters weren't part of that pass.
+
 ## Look (4.0, Dec. 7, 2026)
 
-Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, a diary of recently finished arcs and the ratings spread.
+Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.
 
 ## Stats
 
-Stats (4.1): Overview leads with progress through the era and its forecast, a four-number strip, a 30-day chart with the goal line, the calendar and chapters with covers. Pace has a weekly area chart, personal bests, goal days hit, weekday averages and streak history. Ratings adds Your taste (people you read most, plotted by your average rating). Universe and People rank characters and writers as leaderboards. Milestones shows badges for issues, streaks, ratings, finished chapters and events, and writers you're caught up on (by credited issues). Wrapped is a set of story cards you swipe through.
+Stats (4.1): Overview leads with progress through the era and its forecast, a four-number strip, a 30-day chart with the goal line, the calendar and chapters with covers. Pace has a weekly area chart, personal bests, goal days hit, weekday averages and streak history. Universe and People rank characters and writers as leaderboards. Milestones shows badges for issues, streaks, finished arcs, finished chapters and events, and writers you're caught up on (by credited issues). Wrapped is a set of story cards you swipe through.
 
 Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
 
@@ -45,7 +51,7 @@ Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c2
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0) and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating. Ratings came out of the app in v4.4.0; the saved ones stay here and in backups, and nothing shows them. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0) and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
 
 Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
 

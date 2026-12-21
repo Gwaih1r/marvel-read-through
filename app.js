@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.3.0';
+const APP_VERSION = '4.4.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -22,7 +22,6 @@ const fmt = n => Math.round(n).toLocaleString('en-US');
 const plural = (n, w, p) => fmt(n) + ' ' + (n === 1 ? w : (p || w + 's'));
 const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-const starTxt = v => '★'.repeat(Math.floor(v)) + (v % 1 ? '½' : '');
 const FULLMON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /* "1 Nov 1998 - 1 Jun 1999" -> "November 1998 to June 1999"; same year -> "March to August 2003" */
 function pubRange(s) {
@@ -101,7 +100,6 @@ const segSwitch = (L, cur, act, label, cls) => `<div class="seg erasw${cls ? ' '
 const uniSwitch = () => multiUni() ? segSwitch(uniList(), uni(), 'uni', 'Universe', 'unisw') : '';
 const ERA_SHOWN = ['pre', 'modern', 'ult', 'n52', 'reb', 'abs', 'swl', 'sw']; // switch order: Ultimate sits right of Modern and Legends left of Canon (Kyle's calls, Nov. 29, 2026); the reading plan still goes Canon first
 const eraSwitch = () => { const E = uniEras().filter(([k]) => eraCh(k).length).sort((a, b) => ERA_SHOWN.indexOf(a[0]) - ERA_SHOWN.indexOf(b[0])); return E.length > 1 ? segSwitch(E, era, 'era', 'Era', multiUni() ? 'erasub' : '') : ''; };
-const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 
 const I = {
   photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg>',
@@ -119,7 +117,6 @@ const I = {
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
-  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
   share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg>',
   flame: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
@@ -140,18 +137,16 @@ function splitIssue(t) { const m = /^(.*?)(?:\s*\((\d{4})\))?\s+#(.+)$/.exec(t |
 /* Issue title with the volume year and number kept together, so a wrapped line never strands a lone number. */
 function titleHtml(t) { const si = splitIssue(t); return si.num ? `${esc(si.series)} <span class="nb">${si.year ? '(' + si.year + ') ' : ''}${esc(si.num)}</span>` : esc(t); }
 const numCls = n => n.length > 5 ? ' xlong' : n.length > 3 ? ' long' : '';
-const STAR = 'M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z';
-const starSvg = fill => `<svg viewBox="0 0 24 24"><defs><clipPath id="h"><rect width="12" height="24"/></clipPath></defs><path class="bg" d="${STAR}"/>${fill === 1 ? `<path class="fg" d="${STAR}"/>` : fill === .5 ? `<path class="fg" d="${STAR}" clip-path="url(#h)"/>` : ''}</svg>`;
 
 /* ================= state ================= */
 let core = {}, recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
 let user = null, canWrite = false, fb = null, lastServer = null;
 const dirty = {}, timers = {}, open = {};
-let sf = { w: '', c: '', e: '', r: '', s: '' };
+let sf = { w: '', c: '', e: '', s: '' };
 let lastUndo = null, popKey = '', filter = 'all', statTab = 'overview', q = '', authErr = '', importPending = null, swWaiting = null;
 const chById = {}, evIdx = {};
 /* Hiding an era (Settings > Eras). `allCh` is every chapter the app knows; `chapters` is what the screens show.
-   A hidden era's check marks, dates, ratings, notes and covers stay loaded and synced in Firestore,
+   A hidden era's check marks, dates, notes and covers stay loaded and synced in Firestore,
    untouched, so turning it back on brings everything back as it was. Backups always cover every chapter. */
 const preHidden = () => !!appSettings.hidePre;
 function applyEraVis() {
@@ -210,23 +205,33 @@ function nextUp(sid) {
 }
 function streakFrom(m) { const d = new Date(); if (!m[iso(d)]) d.setDate(d.getDate() - 1); let s = 0; while (m[iso(d)]) { s++; d.setDate(d.getDate() - 1); } return s; }
 
-/* Arc groups: consecutive headers with the same arc name merge into one card;
-   every header with the same name in a chapter shares one rating key (the first index),
-   except names listed in the chapter's "split", where each separate run keeps its own key. */
 const groupMemo = {};
+/* One card per guide entry. A header with a release date is a new entry on the Continuity Guide, so it always starts a card. Inside
+   an entry each new arc title starts one too, while untitled lines and repeats of the same title stay on the card above. The one
+   exception is a chapter's `join` list: titles of a single story told across two books, kept together the way it reads.
+   Chapters built from other orders (Star Wars, Absolute) date every line, so there a run of lines with one title is one card. */
+const serKey = t => String(t || '').replace(/\s*[(#].*$/, '').replace(/ Annual$/, '').trim();
 function groups(sid) {
   if (groupMemo[sid]) return groupMemo[sid];
   const rows = cat[sid]; if (!rows) return [];
-  const out = [], first = {}, split = new Set((chById[sid] && chById[sid].split) || []); let g = null, ai = -1;
+  const out = [], ch = chById[sid] || {}, guide = /continuityguide\.net/.test(ch.url || ''), join = new Set(ch.join || []); let g = null, ai = -1;
   for (const row of rows) {
     if (row[0] === 'a') {
-      ai++; const nm = row[2]; if (nm && first[nm] === undefined) first[nm] = ai;
-      if (g && g.a && nm && g.a[2] === nm && !(split.has(nm) && row[3])) { g.items.push(['s', row]); g.hi.push(ai); continue; } // a dated header is a new guide entry
-      if (g && g.a && !nm && !row[3]) { g.items.push(['s', row]); g.hi.push(ai); continue; }
-      g = { a: row, ai: nm && !split.has(nm) ? first[nm] : ai, hi: [ai], items: [], gi: out.length }; out.push(g);
+      ai++; const nm = row[2], same = g && g.a && nm === g.a[2];
+      if (g && g.a && (row[3] && guide ? same && join.has(nm) : row[3] ? nm && same : !nm || same)) { g.items.push(['s', row]); g.hi.push(ai); continue; }
+      g = { a: row, ai, hi: [ai], items: [], gi: out.length }; out.push(g);
     } else {
-      if (row[0] === 'i' && hid(sid, row[1])) { if (g) g.hid = true; continue; } // left out of this chapter; the arc number above still counts, so ratings and recaps keep their places
+      if (row[0] === 'i' && hid(sid, row[1])) { if (g) g.hid = true; continue; } // left out of this chapter; the arc number above still counts, so recaps keep their places
       if (!g) { g = { a: null, ai: -1, items: [], gi: out.length }; out.push(g); } g.items.push(row); }
+  }
+  // An arc the guide breaks up and comes back to later (same title, same series) is one story in parts: the parts share an arc number.
+  // A card with more than three series on it is an event, and a tie-in elsewhere under the event's name is its own arc.
+  const seen = {};
+  for (const x of out) {
+    if (!x.a || !x.a[2]) continue;
+    const ser = new Set([x.a, ...x.items.filter(r => r[0] === 's').map(r => r[1])].map(r => serKey(r[1]))), L = seen[x.a[2]] || (seen[x.a[2]] = []);
+    const t = L.find(o => !guide || (ser.size < 4 && o.n < 4 && [...ser].some(k => o.ser.has(k))));
+    if (t) { x.ai = t.g.ai; ser.forEach(k => t.ser.add(k)); t.parts.push(x); x.parts = t.g.parts = t.parts; } else L.push({ g: x, ser, n: ser.size, parts: [x] });
   }
   for (const x of out) if (x.hid) { // drop a series line (and its notes) once every issue under it has been left out
     const keep = []; let seg = [], sub = false;
@@ -237,14 +242,14 @@ function groups(sid) {
   for (const x of out) x.iss = x.items.filter(r => r[0] === 'i');
   return groupMemo[sid] = out.filter(x => !(x.hid && !x.iss.length));
 }
-/* All arcs of a chapter keyed by rating key, with every issue that shares the key. */
+/* All arcs of a chapter keyed by arc number, with the issues of every part. Recaps and notes are stored under the same number. */
 const arcMemo = {};
 function arcs(sid) {
   if (arcMemo[sid]) return arcMemo[sid];
   const m = new Map();
   for (const g of groups(sid)) {
     if (g.ai < 0) continue;
-    if (!m.has(g.ai)) m.set(g.ai, { sid, ai: g.ai, name: g.a[2] || g.a[1], series: g.a[1], dates: g.a[3], iss: [], gi: g.gi });
+    if (!m.has(g.ai)) m.set(g.ai, { sid, ai: g.ai, name: g.a[2] || g.a[1], series: g.a[1], dates: g.a[3], iss: [], gi: g.gi, parts: g.parts });
     m.get(g.ai).iss.push(...g.iss);
   }
   for (const a of m.values()) {
@@ -257,6 +262,9 @@ function arcs(sid) {
 }
 /* Core list (data/core.json): arcs that carry the main story or rank among the era's best. A label only; nothing is hidden. */
 const isCore = (sid, g) => { const c = core[sid]; return !!(c && g && g.hi && g.hi.some(i => c.includes(i))); };
+/* An arc counts as finished once every part of it is read. */
+const arcDone = (sid, g) => { const a = arcs(sid).get(g.ai), rd = P(sid).reads; return !!a && a.iss.length > 0 && a.iss.every(r => rd[r[1]] !== undefined); };
+const partOf = g => g.parts ? `Part ${g.parts.indexOf(g) + 1} of ${g.parts.length}` : '';
 function arcOfIssue(sid, n) { for (const g of groups(sid)) if (g.iss.some(r => r[1] === n)) return g; return null; }
 
 async function loadCat(sid) {
@@ -278,7 +286,7 @@ async function loadAll() { if (allLoaded) return; await Promise.all(chapters.map
    Check marks and ratings live in the public `progress` collection. Notes and cover photos live in
    `private`, which only the signed-in owner can read. Until the database rules allow `private`,
    notes and covers stay where they used to be, in `progress`. */
-const FIELDS = ['reads', 'ratings', 'notes'];
+const FIELDS = ['reads', 'ratings', 'notes']; // ratings: no longer shown anywhere (Kyle rates on League of Comic Geeks since 4.4.0), but the saved ones stay put and stay in backups
 const base = {}, held = {}, legacyNotes = {}, legacyCovers = {}, privNotes = {}, privCoverIds = new Set();
 let inflight = 0, privOK = false, privLive = false, privUnsub = null, migrating = false;
 const baseOf = sid => base[sid] || (base[sid] = { reads: {}, ratings: {}, notes: {} });
@@ -398,29 +406,22 @@ function toggle(sid, n) {
   const rd = P(sid).reads, was = rd[n], prev = cat[sid] ? nextUp(sid) : null; snapshot(sid);
   if (was !== undefined) delete rd[n]; else { rd[n] = today(); popKey = sid + ':' + n; buzz(10); }
   queue(sid);
-  if (!patchChapter(sid, (g, nx) => g.iss.some(x => x[1] === n || (prev && x[1] === prev[1]) || (nx && x[1] === nx[1])))) render();
+  const mine = cat[sid] ? arcOfIssue(sid, n) : null;
+  if (!patchChapter(sid, (g, nx) => (mine && mine.parts && g.parts === mine.parts) || g.iss.some(x => x[1] === n || (prev && x[1] === prev[1]) || (nx && x[1] === nx[1])))) render();
   const r = issues(sid).find(x => x[1] === n);
   toast((was === undefined ? 'Read ' : 'Unmarked ') + (r ? r[2] : '#' + n), true);
   if (was === undefined) afterChange(sid, b);
 }
 function setDate(sid, n, d) { if (!guard()) return; const b = beforeState(sid); const was = P(sid).reads[n]; snapshot(sid); P(sid).reads[n] = d; queue(sid); render(); toast('Read date set to ' + longDate(d), true); if (was === undefined) afterChange(sid, b); }
 function unmark(sid, n) { if (!guard()) return; snapshot(sid); delete P(sid).reads[n]; queue(sid); render(); toast('Marked unread', true); }
-function arcAll(sid, ai, read) {
-  if (!guard()) return; const a = arcs(sid).get(ai); if (!a) return; const bs = beforeState(sid); snapshot(sid);
+function arcAll(sid, gi, read) {
+  if (!guard()) return; const a = groups(sid).find(g => g.gi === gi); if (!a) return; const bs = beforeState(sid); snapshot(sid);
   const rd = P(sid).reads, t = today(); let c = 0;
   for (const r of a.iss) { if (read && rd[r[1]] === undefined) { rd[r[1]] = t; c++; } if (!read && rd[r[1]] !== undefined) { delete rd[r[1]]; c++; } }
-  queue(sid); render(); toast((read ? 'Marked ' : 'Unmarked ') + plural(c, 'issue') + ' in ' + a.name, true);
+  queue(sid); render(); toast((read ? 'Marked ' : 'Unmarked ') + plural(c, 'issue') + ' in ' + (a.a[2] || a.a[1]), true);
   if (read) afterChange(sid, bs);
 }
 function undo() { if (!lastUndo) return; const { sid, reads, ratings, notes } = lastUndo; prog[sid] = { reads, ratings, notes }; lastUndo = null; queue(sid); render(); toastHost.innerHTML = ''; }
-function rate(sid, ai, k) {
-  if (!guard()) return;
-  const rt = P(sid).ratings, cur = rt[ai];
-  buzz(6);
-  if (cur === k) rt[ai] = k - .5; else if (cur === k - .5) delete rt[ai]; else rt[ai] = k;
-  queue(sid); if (!patchChapter(sid, g => g.ai === ai)) render();
-}
-function clearRating(sid, ai) { if (!guard()) return; snapshot(sid); delete P(sid).ratings[ai]; queue(sid); render(); toast('Rating cleared', true); }
 let tt;
 function toast(msg, canUndo) {
   clearTimeout(tt);
@@ -465,15 +466,14 @@ function saveNote(sid, ai, text) {
   if (t) P(sid).notes[ai] = t; else delete P(sid).notes[ai];
   queue(sid); render(); toast(t ? 'Note saved' : 'Note deleted', true);
 }
-function arcSheet(sid, ai) {
-  const a = arcs(sid).get(ai); if (!a) return;
-  const rd = P(sid).reads, left = a.iss.filter(r => rd[r[1]] === undefined).length, v = P(sid).ratings[ai];
-  openSheet(`<h3>${esc(a.name)}</h3><p>${plural(a.iss.length, 'issue')}${left ? ', ' + fmt(left) + ' unread' : ', all read'}${v ? '. Rated ' + starTxt(v) : ''}.</p>
-    ${left ? `<button class="opt" data-act="arcread" data-s="${sid}" data-a="${ai}">${I.checkDark}Mark ${left === a.iss.length ? 'all' : 'remaining ' + fmt(left)} read today</button>` : ''}
-    ${left < a.iss.length ? `<button class="opt dan" data-act="arcunread" data-s="${sid}" data-a="${ai}">${I.undo}Mark whole arc unread</button>` : ''}
-    ${v ? `<button class="opt" data-act="clearrate" data-s="${sid}" data-a="${ai}">${I.star}Clear rating</button>` : ''}
+function arcSheet(sid, gi) {
+  const g = groups(sid).find(x => x.gi === gi); if (!g || !g.a) return;
+  const rd = P(sid).reads, ai = g.ai, n = g.iss.length, left = g.iss.filter(r => rd[r[1]] === undefined).length, part = g.parts ? 'part' : 'arc';
+  openSheet(`<h3>${esc(g.a[2] || g.a[1])}</h3><p>${g.parts ? partOf(g) + '. ' : ''}${plural(n, 'issue')}${left ? ', ' + fmt(left) + ' unread' : ', all read'}.</p>
+    ${left ? `<button class="opt" data-act="arcread" data-s="${sid}" data-g="${gi}">${I.checkDark}Mark ${left === n ? 'all' : 'remaining ' + fmt(left)} read today</button>` : ''}
+    ${left < n ? `<button class="opt dan" data-act="arcunread" data-s="${sid}" data-g="${gi}">${I.undo}Mark whole ${part} unread</button>` : ''}
     <button class="opt" data-act="note" data-s="${sid}" data-a="${ai}">${I.pen}${P(sid).notes[ai] ? 'Edit your note' : 'Add a note to remember it by'}</button>
-    ${(() => { const sr = seriesRows(sid, ai).filter(r => r[4]); return sr.length ? `<div class="rlist"><span>Open in ${appName(sid)}</span>${sr.map(r => `<a class="opt" href="${esc(viewUrl(r))}" target="_blank" rel="noopener">${I.book}${esc(r[1])}</a>`).join('')}</div>` : ''; })()}
+    ${(() => { const sr = seriesRows(sid, gi).filter(r => r[4]); return sr.length ? `<div class="rlist"><span>Open in ${appName(sid)}</span>${sr.map(r => `<a class="opt" href="${esc(viewUrl(r))}" target="_blank" rel="noopener">${I.book}${esc(r[1])}</a>`).join('')}</div>` : ''; })()}
     <button class="opt" data-act="closesheet">Cancel</button>`);
 }
 
@@ -567,9 +567,9 @@ function readLink(sid, iss, fallback) { // series with the first unread issue, e
   if (hasOwnLink(nx)) return issueUrl(sid, nx);
   return viewUrl(nx && sm[nx[1]]) || viewUrl(fallback) || viewUrl(iss.length && sm[iss[0][1]]);
 }
-function seriesRows(sid, ai) { // every series line in an arc, in order
+function seriesRows(sid, gi) { // every series line on a card, in order
   const out = [];
-  for (const g of groups(sid)) if (g.ai === ai && g.a) { out.push(g.a); for (const x of g.items) if (x[0] === 's') out.push(x[1]); }
+  for (const g of groups(sid)) if (g.gi === gi && g.a) { out.push(g.a); for (const x of g.items) if (x[0] === 's') out.push(x[1]); }
   return out;
 }
 const openBtn = (url, sid) => url ? `<a class="readbtn" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open in ${appName(sid)}">${I.book}Open</a>` : '';
@@ -578,7 +578,7 @@ const openBtn = (url, sid) => url ? `<a class="readbtn" href="${esc(url)}" targe
 function banner() {
   let h = '';
   if (swWaiting) h += '<div class="banner"><span>A new version of the app is ready.</span><button class="btn red" data-act="update">Update</button></div>';
-  if (!user) h += '<div class="banner"><span>Sign in to check off issues and rate arcs.</span><button class="btn red" data-act="nav" data-h="settings">Sign in</button></div>';
+  if (!user) h += '<div class="banner"><span>Sign in to check off issues.</span><button class="btn red" data-act="nav" data-h="settings">Sign in</button></div>';
   if (note) h += `<div class="banner"><span>${esc(note)}</span></div>`;
   return h;
 }
@@ -643,7 +643,7 @@ function home() {
   // The goal ring, the week, the era's pace and the forecast count this universe against its own goal; only the streak counts every universe.
   const wsum = wk.reduce((a, x) => a + x[1], 0), goal = goalFor(), s = streakFrom(m), t = mu[today()] || 0;
   let hit = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(new Date(), -i)); if (goal && (mu[k] || 0) >= goal) hit++; }
-  const ep = etot / guide * 100, u = allLoaded ? unratedArcs().length : 0, f = chapterForecast(mu)[0], rp = recentPace(mu);
+  const ep = etot / guide * 100, f = chapterForecast(mu)[0], rp = recentPace(mu);
   const R = 54, C = 2 * Math.PI * R, pct = goal ? Math.min(1, t / goal) : 0, un = multiUni() ? uniName() + ' ' : '';
   const ring = `<button class="tile gring${goal && t >= goal ? ' met' : ''}" data-act="goalset" data-u="${uni()}" aria-label="Today ${t} of ${goal || 'no'} ${esc(un)}goal. Change goal">
     <span class="rw"><svg viewBox="0 0 130 130" aria-hidden="true"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs><circle cx="65" cy="65" r="${R}" class="rb"/><circle cx="65" cy="65" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg>
@@ -655,13 +655,11 @@ function home() {
   return `${appbar('', '', true)}${multiUni() ? eraSwitch() : ''}
   ${banner()}${hero}
   <div class="bento">${ring}<div class="bcol">${streakT}${weekT}</div>
-    ${u ? `<button class="nudge" data-act="unratednav">${I.star}<span>${plural(u, 'finished arc')} to rate</span>${I.chev}</button>` : ''}
   </div>
   ${f ? `<p class="fc">At ${rp.pace.toFixed(1)} a day, your ${rp.span >= 30 ? '30-day' : 'recent'} average, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
   ${qh}
   ${lb}
   ${diary()}
-  ${ratingSpread()}
   ${timeline(false)}`;
 }
 /* This week's reads as a shelf of spines, one per issue, colored by its character. Heights vary like real comics. */
@@ -701,27 +699,17 @@ function lbCenter(smooth) { const s = $('lbs'), c = s && s.querySelector('.cur')
 /* Newest finish first. Read dates carry no time, so arcs finished on the same day go by their place in the reading order, later first. */
 const arcSpot = (a, ci) => ci * 1e4 + Math.max(...a.iss.map(r => r[1]));
 const byFinish = (x, y) => x.fin < y.fin ? 1 : x.fin > y.fin ? -1 : y.spot - x.spot;
-/* Letterboxd-style diary: the arcs you finished most recently, newest first, with your rating. */
+/* Letterboxd-style diary: the arcs you finished most recently, newest first. */
 function diary() {
   const out = [];
-  for (const [ci, c] of uniCh().entries()) { if (!cat[c.id]) continue; const rd = P(c.id).reads, rt = P(c.id).ratings;
-    for (const a of arcs(c.id).values()) if (a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)) out.push({ a, c, spot: arcSpot(a, ci), v: rt[a.ai], fin: a.iss.map(r => rd[r[1]]).sort().pop() || '' }); }
+  for (const [ci, c] of uniCh().entries()) { if (!cat[c.id]) continue; const rd = P(c.id).reads;
+    for (const a of arcs(c.id).values()) if (a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)) out.push({ a, c, spot: arcSpot(a, ci), fin: a.iss.map(r => rd[r[1]]).sort().pop() || '' }); }
   if (!out.length) return '';
   out.sort(byFinish);
-  const rows = out.slice(0, 5).map(({ a, c, v, fin }) => { const [, mm, dd] = fin.split('-'), w = writerNames(a.writers)[0];
-    return `<button class="dr" data-act="nav" data-h="ch-${c.id}/${a.iss[0][1]}"><span class="dd"><small>${fin ? APM[+mm - 1].replace('.', '') : ''}</small><b>${fin ? +dd : ''}</b></span><span class="dcv cover" style="${coverStyle(c)};--h:${charHue(a.char) || c.colors[1]}">${coverArt(c)}<i class="tint"></i></span><span class="dt2"><b>${esc(a.name)}</b><small>${esc(a.series)}${w ? ' · ' + esc(w.split(' ').pop()) : ''}</small></span><span class="ds">${v ? starTxt(v) : '<em>Rate</em>'}</span></button>`; }).join('');
+  const rows = out.slice(0, 5).map(({ a, c, fin }) => { const [, mm, dd] = fin.split('-'), w = writerNames(a.writers)[0];
+    return `<button class="dr" data-act="nav" data-h="ch-${c.id}/${a.iss[0][1]}"><span class="dd"><small>${fin ? APM[+mm - 1].replace('.', '') : ''}</small><b>${fin ? +dd : ''}</b></span><span class="dcv cover" style="${coverStyle(c)};--h:${charHue(a.char) || c.colors[1]}">${coverArt(c)}<i class="tint"></i></span><span class="dt2"><b>${esc(a.name)}</b><small>${esc(a.series)}${w ? ' · ' + esc(w.split(' ').pop()) : ''}</small></span><span class="ds">${plural(a.iss.length, 'issue')}</span></button>`; }).join('');
   return `<div class="sec"><h2>Diary</h2><button data-act="nav" data-h="stats">Stats</button></div><div class="panel diary">${rows}</div>`;
 }
-/* Your ratings in this universe, half a star to five, with the most common one lit. */
-function ratingSpread() {
-  const b = Array(10).fill(0); let n = 0, sum = 0;
-  for (const c of uniCh()) for (const k in P(c.id).ratings) { const v = +P(c.id).ratings[k]; if (!(v > 0)) continue; b[Math.min(9, Math.round(v * 2) - 1)]++; n++; sum += v; }
-  if (n < 3) return '';
-  const mx = Math.max(...b), top = b.indexOf(mx);
-  return `<button class="panel rspread" data-act="nav" data-h="stats"><span class="th"><span>Ratings</span><small>${plural(n, 'arc')} · avg ${(sum / n).toFixed(1)}</small></span>
-    <span class="rbars"><span class="st">★</span><span class="rb2" role="img" aria-label="Rating spread">${b.map((v, i) => `<i class="${i === top ? 'top' : ''}" style="height:${Math.max(4, v / mx * 100)}%"></i>`).join('')}</span><span class="st">★★★★★</span></span></button>`;
-}
-
 /* ================= CHAPTERS ================= */
 function chaptersView() {
   const cur = curChapter(), L = eraCh(), done = L.filter(c => readCount(c.id) >= c.total).length;
@@ -731,24 +719,22 @@ function chaptersView() {
 /* ================= CHAPTER DETAIL ================= */
 /* One arc card. The chapter page is these in a row, and a tap redraws only the cards it touched. */
 function arcHtml(sid, g, nx) {
-  const rd = P(sid).reads, rt = P(sid).ratings;
+  const rd = P(sid).reads;
     const iss = g.iss, done = iss.length > 0 && iss.every(x => rd[x[1]] !== undefined);
     if (filter === 'unread' && done) return '';
-    if (filter === 'unrated' && (!done || !g.a || rt[g.ai])) return '';
     const key = sid + '-' + g.gi, hasFocus = flashN && iss.some(x => x[1] === flashN);
     if (hasFocus) open[key] = true;
     const isOpen = hasFocus || (open[key] ?? (!done || iss.some(x => nx && x[1] === nx[1])));
     let hd = '';
     if (g.a) {
-      const A = arcs(sid).get(g.ai), v = rt[g.ai], rdn = iss.filter(x => rd[x[1]] !== undefined).length;
+      const A = arcs(sid).get(g.ai), rdn = iss.filter(x => rd[x[1]] !== undefined).length;
       const tags = [isCore(sid, g) ? '<span class="tag core">Core</span>' : '', ...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
       hd = `${A.event ? `<div class="evbar"><span>Event</span>${esc(A.event)}</div>` : ''}<div class="ah"><div class="t${done ? ' done-t' : ''}">${esc(g.a[2] || g.a[1])}</div>
-        <div class="hbtns">${openBtn(readLink(sid, iss, g.a), sid)}<button class="more" data-act="arcsheet" data-s="${sid}" data-a="${g.ai}" aria-label="Arc options">${I.dots}</button></div>
-        <span class="s">${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
+        <div class="hbtns">${openBtn(readLink(sid, iss, g.a), sid)}<button class="more" data-act="arcsheet" data-s="${sid}" data-g="${g.gi}" aria-label="Arc options">${I.dots}</button></div>
+        <span class="s">${g.parts ? partOf(g) + ' · ' : ''}${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
-        ${(() => { const rc = recaps[sid] && recaps[sid][g.ai], nt = P(sid).notes[g.ai]; if (!done && !nt) return ''; return (done ? (rc ? `<p class="recap"><span>Recap</span>${esc(rc)}</p>` : `<p class="recap pending"><span>Recap</span>Still being researched. It will show up here once it's verified.</p>`) : '') + (nt ? `<button class="mynote" data-act="note" data-s="${sid}" data-a="${g.ai}"><span>Your note</span>${esc(nt)}</button>` : ''); })()}
-        <div class="arow"><div class="stars" role="group" aria-label="Rate this arc">${[1, 2, 3, 4, 5].map(k => `<button aria-label="${k} star${k > 1 ? 's' : ''}" data-act="rate" data-s="${sid}" data-a="${g.ai}" data-k="${k}">${starSvg(v >= k ? 1 : v === k - .5 ? .5 : 0)}</button>`).join('')}</div>
-        <button class="fold" data-act="fold" data-k="${key}" aria-expanded="${isOpen}">${isOpen ? 'Hide issues' : `${fmt(rdn)} of ${fmt(iss.length)} read`}</button></div></div>`;
+        ${(() => { const rc = recaps[sid] && recaps[sid][g.ai], nt = P(sid).notes[g.ai]; if (!done && !nt) return ''; return (done ? (!arcDone(sid, g) ? '<p class="recap pending"><span>Recap</span>Shows up here once you finish the rest of this arc.</p>' : rc ? `<p class="recap"><span>Recap</span>${esc(rc)}</p>` : `<p class="recap pending"><span>Recap</span>Still being researched. It will show up here once it's verified.</p>`) : '') + (nt ? `<button class="mynote" data-act="note" data-s="${sid}" data-a="${g.ai}"><span>Your note</span>${esc(nt)}</button>` : ''); })()}
+        <div class="arow">        <button class="fold" data-act="fold" data-k="${key}" aria-expanded="${isOpen}">${isOpen ? 'Hide issues' : `${fmt(rdn)} of ${fmt(iss.length)} read`}</button></div></div>`;
     }
     const pth = pathInfo(g); let curS = g.a ? seriesName(g.a[1]) : '';
     const items = isOpen ? (pth ? `<div class="pkey">${pth.names.map(n => `<span style="--sc:${pth.color[n]}">${esc(n)}</span>`).join('')}</div>` : '') + g.items.map(x => {
@@ -774,9 +760,10 @@ function patchChapter(sid, test) {
   if (hit.some(g => !$('g' + g.gi))) return false;
   const foc = document.activeElement && document.activeElement.id;
   for (const g of hit) $('g' + g.gi).outerHTML = arcHtml(sid, g, nx);
-  const pr = app.querySelector('.cstat .prog'), mt = app.querySelector('.cstat .meter i'), p = r / c.total * 100;
+  const pr = app.querySelector('.cstat .prog'), mt = app.querySelector('.cstat .meter i'), an = app.querySelector('.cstat .arcn'), p = r / c.total * 100;
   if (pr) pr.innerHTML = `${fmt(r)}<span> / ${fmt(c.total)}</span>`;
   if (mt) mt.style.width = p + '%';
+  if (an) an.innerHTML = arcCount(sid);
   if (foc && $(foc)) $(foc).focus({ preventScroll: true });
   popKey = ''; sticky(); nextBar(); return true;
 }
@@ -787,10 +774,11 @@ function nextBar() {
   host.innerHTML = nx ? `<div class="nextbar glass"><button class="nbt" data-act="jump" aria-label="Jump to ${esc(nx[2])}"><small>Next up</small><b>${titleHtml(nx[2])}</b></button><button class="btn" data-act="read" data-s="${view}" data-n="${nx[1]}">${I.checkDark}Mark read</button></div>` : '';
   document.body.classList.toggle('hasnext', !!nx);
 }
+const arcCount = sid => { if (!cat[sid]) return '—'; const rd = P(sid).reads, L = [...arcs(sid).values()]; return `${fmt(L.filter(a => a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)).length)}<span> / ${fmt(L.length)}</span>`; };
 function chStats(c) {
-  const r = readCount(c.id), p = r / c.total * 100, rated = Object.keys(P(c.id).ratings).length, done = r >= c.total;
+  const r = readCount(c.id), p = r / c.total * 100, done = r >= c.total;
   const f = done ? null : chapterForecast(allDays(uniOf(c)), eraCh(eraOf(c))).find(x => x.c === c);
-  return `<p class="csum">${esc(c.summary)}</p><div class="panel cstat"><div class="cs3"><div><small>Read</small><b class="prog">${fmt(r)}<span> / ${fmt(c.total)}</span></b></div><div><small>Arcs rated</small><b>${fmt(rated)}</b></div><div><small>${done ? 'Finished' : 'Done around'}</small><b>${done ? 'Yes' : f ? esc(shortDate(f.date)) : '—'}</b></div></div><div class="meter"><i style="width:${p}%"></i></div></div>`;
+  return `<p class="csum">${esc(c.summary)}</p><div class="panel cstat"><div class="cs3"><div><small>Read</small><b class="prog">${fmt(r)}<span> / ${fmt(c.total)}</span></b></div><div><small>Arcs finished</small><b class="arcn">${arcCount(c.id)}</b></div><div><small>${done ? 'Finished' : 'Done around'}</small><b>${done ? 'Yes' : f ? esc(shortDate(f.date)) : '—'}</b></div></div><div class="meter"><i style="width:${p}%"></i></div></div>`;
 }
 function chapterView(sid, focus) {
   const c = chById[sid]; if (!c) return home();
@@ -799,13 +787,13 @@ function chapterView(sid, focus) {
     <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite ? `<button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
     <div class="cbody"><div class="k">${c.num || isPre(c) || isSW(c) || isDC(c) ? chNo(c) + ' · ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1></div>
   </header>${chStats(c)}`;
-  const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><button class="chip${filter === 'unrated' ? ' on' : ''}" data-act="filter" data-f="unrated" aria-pressed="${filter === 'unrated'}">To rate</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
+  const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
   if (rows === undefined) return head + banner() + skList('Loading issues');
   if (rows === null) return head + banner() + '<div class="empty">This chapter couldn’t load. Check your connection and try again.</div>';
   const nx = nextUp(sid);
   const body = groups(sid).map(g => arcHtml(sid, g, nx)).join('');
   let tip = ''; try { if (canWrite && !localStorage.getItem('rt-tip-rows')) tip = `<div class="banner tip"><span>Tap a row to check it off, or swipe it right. Tap the dots on its right edge to set a read date or mark everything up to that issue.</span><button class="btn line" data-act="tipok">Got it</button></div>`; } catch (e) { }
-  return head + banner() + chips + tip + (body || `<div class="empty">${filter === 'unrated' ? 'Every finished arc in this chapter has a rating.' : 'Nothing unread here. This chapter is finished.'}</div>`);
+  return head + banner() + chips + tip + (body || `<div class="empty">Nothing unread here. This chapter is finished.</div>`);
 }
 
 /* ================= SEARCH ================= */
@@ -820,8 +808,7 @@ function buildSearch() {
     }
   }
 }
-const RLBL = { 5: '5 stars', 4: '4 stars and up', 3: '3 stars and up', low: '2.5 stars or less', none: 'Not rated' };
-function filterVal(k) { const v = sf[k]; return !v ? '' : k === 'w' ? meta.writers[+v] || '' : k === 'c' ? charName(+v) : k === 'e' ? v : k === 'r' ? RLBL[v] || '' : v === 'read' ? 'Read' : 'Unread'; }
+function filterVal(k) { const v = sf[k]; return !v ? '' : k === 'w' ? meta.writers[+v] || '' : k === 'c' ? charName(+v) : k === 'e' ? v : v === 'read' ? 'Read' : 'Unread'; }
 function filterBar() { // one Filters button, plus a chip for each filter that's on
   if (!allLoaded) return '';
   const on = Object.keys(sf).filter(k => sf[k]);
@@ -832,9 +819,9 @@ function filterSheet() {
   const cw = {}, cc = {}; for (const x of searchIdx) { (x.r[6] || []).forEach(w => cw[w] = (cw[w] || 0) + 1); if (x.r[5] !== '' && x.r[5] != null) cc[x.r[5]] = (cc[x.r[5]] || 0) + 1; }
   const opts = (o, nm) => Object.keys(o).map(k => [k, nm(+k)]).filter(x => x[1]).sort((a, b) => a[1].localeCompare(b[1]));
   const sel = (key, label, list) => `<label class="fsel${sf[key] ? ' on' : ''}"><span>${label}</span><select data-filt="${key}"><option value="">Any</option>${list.map(([v, l]) => `<option value="${esc(v)}"${sf[key] === String(v) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
-  openSheet(`<h3>Filters</h3><p>Narrow the search by who wrote it, who it stars, the event it belongs to or how you rated it.</p>
+  openSheet(`<h3>Filters</h3><p>Narrow the search by who wrote it, who it stars, the event it belongs to or whether you've read it.</p>
     <div class="filters">${sel('w', 'Writer', opts(cw, k => meta.writers[k]))}${sel('c', 'Character', opts(cc, k => charName(k)))}${sel('e', 'Event', visEvents().map(e => [e.name, e.name]))}
-    ${sel('r', 'Your rating', Object.entries(RLBL).sort((a, b) => (isNaN(a[0]) ? 1 : 0) - (isNaN(b[0]) ? 1 : 0) || b[0] - a[0]))}${sel('s', 'Status', [['read', 'Read'], ['unread', 'Unread']])}</div>
+    ${sel('s', 'Status', [['read', 'Read'], ['unread', 'Unread']])}</div>
     <button class="btn red" data-act="closesheet">Show results</button>
     ${Object.values(sf).some(Boolean) ? `<button class="opt dan" data-act="fclear">${I.undo}Clear all filters</button>` : ''}`);
 }
@@ -847,8 +834,6 @@ function passFilters(x) {
   if (sf.c && String(x.r[5]) !== sf.c) return false;
   if (sf.e && x.ev !== sf.e) return false;
   if (sf.s) { const on = isRead(x.sid, x.r[1]); if ((sf.s === 'read') !== on) return false; }
-  if (sf.r) { const v = x.ai >= 0 ? P(x.sid).ratings[x.ai] : 0;
-    if (sf.r === 'none' ? v : sf.r === 'low' ? !(v && v <= 2.5) : !(v >= +sf.r)) return false; }
   return true;
 }
 function results() {
@@ -884,40 +869,31 @@ const shortDate = d => { const x = parse(d); return APM[x.getMonth()] + ' ' + x.
 
 
 /* ================= people: writers and characters ================= */
-let peopleSort = 'read';
 function peopleStats() {
   const W = {}, C = {};
-  const bump = (o, k, f) => { const x = o[k] || (o[k] = { k, read: 0, total: 0, rates: [], best: null }); f(x); };
+  const bump = (o, k, f) => { const x = o[k] || (o[k] = { k, read: 0, total: 0 }); f(x); };
   for (const c of uniCh()) {
-    const rd = P(c.id).reads, rt = P(c.id).ratings;
-    for (const a of arcs(c.id).values()) {
-      const v = rt[a.ai], wsA = new Set(), csA = new Set();
-      for (const r of a.iss) {
-        if (isDup(c.id, r[1])) continue;
-        const on = rd[r[1]] !== undefined;
-        (r[6] || []).forEach(w => { wsA.add(w); bump(W, w, x => { x.total++; if (on) x.read++; }); });
-        if (r[5] !== '' && r[5] != null) { csA.add(r[5]); bump(C, r[5], x => { x.total++; if (on) x.read++; }); }
-      }
-      if (v) { const arc = { ...a, v, ch: c };
-        wsA.forEach(w => bump(W, w, x => { x.rates.push(v); if (!x.best || v > x.best.v) x.best = arc; }));
-        csA.forEach(k => bump(C, k, x => { x.rates.push(v); if (!x.best || v > x.best.v) x.best = arc; })); }
+    const rd = P(c.id).reads;
+    for (const r of issues(c.id)) {
+      if (isDup(c.id, r[1])) continue;
+      const on = rd[r[1]] !== undefined;
+      (r[6] || []).forEach(w => bump(W, w, x => { x.total++; if (on) x.read++; }));
+      if (r[5] !== '' && r[5] != null) bump(C, r[5], x => { x.total++; if (on) x.read++; });
     }
   }
-  const fin = (o, nm) => Object.values(o).map(x => ({ ...x, name: nm(+x.k), avg: avg(x.rates) })).filter(x => x.name);
+  const fin = (o, nm) => Object.values(o).map(x => ({ ...x, name: nm(+x.k) })).filter(x => x.name);
   return { W: fin(W, k => meta.writers[k]), C: fin(C, k => charName(k)) };
 }
 function peopleList(list, kind) {
-  const srt = peopleSort === 'rating' ? [...list].filter(x => x.rates.length >= 2).sort((a, b) => b.avg - a.avg || b.rates.length - a.rates.length)
-    : [...list].filter(x => x.read).sort((a, b) => b.read - a.read || b.total - a.total);
-  if (!srt.length) return `<p class="k">${peopleSort === 'rating' ? 'Rate at least two arcs with someone to see them here.' : 'Nothing read yet.'}</p>`;
+  const srt = [...list].filter(x => x.read).sort((a, b) => b.read - a.read || b.total - a.total);
+  if (!srt.length) return `<p class="k">Nothing read yet.</p>`;
   return srt.slice(0, 15).map((x, i) => `<button class="pp" data-act="pfilter" data-kind="${kind}" data-k="${x.k}">
-    <span class="rk">${i + 1}</span><span class="av" style="--a:${(kind === 'c' && charHue(+x.k)) || hueOf(x.name)}">${esc(initials(x.name))}</span><span class="pn"><b>${esc(x.name)}</b><small>${fmt(x.read)} of ${fmt(x.total)} read${x.best ? ' · Best: ' + esc(x.best.name) : ''}</small></span>
-    <span class="pr">${x.rates.length ? `<b>${x.avg.toFixed(2)}</b><small>${plural(x.rates.length, 'arc')}</small>` : '<small>No ratings</small>'}</span></button>`).join('');
+    <span class="rk">${i + 1}</span><span class="av" style="--a:${(kind === 'c' && charHue(+x.k)) || hueOf(x.name)}">${esc(initials(x.name))}</span><span class="pn"><b>${esc(x.name)}</b><small>${fmt(x.read)} of ${fmt(x.total)} read</small></span>
+    <span class="pr"><b>${Math.floor(x.read / x.total * 100)}%</b></span></button>`).join('');
 }
 function peopleView() {
   const { W, C } = peopleStats();
-  return `<div class="seg" role="radiogroup" aria-label="Sort" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px">${[['read', 'Most read'], ['rating', 'Highest rated']].map(([k, l]) => `<button role="radio" aria-checked="${peopleSort === k}" class="${peopleSort === k ? 'on' : ''}" data-act="psort" data-v="${k}">${l}</button>`).join('')}</div>
-    <section class="panel"><h3>Writers</h3><p class="k">${uni() !== 'marvel' ? uniName() + ' writer credits aren’t in yet.' : 'Writer credits cover the chapters checked so far. Tap anyone to see their issues.'}</p>${peopleList(W, 'w')}</section>
+  return `<section class="panel"><h3>Writers</h3><p class="k">${uni() !== 'marvel' ? uniName() + ' writer credits aren’t in yet.' : 'Writer credits cover the chapters checked so far. Tap anyone to see their issues.'}</p>${peopleList(W, 'w')}</section>
     <section class="panel"><h3>Characters</h3><p class="k">Each issue counts once, for its lead character.</p>${peopleList(C, 'c')}</section>`;
 }
 
@@ -981,26 +957,8 @@ function computeStats() {
   const cn = cat[cur.id] && nextUp(cur.id); S.curWriter = cn ? writerNames(cn[6]).join(' and ') : '';
   S.curChar = cn ? charName(cn[5]) : '';
   S.events = uni() === 'sw' ? [] : visEvents(uni()).map(e => { let r = 0; for (const sid in e.issues) for (const n of e.issues[sid]) if (isRead(+sid, n)) r++; return { name: e.name, total: e.total, read: r }; });
-  // ratings
-  const rated = [], unrated = [];
-  for (const c of U) {
-    const rt = P(c.id).ratings, rd = P(c.id).reads;
-    for (const a of arcs(c.id).values()) {
-      const v = rt[a.ai];
-      if (v) rated.push({ ...a, v, ch: c });
-      else if (a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)) unrated.push({ ...a, ch: c });
-    }
-  }
-  S.rated = rated; S.unrated = unrated; S.avgRating = avg(rated.map(a => a.v));
-  S.spread = [5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, .5].map(s => [s, rated.filter(a => a.v === s).length]);
-  const by = (keyf) => { const o = {}; for (const a of rated) for (const k of keyf(a)) (o[k] = o[k] || []).push(a.v); return Object.entries(o).filter(x => x[1].length >= 2).map(([k, v]) => [k, avg(v), v.length]).sort((a, b) => b[1] - a[1] || b[2] - a[2]); };
-  S.byChar = by(a => a.char != null && charName(a.char) ? [charName(a.char)] : []).slice(0, 8);
-  S.byWriter = by(a => writerNames(a.writers)).slice(0, 8);
-  S.byChapter = U.map(c => { const v = rated.filter(a => a.sid === c.id).map(a => a.v); return [c, avg(v), v.length]; }).filter(x => x[2]);
-  S.top = [...rated].sort((a, b) => b.v - a.v || b.iss.length - a.iss.length).slice(0, 5);
-  S.low = [...rated].sort((a, b) => a.v - b.v || b.iss.length - a.iss.length).slice(0, 5);
-  const lg = rated.filter(a => a.iss.length >= 6).map(a => a.v), sh = rated.filter(a => a.iss.length < 6).map(a => a.v);
-  S.longShort = [[avg(lg), lg.length], [avg(sh), sh.length]];
+  // finish date of every finished arc, oldest first
+  S.arcFin = []; for (const c of U) { const rd = P(c.id).reads; for (const a of arcs(c.id).values()) if (a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)) S.arcFin.push(a.iss.map(r => rd[r[1]]).sort().pop() || ''); } S.arcFin.sort();
   // Marvel time: the publication dates of the arc you're in
   if (cn) { const g = arcOfIssue(cur.id, cn[1]); S.marvelTime = g && g.a ? pubRange(g.a[3]) : ''; S.marvelArc = g && g.a ? (g.a[2] || g.a[1]) : ''; }
   if (isSW(cur)) S.galTime = cur.years;
@@ -1045,7 +1003,6 @@ function daySheet(d, u = '') {
     <button class="opt" data-act="closesheet">Close</button>`);
   if (list.some(x => !cat[x.sid])) loadAll().then(() => { if (sheetOpen) daySheet(d, u); });
 }
-function arcLine(a) { return `<button class="kv" style="width:100%;text-align:left" data-act="nav" data-h="ch-${a.sid}/${a.iss[0] ? a.iss[0][1] : ''}"><span>${esc(a.name)}<br><small style="color:var(--dim)">${chAbbr(a.ch)} · ${plural(a.iss.length, 'issue')}</small></span><span style="color:var(--gold);white-space:nowrap;flex:none">${a.v ? starTxt(a.v) : 'Rate'}</span></button>`; }
 
 /* ================= stats pieces (4.1) ================= */
 /* Column chart: one bar per value, a dashed goal line, the last bar lit. Labels under the first, middle and last bars. */
@@ -1073,12 +1030,7 @@ const initials = n => String(n).replace(/\(.*?\)/g, '').split(/[\s-]+/).filter(B
 function board(list, max, kind) { // ranked leaderboard rows
   return `<div class="board">${list.map(([name, v, hue, k], i) => `<button class="brow${i < 3 ? ' top' : ''}"${k != null ? ` data-act="pfilter" data-kind="${kind}" data-k="${k}"` : ''}><span class="rk">${i + 1}</span><span class="av" style="--a:${hue || hueOf(name)}">${esc(initials(name))}</span><span class="bn"><b>${esc(name)}</b><span class="meter"><i style="width:${Math.max(3, v / max * 100)}%"></i></span></span><span class="bv">${fmt(v)}</span></button>`).join('')}</div>`;
 }
-/* Ratings by person, as dots on a half-star-to-five track with your overall average marked. */
-function tasteRows(list, overall) {
-  const x = v => ((v - .5) / 4.5 * 100).toFixed(1);
-  return `<div class="taste">${list.map(p => `<div class="trow2"><span class="tn"><b>${esc(p.name)}</b><small>${plural(p.rates.length, 'arc')} rated · ${fmt(p.read)} read</small></span><span class="tt2"><i class="tavg" style="left:${x(overall)}%"></i><i class="tdot${p.avg >= overall ? ' up' : ''}" style="left:${x(p.avg)}%"></i></span><span class="tv">${p.avg.toFixed(1)}</span></div>`).join('')}</div>`;
-}
-/* Badges: issues read, streaks, ratings, chapters, events and writers you've read all of. */
+/* Badges: issues read, streaks, arcs, chapters, events and writers you've read all of. */
 function badgeGrid(S, ppl) {
   const B = [], all = [];
   for (const sid in prog) if (chById[sid] && uniOf(chById[sid]) === uni()) for (const k in prog[sid].reads) if (prog[sid].reads[k] && !TWP.has(sid + ':' + k)) all.push(prog[sid].reads[k]);
@@ -1087,7 +1039,7 @@ function badgeGrid(S, ppl) {
   tier([1, 100, 250, 500, 1000, 2500, 5000, 10000], all.length, 'iss', x => x === 1 ? 'First issue' : fmt(x) + ' issues', '', x => all[x - 1]);
   const runDate = x => { const r = S.runs.find(r => r.len >= x); return r ? iso(addDays(parse(r.start), x - 1)) : ''; };
   tier([3, 7, 14, 30, 60, 100, 365], S.longest, 'stk', x => x + '-day streak', '', runDate);
-  if (S.rated) tier([10, 50, 100, 250, 500, 1000], S.rated.length, 'rate', x => fmt(x) + ' arcs rated', '', () => '');
+  if (S.arcFin) tier([10, 50, 100, 250, 500, 1000], S.arcFin.length, 'arc', x => fmt(x) + ' arcs', '', x => S.arcFin[x - 1]);
   for (const c of uniCh()) { const r = readCount(c.id), done = r >= c.total; if (!done && c !== S.cur) continue;
     B.push({ kind: 'ch', on: done, c, label: done ? 'Finished ' + chAbbr(c) : chAbbr(c), date: done ? Object.values(P(c.id).reads).filter(Boolean).sort().pop() : '', prog: r / c.total }); }
   for (const e of (S.events || [])) if (e.read >= e.total) B.push({ kind: 'ev', on: true, big: '', label: e.name, icon: 'bolt', date: '', prog: 1 });
@@ -1095,7 +1047,7 @@ function badgeGrid(S, ppl) {
     const near = ppl.W.filter(w => w.total >= 12 && w.read < w.total && w.read > 0).sort((a, b) => b.read / b.total - a.read / a.total).slice(0, 2);
     const sur = n => n.split(' ').pop(); done.forEach(w => B.push({ kind: 'wr', on: true, big: initials(w.name), label: 'Caught up on ' + sur(w.name), sub: fmt(w.total) + ' credited issues', date: '', prog: 1, hue: hueOf(w.name) }));
     near.forEach(w => B.push({ kind: 'wr', on: false, big: initials(w.name), label: 'Caught up on ' + sur(w.name), sub: fmt(w.read) + ' of ' + fmt(w.total), date: '', prog: w.read / w.total, hue: hueOf(w.name) })); }
-  const ic = { book: I.books, flame: I.flame, star: I.star, bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>' };
+  const ic = { book: I.books, flame: I.flame, bolt: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>' };
   const cell = b => `<div class="badge2${b.on ? ' on' : ''} k-${b.kind}"${b.hue ? ` style="--a:${b.hue}"` : ''}>
     <span class="bm${b.kind === 'ch' ? ' cover' : ''}"${b.kind === 'ch' ? ` style="${coverStyle(b.c)}"` : ''}>${b.kind === 'ch' ? coverArt(b.c) : b.icon ? `<span class="bi">${ic[b.icon]}</span>` : ''}${b.big && b.kind !== 'ch' ? `<b>${esc(b.big)}</b>` : ''}${b.on ? '' : `<svg class="bring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="18" class="bp" style="stroke-dasharray:113.1;stroke-dashoffset:${113.1 * (1 - b.prog)}"/></svg>`}</span>
     <span class="bl">${esc(b.label)}</span><small>${b.on ? (b.date ? esc(short(b.date)) : b.sub ? esc(b.sub) : 'Unlocked') : b.sub ? esc(b.sub) : Math.floor(b.prog * 100) + '%'}</small></div>`;
@@ -1119,7 +1071,7 @@ function storyCards(W) {
     card('s2', `${k}<span class="slab">Your rhythm</span><div class="sgrid"><div><b>${W.readingDays}</b><span>reading days</span></div><div><b>${W.longest}</b><span>longest streak</span></div><div><b>${W.best ? W.best[1] : 0}</b><span>best day${W.best ? ', ' + esc(short(W.best[0])) : ''}</span></div><div><b>${W.arcsFin}</b><span>arcs finished</span></div></div>`)];
   if (W.topChar) cards.push(card('s3', `${k}<span class="slab">Most-read character</span><b class="sname">${esc(W.topChar[0])}</b><span class="slab">${plural(W.topChar[1], 'issue')}</span>`, c, W.topCharHue));
   if (W.topWriter) cards.push(card('s4', `${k}<span class="slab">Most-read writer</span><b class="sname">${esc(W.topWriter[0])}</b><span class="slab">${plural(W.topWriter[1], 'issue')}</span>`, c, hueOf(W.topWriter[0])));
-  if (W.topArc) cards.push(card('s5', `${k}<span class="slab">Top arc</span><b class="sname">${esc(W.topArc.name)}</b><span class="sstar">${starTxt(W.topArc.v)}</span>`, chById[W.topArc.sid] || c));
+  if (W.topArc) cards.push(card('s5', `${k}<span class="slab">Longest arc you finished</span><b class="sname">${esc(W.topArc.name)}</b><span class="slab">${plural(W.topArc.iss.length, 'issue')}</span>`, chById[W.topArc.sid] || c));
   cards.push(card('s6', `${k}${W.chFin.length ? `<span class="slab">Chapters finished</span><b class="sname">${W.chFin.map(x => esc(x.name)).join(', ')}</b>` : `<span class="slab">That's the month</span><b class="sname">${fmt(W.tot)} issues</b>`}<button class="btn prim" data-act="wrapsave">${I.share || ''}Share</button>`));
   return `<div class="stories" id="stories">${cards.join('')}</div><div class="sdots" id="sdots">${cards.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>`;
 }
@@ -1127,9 +1079,9 @@ document.addEventListener('scroll', e => { const s = e.target; if (!s || s.id !=
 
 function statsView() {
   const S = computeStats();
-  const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['ratings', 'Ratings'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
+  const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
   let body = '';
-  const needAll = ['ratings', 'people', 'universe', 'wrapped', 'milestones'].includes(statTab) && !allLoaded;
+  const needAll = ['people', 'universe', 'wrapped', 'milestones'].includes(statTab) && !allLoaded;
   if (needAll) body = skList('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
@@ -1167,26 +1119,6 @@ function statsView() {
       return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day, reading on from ${esc(chAbbr(S.cur))}${planOrder().slice(0, planOrder().indexOf(S.cur)).some(c => readCount(c.id) < c.total) ? ' and then going back for anything before it' : ''}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
       <section class="panel"><h3>To finish ${guideName()}</h3><p class="k">Issues a day you'd need from today.</p>${tg.map(([d, l]) => kv(l, `${fmt(need(d))} a day`)).join('')}</section>`; })()}
 `;
-  } else if (statTab === 'ratings') {
-    const smax = Math.max(1, ...S.spread.map(x => x[1]));
-    body = `<div class="figs three" style="margin-bottom:10px">
-      <div class="fig"><b>${S.rated.length}</b><span>arcs rated</span></div>
-      <div class="fig"><b>${S.avgRating ? S.avgRating.toFixed(2) : '—'}</b><span>average stars</span></div>
-      <div class="fig"><b>${S.unrated.length}</b><span>finished, not rated</span></div></div>
-    <section class="panel"><div class="ph"><h3>Star spread</h3><span>${S.avgRating ? S.avgRating.toFixed(2) + ' average' : ''}</span></div>${colChart([...S.spread].reverse().map(([st, n]) => [starTxt(st) || '½', n, starTxt(st) || 'Half a star']), { labels: [...S.spread].reverse().map(([st]) => st % 1 ? '' : st + '★'), lit: 'max', h: 110, unit: 'arcs' })}</section>
-    ${(() => { const ppl = peopleStats(), pick = L => L.filter(x => x.rates.length >= 2).sort((a, b) => b.read - a.read).slice(0, 8), wr = pick(ppl.W), cr = pick(ppl.C);
-      if (!wr.length && !cr.length) return '';
-      const best = L => [...L].sort((a, b) => b.avg - a.avg)[0];
-      return `<section class="panel"><h3>Your taste</h3><p class="k">The people you read most, by your average rating. The line marks your overall ${S.avgRating.toFixed(2)}, so a gold dot means you rate them above your average.</p>
-        ${wr.length ? `<div class="tcall"><div><small>Writer you read most</small><b>${esc(wr[0].name)}</b><span>${wr[0].avg.toFixed(2)} average</span></div><div><small>Writer you rate highest</small><b>${esc(best(wr).name)}</b><span>${best(wr).avg.toFixed(2)} average</span></div></div><h4 class="th4">Writers</h4>${tasteRows(wr, S.avgRating)}` : ''}
-        ${cr.length ? `<h4 class="th4">Characters</h4>${tasteRows(cr, S.avgRating)}` : ''}</section>`; })()}
-    ${S.unrated.length ? `<section class="panel" id="unrated"><h3>Finished, waiting on a rating</h3><p class="k">Most recently finished first. Tap one to jump to it.</p>${unratedArcs().map(arcLine).join('')}</section>` : ''}
-    ${S.top.length ? `<section class="panel"><h3>Highest rated</h3>${S.top.map(arcLine).join('')}</section>` : ''}
-    ${S.low.length > 2 ? `<section class="panel"><h3>Lowest rated</h3>${S.low.map(arcLine).join('')}</section>` : ''}
-    ${S.byChapter.length ? `<section class="panel"><h3>By chapter</h3>${S.byChapter.map(([c, a, n]) => kv(esc(chList(c)), `<span style="color:var(--gold)">${a.toFixed(2)}</span> · ${plural(n, 'arc')}`)).join('')}</section>` : ''}
-    ${S.byChar.length ? `<section class="panel"><h3>By character</h3><p class="k">Characters with at least two rated arcs.</p>${S.byChar.map(([k, a, n]) => kv(esc(k), `<span style="color:var(--gold)">${a.toFixed(2)}</span> · ${n}`)).join('')}</section>` : ''}
-    ${S.byWriter.length ? `<section class="panel"><h3>By writer</h3>${S.byWriter.map(([k, a, n]) => kv(esc(k), `<span style="color:var(--gold)">${a.toFixed(2)}</span> · ${n}`)).join('')}</section>` : ''}
-    <section class="panel"><h3>Long arcs vs. short arcs</h3>${kv('Six issues or more', S.longShort[0][1] ? `${S.longShort[0][0].toFixed(2)} · ${plural(S.longShort[0][1], 'arc')}` : '—')}${kv('Five issues or fewer', S.longShort[1][1] ? `${S.longShort[1][0].toFixed(2)} · ${plural(S.longShort[1][1], 'arc')}` : '—')}</section>`;
   } else if (statTab === 'people') {
     body = peopleView();
   } else if (statTab === 'universe') {
@@ -1223,11 +1155,11 @@ function settingsView() {
   <section class="panel"><h3>Account</h3>${acct}</section>
   <section class="panel"><h3>${multiUni() ? 'Daily goals' : 'Daily goal'}</h3>${multiUni() ? '<p class="k" style="margin:0 0 12px">Each universe has its own goal. The streak still counts any reading.</p>' : ''}${(multiUni() ? uniList() : [[uni(), 'Issues per day']]).map(([k, l]) => `<button class="row tog" data-act="goalset" data-u="${k}"><span><b>${esc(multiUni() ? l : 'Issues per day')}</b><small>${goalFor(k) ? fmt(goalFor(k)) + ' issues a day' : 'No goal set'}</small></span>${I.chev}</button>`).join('')}</section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
-    <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue, rate an arc or finish one</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button>
+    <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue or finish an arc</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button>
     <button class="row tog" data-act="ambtog" role="switch" aria-checked="${ambOn()}"><span><b>Chapter color</b><small>Tint every screen with the art of the chapter you're reading</small></span><i class="sw${ambOn() ? ' on' : ''}"></i></button></section>
-  ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks, ratings and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark, rating and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
+  ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
-  <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and rating to a file, or restore from one.</p>
+  <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and note to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
   <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(multiUni() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasDC() ? kv('DC order', '<a href="https://www.continuityguide.net/dccomics" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('abs').length ? kv('Absolute order', '<a href="https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/" target="_blank" rel="noopener">r/AbsoluteUniverse</a>') : ''}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('swl').length ? kv('Legends order', '<a href="https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('ult').length ? kv('Ultimate order', '<a href="https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/" target="_blank" rel="noopener">Comic Book Herald</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv((uniOfEra(k) === 'dc' ? 'DC ' : '') + ERA_TITLE[k], `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(multiUni() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
@@ -1268,19 +1200,16 @@ function afterChange(sid, b) {
   for (const g of groups(sid)) if (g.a && !b.arcsDone.has(g.gi) && g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) { finished = g; break; }
   const chNow = readCount(sid) >= chById[sid].total;
   if (chNow && !b.chDone) { buzz([20, 60, 20, 60, 40]); chapterCelebration(sid); confetti(120); return; }
-  if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); if (!patchChapter(sid, g => g === finished)) render(); confetti(40); buzz([14, 50, 14]); setTimeout(() => toast('Arc finished: ' + (finished.a[2] || finished.a[1]), true), 50); }
+  if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); const whole = arcDone(sid, finished); if (!patchChapter(sid, g => g === finished || (finished.parts && g.parts === finished.parts))) render(); if (whole) { confetti(40); buzz([14, 50, 14]); } setTimeout(() => toast((whole ? 'Arc finished: ' : partOf(finished) + ' finished: ') + (finished.a[2] || finished.a[1]), true), 50); }
   if (goal && b.today < goal && t >= goal) { confetti(90); setTimeout(() => toast((multiUni() ? uniName(gu) + ' goal hit: ' : 'Daily goal hit: ') + t + ' issues today.', true), finished ? 2200 : 50); }
 }
 function chapterCelebration(sid) {
   const c = chById[sid], rd = P(sid).reads, ds = Object.values(rd).filter(Boolean).sort();
   const days = ds.length ? Math.round((parse(ds[ds.length - 1]) - parse(ds[0])) / 864e5) + 1 : 0;
-  const rated = [...arcs(sid).values()].map(a => [a, P(sid).ratings[a.ai]]).filter(x => x[1]);
-  const top = rated.sort((x, y) => y[1] - x[1])[0], av = avg(rated.map(x => x[1]));
   const L = planOrder(uniOf(c)), next = L.slice(L.indexOf(c) + 1).find(x => readCount(x.id) < x.total) || L.find(x => x !== c && readCount(x.id) < x.total);
   openSheet(`<div class="celeb cover" style="${coverStyle(c)}">${coverArt(c)}
     <div class="ct"><span class="k">${chNo(c)} complete</span><h2>${esc(c.name)}</h2>
-    <div class="cs"><div><b>${fmt(c.total)}</b><span>issues</span></div><div><b>${days}</b><span>${days === 1 ? 'day' : 'days'}</span></div><div><b>${av ? av.toFixed(1) : '—'}</b><span>avg stars</span></div></div>
-    ${top ? `<p>Your top arc: <b>${esc(top[0].name)}</b> ${starTxt(top[1])}</p>` : ''}
+    <div class="cs"><div><b>${fmt(c.total)}</b><span>issues</span></div><div><b>${days}</b><span>${days === 1 ? 'day' : 'days'}</span></div><div><b>${fmt(arcs(sid).size)}</b><span>arcs</span></div></div>
     <div class="acts">${next ? `<button class="btn prim" data-act="celebgo" data-h="ch-${next.id}">Start ${esc(chLabel(next))}</button>` : ''}<button class="btn ghost" data-act="closesheet">Close</button></div></div></div>`, 'full');
 }
 
@@ -1387,13 +1316,6 @@ function timeline(full, e = era) {
   </section>`;
 }
 
-/* ================= unrated finished arcs ================= */
-function unratedArcs(L = uniCh()) {
-  const out = [];
-  for (const [ci, c] of L.entries()) { if (!cat[c.id]) continue; const rd = P(c.id).reads, rt = P(c.id).ratings;
-    for (const a of arcs(c.id).values()) if (a.iss.length && !rt[a.ai] && a.iss.every(r => rd[r[1]] !== undefined)) out.push({ ...a, ch: c, spot: arcSpot(a, ci), fin: a.iss.map(r => rd[r[1]]).sort().pop() || '' }); }
-  return out.sort(byFinish);
-}
 /* ================= goal sheet ================= */
 function goalSheet(u = uni()) {
   const cur = goalFor(u), nm = multiUni() ? uniName(u) + ' daily goal' : 'Daily goal';
@@ -1423,12 +1345,12 @@ function monthStats(mk) { // one universe's month; the longest streak counts eve
   for (const c of uniCh()) {
     const rd = P(c.id).reads; if (!cat[c.id]) continue;
     for (const r of issues(c.id)) { const d = rd[r[1]]; if (d && d.startsWith(mk) && !isDup(c.id, r[1])) { chap[c.id] = (chap[c.id] || 0) + 1; if (r[5] !== '' && r[5] != null) ch[r[5]] = (ch[r[5]] || 0) + 1; (r[6] || []).forEach(w => wr[w] = (wr[w] || 0) + 1); } }
-    for (const a of arcs(c.id).values()) { if (!a.iss.length || !a.iss.every(r => rd[r[1]])) continue; const last = a.iss.map(r => rd[r[1]]).sort().pop(); if (last.startsWith(mk)) arcsFin.push({ ...a, v: P(c.id).ratings[a.ai] || 0 }); }
+    for (const a of arcs(c.id).values()) { if (!a.iss.length || !a.iss.every(r => rd[r[1]])) continue; const last = a.iss.map(r => rd[r[1]]).sort().pop(); if (last.startsWith(mk)) arcsFin.push(a); }
     if (readCount(c.id) >= c.total) { const last = Object.values(rd).sort().pop(); if (last && last.startsWith(mk)) chFin.push(c); }
   }
   const top = o => { const e = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return e; };
   const tc = top(ch), tw = top(wr), mainCh = top(chap);
-  const topArc = arcsFin.filter(a => a.v).sort((a, b) => b.v - a.v || b.iss.length - a.iss.length)[0];
+  const topArc = [...arcsFin].sort((a, b) => b.iss.length - a.iss.length)[0];
   return { mk, tot, readingDays: days.length, best, longest, prev, arcsFin: arcsFin.length, chFin, topArc, topCharHue: tc ? charHue(+tc[0]) : '', topChar: tc ? [charName(+tc[0]), tc[1]] : null, topWriter: tw ? [meta.writers[+tw[0]], tw[1]] : null, mainCh: mainCh ? chById[+mainCh[0]] : curChapter() };
 }
 const monthName = mk => { const [y, m] = mk.split('-'); return FULLMON[+m - 1] + ' ' + y; };
@@ -1460,7 +1382,7 @@ async function saveWrapped() {
   const cells = [[W.readingDays, 'reading days'], [W.longest, 'longest streak'], [W.best ? W.best[1] : 0, 'best day'], [W.arcsFin, 'arcs finished']];
   cells.forEach(([v, l], i) => { const cx = 80 + (i % 2) * 470, cy = 720 + Math.floor(i / 2) * 150; x.font = '700 96px "Geist", sans-serif'; x.fillText(String(v), cx, cy); x.font = '500 32px "Geist", sans-serif'; x.globalAlpha = .85; x.fillText(l, cx, cy + 44); x.globalAlpha = 1; });
   let y = 1060; const line = (k, v) => { if (!v) return; x.font = '700 26px "Geist", sans-serif'; x.fillStyle = '#f5b51b'; x.fillText(k.toUpperCase(), 80, y); x.fillStyle = '#fff'; x.font = '600 40px "Geist", sans-serif'; x.fillText(v.length > 44 ? v.slice(0, 43) + '…' : v, 80, y + 48); y += 110; };
-  line('Top arc', W.topArc ? W.topArc.name + '  ' + starTxt(W.topArc.v) : '');
+  line('Longest arc finished', W.topArc ? W.topArc.name : '');
   line('Most-read writer', W.topWriter ? W.topWriter[0] : '');
   if (y < 1250) line('Most-read character', W.topChar ? W.topChar[0] : '');
   const blob = await new Promise(r => cv.toBlob(r, 'image/png')); if (!blob) { toast('Couldn’t make the image.'); return; }
@@ -1581,7 +1503,6 @@ document.addEventListener('click', e => {
     case 'nav': navTo(b.dataset.h); break;
     case 'back': history.length > 1 ? history.back() : navTo('home'); break;
     case 'undo': if (sheetOpen) closeSheet(); undo(); break;
-    case 'rate': rate(s, +b.dataset.a, +b.dataset.k); break;
     case 'fold': { open[b.dataset.k] = b.getAttribute('aria-expanded') !== 'true'; const [fs, fg] = b.dataset.k.split('-').map(Number); if (!patchChapter(fs, g => g.gi === fg)) render(); break; }
     case 'foldall': { const rd = P(s).reads; for (const g of groups(s)) if (g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) open[s + '-' + g.gi] = false; render(); toast('Finished arcs collapsed'); break; }
     case 'filter': filter = b.dataset.f; render(); break;
@@ -1589,23 +1510,21 @@ document.addEventListener('click', e => {
       if (!el && typeof view === 'number' && cat[view]) { const nx = nextUp(view), g = nx && arcOfIssue(view, nx[1]); if (g) { if (filter !== 'all') filter = 'all'; open[view + '-' + g.gi] = true; render(); el = app.querySelector('.is.nx'); } }
       if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); break; }
     case 'stattab': statTab = b.dataset.t; render(); window.scrollTo(0, 0); break;
-    case 'psort': peopleSort = b.dataset.v; render(); break;
     case 'era': eraTouched = true; era = ERAS.some(([k]) => k === b.dataset.v) ? b.dataset.v : 'modern'; try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); render(); break;
     case 'uni': { const u = UNIS.some(([k]) => k === b.dataset.v) ? b.dataset.v : 'marvel'; if (u === uni()) break; eraTouched = true; era = eraOf(planCur(u)); try { localStorage.setItem('rt-era', era); } catch (e) { } buzz(8); const c = curChapter(); if (cat[c.id] === undefined) loadCat(c.id).then(() => render()); render(); window.scrollTo(0, 0); break; }
-    case 'pfilter': sf = { w: '', c: '', e: '', r: '', s: '' }; sf[b.dataset.kind] = b.dataset.k; q = ''; navTo('search'); break;
-    case 'fclear': sf = { w: '', c: '', e: '', r: '', s: '' }; refreshSearch(); if (sheetOpen) filterSheet(); break;
+    case 'pfilter': sf = { w: '', c: '', e: '', s: '' }; sf[b.dataset.kind] = b.dataset.k; q = ''; navTo('search'); break;
+    case 'fclear': sf = { w: '', c: '', e: '', s: '' }; refreshSearch(); if (sheetOpen) filterSheet(); break;
     case 'fopen': filterSheet(); break;
     case 'fdrop': sf[b.dataset.k] = ''; refreshSearch(); break;
     case 'tipok': try { localStorage.setItem('rt-tip-rows', '1'); } catch (e) { } render(); break;
-    case 'arcsheet': arcSheet(s, +b.dataset.a); break;
+    case 'arcsheet': arcSheet(s, +b.dataset.g); break;
     case 'day': daySheet(b.dataset.d, b.dataset.u || ''); break;
     case 'coversheet': coverSheet(s); break;
     case 'coverpos': saveCover(s, { pos: b.dataset.p }).then(() => coverSheet(s)); break;
     case 'coverdel': saveCover(s, null).then(() => { closeSheet(); toast('Back to the original cover'); }); break;
     case 'daynav': { const h = b.dataset.h; closeSheet(); setTimeout(() => navTo(h), 80); break; }
-    case 'arcread': closeSheet(); arcAll(s, +b.dataset.a, true); break;
-    case 'arcunread': closeSheet(); arcAll(s, +b.dataset.a, false); break;
-    case 'clearrate': closeSheet(); clearRating(s, +b.dataset.a); break;
+    case 'arcread': closeSheet(); arcAll(s, +b.dataset.g, true); break;
+    case 'arcunread': closeSheet(); arcAll(s, +b.dataset.g, false); break;
     case 'savedate': { const v = $('rdate')?.value; if (!v || v > today()) { toast('Pick a date up to today.'); break; } closeSheet(); setDate(s, n, v); break; }
     case 'unmark': closeSheet(); unmark(s, n); break;
     case 'closesheet': closeSheet(); break;
@@ -1615,7 +1534,6 @@ document.addEventListener('click', e => {
       const g = { ...(appSettings.goals || {}) }; if (!('marvel' in g)) g.marvel = +appSettings.goal || 0; g[gu] = v; appSettings.goals = g; if (gu === 'marvel' && v) appSettings.goal = v; // the old single goal stays in step with Marvel for older installs
       saveSettings(); closeSheet(); render(); toast((multiUni() ? uniName(gu) + ' goal ' : 'Daily goal ') + (v ? 'set to ' + v : 'turned off')); break; }
     case 'markupto': { const v = today(); closeSheet(); markUpTo(s, n, v); break; }
-    case 'unratednav': statTab = 'ratings'; navTo('stats'); setTimeout(() => $('unrated')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 400); break;
     case 'tlopen': statTab = 'universe'; navTo('stats'); break;
     case 'wrapm': wrapMonth = b.dataset.m; render(); break;
     case 'wrapsave': saveWrapped(); break;

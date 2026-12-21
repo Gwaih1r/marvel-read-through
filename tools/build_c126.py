@@ -1,5 +1,5 @@
 """Build Modern Chapter 26, Blood Hunt (data/c126.json), and its events in data/meta.json.
-Input: tools/cg_c126.txt, a dump of continuityguide.net/bloodhunt taken Nov. 29, 2026, one line per element:
+Input: tools/cg_c126.txt, a dump of continuityguide.net/bloodhunt taken Dec. 21, 2026, one line per element:
   #<entry> [EVENT <name>]   a guide entry (one card on the site); EVENT marks the site's event banners
   d <dates>                 release dates for the entry
   t <title>                 arc title; applies to the series lines after it in the same entry
@@ -23,11 +23,15 @@ NOTES = {
     "Follows the previous arc pretty closely, but we jump in time.": "Picks up close to the previous arc, but with a jump in time.",
     "Skip Weapon X-Traction.": "Skip the Weapon X-Traction crossover.",
     "Only the first story.": "Only read the first story in this one.",
-    "The Spider-Men story in this issue doesn't fit here chronologically, so see that as a flashback.":
-        "The Spider-Men story in this one doesn't fit here chronologically, so read it as a flashback.",
+    "The Spider-Men story in Web of Spider-Man #1 doesn't fit here chronologically, so see that as a flashback.":
+        "The Spider-Men story in Web of Spider-Man #1 doesn't fit here chronologically, so read it as a flashback.",
+    "Read only the Blood Hunt part of this issue. You'll get back to the X-Men story in the next chapter.":
+        "Only read the Blood Hunt part for now. The X-Men story comes up in the next chapter.",
 }
 # Series not seen in earlier chapters -> character bucket (tie-ins go to their hero, event books to the event)
 CHAR = {
+    'Deadpool & Wolverine: WWIII (2024)': 'Deadpool', 'Moon Knight: Fist of Khonshu (2024)': 'Moon Knight', 'Spider-Society (2024)': 'Spider-Man',
+    'X-Men: From the Ashes Infinity Comic (2024)': 'X-Men',
     'Amazing Spider-Man Annual (2024)': 'Spider-Man', 'Amazing Spider-Man Family (2008)': 'Spider-Man',
     'Amazing Spider-Man: Blood Hunt (2024)': 'Spider-Man', 'Amazing Spider-Man: Gang War - First Strike (2023)': 'Gang War',
     'Annihilation 2099 (2024)': 'Spider-Man 2099', 'Avengers Annual (2024)': 'Avengers', 'Black Panther: Blood Hunt (2024)': 'Black Panther',
