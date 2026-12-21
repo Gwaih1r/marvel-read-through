@@ -33,6 +33,10 @@ Stats (4.1): Overview leads with progress through the era and its forecast, a fo
 
 Each universe (Marvel, DC, Star Wars) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
 
+The chapter you're on is the one you read from last. When it's finished, the app moves to the next unfinished chapter after it, so issues left behind in an older chapter never pull Home back. Forecasts start there too, at your average over the last 30 days. Skipping chapters came out in v4.3.0; a `skipped` list may still sit in `progress/settings` and nothing reads it.
+
+An event counts only its own run: a later miniseries with the same name (House of M 2015, Siege 2015, Secret Invasion 2022) stays out of the event's issue list in data/meta.json.
+
 ## Progress data
 
 Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c201` on for Pre-Modern), readable by anyone:
@@ -41,7 +45,7 @@ Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c2
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0), skipped chapters and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating; arcs that share a name share the rating of the first one. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0) and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
 
 Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
 
