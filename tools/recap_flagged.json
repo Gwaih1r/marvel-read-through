@@ -12,16 +12,6 @@
    "attempts": 2,
    "last": "2026-12-15"
   },
-  "53": {
-   "name": "How to M.A.I.M. a Mockingbird",
-   "reason": "Solicits only (Mockingbird undercover in A.I.M.'s High Council, Maria Hill strikes a deal with A.I.M., team changes in #16); who dies or quits and how the arc ends are unconfirmed. Try issue reviews (comicon, AIPT, CBR) next.",
-   "tried": [
-    "Marvel Database issue pages via api.php (Secret Avengers Vol 3 12, 16)",
-    "Marvel Database Secret Avengers Vol 2 12, 16 via api.php (solicits only)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-18"
-  },
   "83": {
    "name": "Starstruck",
    "reason": "Cyclops (2014) #1-4 covered on uncannyxmen.net (dying Corsair and Scott stranded, bounty hunters lured in) but #5 is 404 there and on Marvel Database; ending unconfirmed.",
@@ -32,16 +22,6 @@
    ],
    "attempts": 2,
    "last": "2026-12-14"
-  },
-  "110": {
-   "name": "Nova Corpse",
-   "reason": "Original Sin #0 (Uatu tells Sam his father lives) and Nova #17 (gold boulder) confirmed, but Nova #13 missing and the Beta Ray Bill team-up arc unconfirmed.",
-   "tried": [
-    "Wikipedia Original Sin (comics)",
-    "Marvel Database issue pages via api.php (Nova Vol 5 13, 17)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-03"
   }
  },
  "114": {
@@ -59,27 +39,6 @@
    "reason": "Marvel Database covers Punisher (2014) #1 and #3 (Dos Soles cartel in L.A., Howling Commandos, Electro) but only solicits for #4-6; ending against A.I.M. and the Dos Soles unconfirmed.",
    "tried": [
     "Marvel Database Punisher Vol 10 1-6 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-04"
-  },
-  "4": {
-   "name": "New Dawn",
-   "reason": "Silver Surfer (2014) #1 synopsis covers the Impericon and Dawn's abduction; #2-5 only solicits (Never Queen, Shuma-Gorath with Hulk and Doctor Strange); ending unconfirmed.",
-   "tried": [
-    "Marvel Database Silver Surfer Vol 7 1-5 via api.php",
-    "Wikipedia Silver Surfer article (no 2014 run detail)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-04"
-  },
-  "6": {
-   "name": "Worlds Apart",
-   "reason": "No issue synopses for Silver Surfer (2014) #6-12; collection reviews mention Planet Prime, the edge of the universe, Galactus and the Surfer's secret past with Dawn but not the ending of #11-12.",
-   "tried": [
-    "Marvel Database Silver Surfer Vol 7 6, 12 via api.php",
-    "Slings & Arrows Silver Surfer: Worlds Apart review",
-    "Google search for Worlds Apart and Last Days reviews"
    ],
    "attempts": 1,
    "last": "2026-12-04"
@@ -161,24 +120,6 @@
   }
  },
  "115": {
-  "103": {
-   "name": "Everybody Loves Team-Ups",
-   "reason": "Marvel Database has no synopses for Astonishing Ant-Man (2015) #1-5, only solicits (Raz Malhotra as Giant-Man in #5); main plot and villain unconfirmed.",
-   "tried": [
-    "Marvel Database Astonishing Ant-Man Vol 1 1-5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-07"
-  },
-  "110": {
-   "name": "Queen of Hel",
-   "reason": "Marvel Database has no synopses for Angela: Queen of Hel #1-5; the #5 solicit says Angela and Sera clash with Hela, but the plot and outcome are unconfirmed.",
-   "tried": [
-    "Marvel Database Angela: Queen of Hel Vol 1 1-5 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-07"
-  },
   "113": {
    "name": "Millionaire with a Mouth",
    "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed.",
@@ -205,17 +146,6 @@
    "reason": "All-New Inhumans #1-2 have synopses (Crystal staged Frenzy attack in Sydney, Sin-Cong mission with Daisy Johnson) but #3-4 and the Sin-Cong ending are unconfirmed.",
    "tried": [
     "Marvel Database All-New Inhumans Vol 1 1-4 via api.php"
-   ],
-   "attempts": 1,
-   "last": "2026-12-07"
-  },
-  "130": {
-   "name": "Citizen of Earth",
-   "reason": "Slings & Arrows review is vague (Earth threat, Surfer vs. Thing on Yancy Street, Zenn-La twist, Surfer celebrated); issue-level plot unconfirmed and Marvel Database volume numbering for Silver Surfer (2016) unclear.",
-   "tried": [
-    "Slings & Arrows Silver Surfer: Citizen of Earth review",
-    "Google: Silver Surfer 2016 Citizen of Earth review",
-    "Marvel Database Silver Surfer Vol 7 and Vol 8 1-4 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-07"
@@ -422,40 +352,11 @@
    "attempts": 1,
    "last": "2026-12-11"
   },
-  "114": {
-   "name": "Same as the Old Boss",
-   "reason": "Only a Google AI overview (not a source) and a #12 review snippet say Roberto resigned from A.I.M. leaving Toni Ho in charge and set out to find Cannonball; need a real #10 review or synopsis.",
-   "tried": [
-    "Marvel Database U.S.Avengers Vol 1 10 (solicit only)",
-    "Google: U.S.Avengers #10 #12 review (marvelheroeslibrary.com #10 review link seen but not read)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
   "115": {
    "name": "Girls' Night",
    "reason": "No synopsis or review found yet for The Mighty Captain Marvel #9 (Sept. 2017).",
    "tried": [
     "Marvel Database Captain Marvel Vol 10 9 (no synopsis)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
-  "123": {
-   "name": "Coming Home",
-   "reason": "AIPT #306 review confirms Peter, Teresa and Jameson make a last stand against the Vedomi with a weapon from the past, but how #307 resolves it is unconfirmed.",
-   "tried": [
-    "AIPT Peter Parker: The Spectacular Spider-Man #306 review via WP API"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
-  "135": {
-   "name": "Cannonball Run",
-   "reason": "Only a Google AI overview describes the deep-space rescue of Cannonball (Glenbrook, Smasher reunion); need a real review or synopsis of #11-12, such as marvelheroeslibrary.com.",
-   "tried": [
-    "Google: U.S.Avengers #10 #12 review",
-    "Marvel Database U.S.Avengers Vol 1 12 (solicit only)"
    ],
    "attempts": 1,
    "last": "2026-12-11"
@@ -679,6 +580,19 @@
    ],
    "attempts": 1,
    "last": "2026-12-19"
+  }
+ },
+ "124": {
+  "152": {
+   "name": "The Deadly Fieldtrip",
+   "reason": "Solicits only: a villain called the Equation crashes a Multiversal Math Bowl at Brooklyn Visions and the students then meet Moon Knight and Spider-Man; the villain's plan and the ending are unconfirmed.",
+   "tried": [
+    "Marvel Database Strange Academy: Miles Morales, Moon Knight and Spider-Man Vol 1 1 via api.php (no synopses)",
+    "Marvel Database Strange Academy page",
+    "AIPT WordPress API search (announcement only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-21"
   }
  }
 }
