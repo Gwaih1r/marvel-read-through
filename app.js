@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.4.1';
+const APP_VERSION = '4.5.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -37,13 +37,15 @@ const isSW = c => c && (c.era === 'sw' || c.era === 'swl');
 const isLeg = c => c && c.era === 'swl';
 const isUlt = c => c && c.era === 'ult';
 const isDC = c => c && (c.era === 'n52' || c.era === 'reb' || c.era === 'abs');
+/* Energon Universe and Massive-Verse (added Dec. 22, 2026): one guide page each, so one chapter each, and the chapter goes by its name alone. */
+const isInd = c => c && (c.era === 'en' || c.era === 'mv');
 /* DC chapter names: the New 52 and Rebirth guides each number their own chapters, and the Rebirth guide opens with a Prologue. */
 const DCW = { n52: 'New 52', reb: 'Rebirth', abs: 'Absolute' };
 const dcLabel = c => !c.num ? 'DC Prologue' : c.name === DCW[c.era] ? c.name : DCW[c.era] + ' ' + c.num + ': ' + c.name;
-const chLabel = c => isDC(c) ? dcLabel(c) : isUlt(c) ? 'Ultimate ' + c.num + ': ' + c.name : isLeg(c) ? 'Legends ' + c.num + ': ' + c.name : isSW(c) ? 'Star Wars ' + c.num + ': ' + c.name : isPre(c) ? 'Pre-Modern ' + c.num + ': ' + c.name : c.num ? 'Chapter ' + c.num + ': ' + c.name : c.name;
-const chNo = c => isDC(c) ? (c.num ? DCW[c.era] + ' Chapter ' + c.num : 'DC Prologue') : isUlt(c) ? 'Ultimate Chapter ' + c.num : isLeg(c) ? 'Legends Chapter ' + c.num : isSW(c) ? 'Star Wars Chapter ' + c.num : isPre(c) ? 'Pre-Modern Chapter ' + c.num : c.num ? 'Chapter ' + c.num : 'Prologue';
-const chAbbr = c => isDC(c) ? (c.num ? DCW[c.era] + ' ' + c.num : 'DC Prologue') : isUlt(c) ? 'Ultimate ' + c.num : isLeg(c) ? 'Legends ' + c.num : isSW(c) ? 'Star Wars ' + c.num : isPre(c) ? 'Pre-Modern ' + c.num : c.num ? 'Ch. ' + c.num : 'Prologue';
-const chList = c => (isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era] + c.num + '. ' : '') : isUlt(c) ? 'U' + c.num + '. ' : isLeg(c) ? 'L' + c.num + '. ' : isSW(c) ? 'SW' + c.num + '. ' : isPre(c) ? 'PM' + c.num + '. ' : c.num ? c.num + '. ' : '') + c.name;
+const chLabel = c => isInd(c) ? c.name : isDC(c) ? dcLabel(c) : isUlt(c) ? 'Ultimate ' + c.num + ': ' + c.name : isLeg(c) ? 'Legends ' + c.num + ': ' + c.name : isSW(c) ? 'Star Wars ' + c.num + ': ' + c.name : isPre(c) ? 'Pre-Modern ' + c.num + ': ' + c.name : c.num ? 'Chapter ' + c.num + ': ' + c.name : c.name;
+const chNo = c => isInd(c) ? c.name : isDC(c) ? (c.num ? DCW[c.era] + ' Chapter ' + c.num : 'DC Prologue') : isUlt(c) ? 'Ultimate Chapter ' + c.num : isLeg(c) ? 'Legends Chapter ' + c.num : isSW(c) ? 'Star Wars Chapter ' + c.num : isPre(c) ? 'Pre-Modern Chapter ' + c.num : c.num ? 'Chapter ' + c.num : 'Prologue';
+const chAbbr = c => isInd(c) ? c.name : isDC(c) ? (c.num ? DCW[c.era] + ' ' + c.num : 'DC Prologue') : isUlt(c) ? 'Ultimate ' + c.num : isLeg(c) ? 'Legends ' + c.num : isSW(c) ? 'Star Wars ' + c.num : isPre(c) ? 'Pre-Modern ' + c.num : c.num ? 'Ch. ' + c.num : 'Prologue';
+const chList = c => (isInd(c) ? '' : isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era] + c.num + '. ' : '') : isUlt(c) ? 'U' + c.num + '. ' : isLeg(c) ? 'L' + c.num + '. ' : isSW(c) ? 'SW' + c.num + '. ' : isPre(c) ? 'PM' + c.num + '. ' : c.num ? c.num + '. ' : '') + c.name;
 /* Two universes. Marvel has two eras (Pre-Modern and Modern) that share one reading plan and Marvel time.
    Star Wars (added Nov. 29, 2026) is its own universe: its own chapters, galactic timeline and stats,
    in Comic Book Reading Orders order. The daily goal, streak and calendar count both.
@@ -54,13 +56,14 @@ const chList = c => (isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era
    (the Rebirth guide's Prologue sits at the front of Rebirth). The Absolute Universe, DC's third era, follows the r/AbsoluteUniverse
    reading guide instead (Kyle's pick, Dec. 6, 2026), since the Continuity Guide's Absolute page isn't finished.
    Stats are kept apart for each universe (Kyle's call, Dec. 6, 2026): progress, pace, forecasts, the calendar, milestones
-   and Wrapped all count one universe at a time. Only the reading streak counts every universe; since Dec. 7, 2026 each universe has its own daily goal. */
-const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['ult', 'Ultimate'], ['n52', 'New 52'], ['reb', 'Rebirth'], ['abs', 'Absolute'], ['sw', 'Canon'], ['swl', 'Legends']];
-const UNIS = [['marvel', 'Marvel'], ['dc', 'DC'], ['sw', 'Star Wars']];
-let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'n52', 'reb', 'abs', 'sw', 'swl'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
-const eraOf = c => isDC(c) ? c.era : isUlt(c) ? 'ult' : isLeg(c) ? 'swl' : isSW(c) ? 'sw' : isPre(c) ? 'pre' : 'modern';
+   and Wrapped all count one universe at a time. Only the reading streak counts every universe; since Dec. 7, 2026 each universe has its own daily goal.
+   The Energon Universe and the Massive-Verse (added Dec. 22, 2026) are universes of their own, each a single chapter in Continuity Guide order. */
+const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['ult', 'Ultimate'], ['n52', 'New 52'], ['reb', 'Rebirth'], ['abs', 'Absolute'], ['sw', 'Canon'], ['swl', 'Legends'], ['en', 'Energon'], ['mv', 'Massive-Verse']];
+const UNIS = [['marvel', 'Marvel'], ['dc', 'DC'], ['sw', 'Star Wars'], ['en', 'Energon'], ['mv', 'Massive-Verse']];
+let era = (() => { try { const v = localStorage.getItem('rt-era'); return ['pre', 'n52', 'reb', 'abs', 'sw', 'swl', 'en', 'mv'].includes(v) ? v : 'modern'; } catch (e) { return 'modern'; } })();
+const eraOf = c => isDC(c) || isInd(c) ? c.era : isUlt(c) ? 'ult' : isLeg(c) ? 'swl' : isSW(c) ? 'sw' : isPre(c) ? 'pre' : 'modern';
 const eraCh = (e = era) => chapters.filter(c => eraOf(c) === e);
-const uniOfEra = e => e === 'sw' || e === 'swl' ? 'sw' : e === 'n52' || e === 'reb' || e === 'abs' ? 'dc' : 'marvel';
+const uniOfEra = e => e === 'en' || e === 'mv' ? e : e === 'sw' || e === 'swl' ? 'sw' : e === 'n52' || e === 'reb' || e === 'abs' ? 'dc' : 'marvel';
 const uni = () => uniOfEra(era);
 const uniOf = c => uniOfEra(eraOf(c));
 const uniEras = (u = uni()) => ERAS.filter(([k]) => uniOfEra(k) === u);
@@ -69,12 +72,12 @@ const hasSW = () => chapters.some(isSW);
 const hasDC = () => chapters.some(isDC);
 const uniList = () => UNIS.filter(([u]) => chapters.some(c => uniOf(c) === u));
 const multiUni = () => uniList().length > 1;
-const uniName = (u = uni()) => u === 'sw' ? 'Star Wars' : u === 'dc' ? 'DC' : 'Marvel';
+const uniName = (u = uni()) => (UNIS.find(([k]) => k === u) || UNIS[0])[1];
 /* Daily goals, one per universe (Kyle's call, Dec. 7, 2026): settings.goals maps a universe key to issues a day, 0 or missing is off.
    Any universe added to UNIS later gets its own goal with no other changes. Marvel falls back to the old single goal. */
 const goalFor = (u = uni()) => { const g = appSettings.goals || {}; return u in g ? Math.max(0, +g[u] || 0) : u === 'marvel' ? (+appSettings.goal || 0) : 0; };
-const ERA_TITLE = { pre: 'Pre-Modern era', modern: 'Modern era', ult: 'Ultimate Universe', n52: 'New 52 era', reb: 'Rebirth era', abs: 'Absolute Universe', sw: 'Star Wars canon', swl: 'Star Wars Legends' };
-const guideName = (u = uni()) => u === 'sw' ? 'Star Wars' : u === 'dc' ? 'the DC guide' : 'the whole guide';
+const ERA_TITLE = { pre: 'Pre-Modern era', modern: 'Modern era', ult: 'Ultimate Universe', n52: 'New 52 era', reb: 'Rebirth era', abs: 'Absolute Universe', sw: 'Star Wars canon', swl: 'Star Wars Legends', en: 'Energon Universe', mv: 'Massive-Verse' };
+const guideName = (u = uni()) => u === 'en' ? 'the Energon Universe' : u === 'mv' ? 'the Massive-Verse' : u === 'sw' ? 'Star Wars' : u === 'dc' ? 'the DC guide' : 'the whole guide';
 // Reading plan for each universe. Marvel: Pre-Modern first, then Modern, then Ultimate; with Pre-Modern hidden (Kyle's call, Nov. 29, 2026) it's Modern, then Ultimate.
 const planOrder = (u = uni()) => uniEras(u).flatMap(([k]) => eraCh(k));
 /* The chapter you're on in a list: the one you read from last. Once that one is finished, it's the next unfinished one after it,
@@ -98,7 +101,7 @@ function followReading() { // open on the universe and era you last read in
 const planCur = (u = uni()) => onNow(planOrder(u)) || uniCh(u)[0];
 const segSwitch = (L, cur, act, label, cls) => `<div class="seg erasw${cls ? ' ' + cls : ''}" role="radiogroup" aria-label="${label}">${L.map(([k, l]) => `<button role="radio" aria-checked="${cur === k}" class="${cur === k ? 'on' : ''}" data-act="${act}" data-v="${k}">${l}</button>`).join('')}</div>`;
 const uniSwitch = () => multiUni() ? segSwitch(uniList(), uni(), 'uni', 'Universe', 'unisw') : '';
-const ERA_SHOWN = ['pre', 'modern', 'ult', 'n52', 'reb', 'abs', 'swl', 'sw']; // switch order: Ultimate sits right of Modern and Legends left of Canon (Kyle's calls, Nov. 29, 2026); the reading plan still goes Canon first
+const ERA_SHOWN = ['pre', 'modern', 'ult', 'n52', 'reb', 'abs', 'swl', 'sw', 'en', 'mv']; // switch order: Ultimate sits right of Modern and Legends left of Canon (Kyle's calls, Nov. 29, 2026); the reading plan still goes Canon first
 const eraSwitch = () => { const E = uniEras().filter(([k]) => eraCh(k).length).sort((a, b) => ERA_SHOWN.indexOf(a[0]) - ERA_SHOWN.indexOf(b[0])); return E.length > 1 ? segSwitch(E, era, 'era', 'Era', multiUni() ? 'erasub' : '') : ''; };
 
 const I = {
@@ -490,7 +493,10 @@ const CHAR_HUE = { 310: '#f2b51d', 246: '#e8333a', 23: '#3f7be0', 307: '#f0c419'
 const NAME_HUE = { 'Darth Vader': '#e53935', 'Star Wars': '#f2c94c', 'Doctor Aphra': '#c06bff', 'Bounty Hunters': '#d8a33a', 'Boba Fett': '#5fa36a', 'Han Solo': '#4f8bff',
   'Leia Organa': '#ff8fb1', 'Luke Skywalker': '#7cc4ff', 'Lando Calrissian': '#3ddcc0', 'Chewbacca': '#b07a4a', 'Obi-Wan Kenobi': '#5aa9ff', 'Darth Maul': '#ff3b30',
   'The High Republic': '#f2c94c', 'Kylo Ren': '#ff2d2d', 'Poe Dameron': '#ff7a2b', "Qi'ra": '#ff3d6e', 'Yoda': '#8bd450', 'Mace Windu': '#a970ff', 'Thrawn': '#4f6bff',
-  'The Mandalorian': '#9fb4c7', 'Ahsoka Tano': '#ff9f43', 'Kanan Jarrus': '#3ddc84', 'Rey': '#e0b26b', 'Dark Droids': '#3ddc84', 'Jabba the Hutt': '#b5a642' };
+  'The Mandalorian': '#9fb4c7', 'Ahsoka Tano': '#ff9f43', 'Kanan Jarrus': '#3ddc84', 'Rey': '#e0b26b', 'Dark Droids': '#3ddc84', 'Jabba the Hutt': '#b5a642',
+  'Void Rivals': '#ff4fc3', 'Transformers': '#e5484d', 'G.I. Joe': '#5f9e4a', 'Duke': '#d9a441', 'Cobra Commander': '#4f7bff', 'Scarlett': '#ff7a45', 'Destro': '#b8c0cc',
+  'M.A.S.K.': '#ffb020', 'Rom': '#9fd8e8', 'Energon Universe': '#c77dff', 'Radiant Black': '#3ec7ff', 'Radiant Red': '#ff4a4a', 'Radiant Pink': '#ff7ac8',
+  'Rogue Sun': '#ff9a2e', 'The Dead Lucky': '#2fd0a5', 'Inferno Girl Red': '#ff5533', 'NO/ONE': '#d5dae3', 'C.O.W.L.': '#c9a56b', 'Supermassive': '#8f7bff' };
 const charHue = id => CHAR_HUE[id] || NAME_HUE[charName(id)] || '';
 
 /* ================= crossover paths ================= */
@@ -552,10 +558,10 @@ function seriesOf(sid) { // issue number -> the guide's series line it sits unde
   for (const r of cat[sid] || []) { if (r[0] === 'a') cur = r; else if (r[0] === 'i') m[r[1]] = cur; }
   return seriesMemo[sid] = m;
 }
-// DC arc rows carry a DC Universe Infinite book id (a string) where Marvel rows carry a viewer number.
+// DC arc rows carry a DC Universe Infinite book id (a string) where Marvel rows carry a viewer number. The Massive-Verse's two free recaps carry a full web address.
 const DCUI = 'https://www.dcuniverseinfinite.com/comics/book/--/';
-const viewUrl = row => row && row[4] ? (typeof row[4] === 'string' ? DCUI + row[4] : VIEWER + row[4]) : '';
-const appName = sid => isDC(chById[sid]) ? 'DC Universe Infinite' : 'the Marvel Comics app';
+const viewUrl = row => row && row[4] ? (typeof row[4] === 'string' ? (/^https:/.test(row[4]) ? '' : DCUI) + row[4] : VIEWER + row[4]) : '';
+const appName = sid => isInd(chById[sid]) ? 'the Image Comics site' : isDC(chById[sid]) ? 'DC Universe Infinite' : 'the Marvel Comics app';
 /* Star Wars issue rows carry their own app link as an eighth field; 0 means the reading order has none.
    Ultimate rows carry null there: the ids just aren't filled in yet, so no Read button and no "no link" tag. */
 const hasOwnLink = r => !!r && r.length > 7;
@@ -713,7 +719,7 @@ function diary() {
 /* ================= CHAPTERS ================= */
 function chaptersView() {
   const cur = curChapter(), L = eraCh(), done = L.filter(c => readCount(c.id) >= c.total).length;
-  return `${appbar('Chapters', `${done} of ${L.length} finished`)}${banner()}${uniSwitch()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : era === 'sw' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Every Marvel-era Star Wars comic in Comic Book Reading Orders order. The chapter breaks are Longbox’s own.</p>' : era === 'swl' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Dark Horse Star Wars comics from 1991 to 2014 in Comic Book Reading Orders order, with Marvel’s original 1977 series placed by Wookieepedia’s Legends timeline. Each chapter is one of the site’s eras.</p>' : era === 'ult' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The 2023 Ultimate Universe in Comic Book Herald’s issue-by-issue order, from Ultimate Invasion to Ultimate Impact: Reborn. The chapter breaks are Longbox’s own.</p>' : era === 'n52' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Continuity Guide’s New 52 order, which starts at Flashpoint’s relaunch. Chapters show up here as the guide adds them.</p>' : era === 'reb' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Continuity Guide’s Rebirth order, with its Prologue of origin stories up front. Chapters show up here as the guide adds them.</p>' : era === 'abs' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Absolute Universe in the r/AbsoluteUniverse reading guide’s order, with issues that came out after it slotted in. The chapter breaks are Longbox’s own.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
+  return `${appbar('Chapters', `${done} of ${L.length} finished`)}${banner()}${uniSwitch()}${eraSwitch()}${era === 'pre' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Chapters show up here as the Continuity Guide finishes re-coding them.</p>' : era === 'sw' ? '<p class="hint" style="text-align:left;margin:0 0 12px">Every Marvel-era Star Wars comic in Comic Book Reading Orders order. The chapter breaks are Longbox’s own.</p>' : era === 'swl' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Dark Horse Star Wars comics from 1991 to 2014 in Comic Book Reading Orders order, with Marvel’s original 1977 series placed by Wookieepedia’s Legends timeline. Each chapter is one of the site’s eras.</p>' : era === 'ult' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The 2023 Ultimate Universe in Comic Book Herald’s issue-by-issue order, from Ultimate Invasion to Ultimate Impact: Reborn. The chapter breaks are Longbox’s own.</p>' : era === 'n52' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Continuity Guide’s New 52 order, which starts at Flashpoint’s relaunch. Chapters show up here as the guide adds them.</p>' : era === 'reb' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Continuity Guide’s Rebirth order, with its Prologue of origin stories up front. Chapters show up here as the guide adds them.</p>' : era === 'en' || era === 'mv' ? `<p class="hint" style="text-align:left;margin:0 0 12px">The Continuity Guide’s ${era === 'en' ? 'Energon Universe' : 'Massive-Verse'} order, all on one page.</p>` : era === 'abs' ? '<p class="hint" style="text-align:left;margin:0 0 12px">The Absolute Universe in the r/AbsoluteUniverse reading guide’s order, with issues that came out after it slotted in. The chapter breaks are Longbox’s own.</p>' : ''}<div class="grid">${L.map(c => coverTile(c, cur)).join('')}</div>`;
 }
 
 /* ================= CHAPTER DETAIL ================= */
@@ -785,7 +791,7 @@ function chapterView(sid, focus) {
   const rows = cat[sid], r = readCount(sid), p = r / c.total * 100;
   const head = `<header class="chead cover" style="${coverStyle(c)}">${coverArt(c)}
     <div class="ctop"><button class="ibtn glass" data-act="nav" data-h="chapters" aria-label="Back to chapters">${I.back}</button><span>${canWrite ? `<button class="ibtn glass" data-act="coversheet" data-s="${sid}" aria-label="Change the cover">${I.photo}</button>` : ''}<a class="ibtn glass" href="${c.url.startsWith('https://') ? esc(c.url) : '#'}" target="_blank" rel="noopener" aria-label="Open the guide page">${I.ext}</a></span></div>
-    <div class="cbody"><div class="k">${c.num || isPre(c) || isSW(c) || isDC(c) ? chNo(c) + ' · ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1></div>
+    <div class="cbody"><div class="k">${!isInd(c) && (c.num || isPre(c) || isSW(c) || isDC(c)) ? chNo(c) + ' · ' : ''}${esc(c.years)}</div><h1>${esc(c.name)}</h1></div>
   </header>${chStats(c)}`;
   const chips = `<div class="chips"><button class="chip${filter === 'all' ? ' on' : ''}" data-act="filter" data-f="all" aria-pressed="${filter === 'all'}">All arcs</button><button class="chip${filter === 'unread' ? ' on' : ''}" data-act="filter" data-f="unread" aria-pressed="${filter === 'unread'}">Unread</button><span class="sp"></span><button class="ibtn plain" data-act="foldall" data-s="${sid}" aria-label="Collapse finished arcs">${I.fold}</button></div>`;
   if (rows === undefined) return head + banner() + skList('Loading issues');
@@ -1085,7 +1091,7 @@ function statsView() {
   if (needAll) body = skList('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
-    const diff = S.thisWeek - S.lastWeekSoFar, pct = S.etot / S.guide * 100, gname = uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
+    const diff = S.thisWeek - S.lastWeekSoFar, pct = S.etot / S.guide * 100, gname = isInd(S.cur) ? 'Whole universe' : uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
     body = `<section class="panel ohero"><span class="ok">${multiUni() ? esc(uniName()) + ' · ' : ''}${esc(gname)}</span>
       <div class="obig"><b>${pct < 10 ? pct.toFixed(1) : pct.toFixed(0)}<small>%</small></b><span>${fmt(S.etot)} of ${fmt(S.guide)} issues</span></div>
       <div class="meter big"><i style="width:${Math.min(100, pct)}%"></i></div>
@@ -1124,7 +1130,7 @@ function statsView() {
   } else if (statTab === 'universe') {
     const cmax = S.chars[0] ? S.chars[0][1] : 1, wmax = S.writers[0] ? S.writers[0][1] : 1;
     const evs = S.events.filter(e => e.read > 0).sort((a, b) => b.read / b.total - a.read / a.total), evDone = S.events.filter(e => e.read >= e.total).length;
-    body = `${timeline(true, uni() === 'sw' || era === 'ult' || era === 'abs' ? era : eraOf(S.cur) === 'ult' ? 'modern' : eraOf(S.cur) === 'abs' ? 'reb' : eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${S.galTime ? kv('Galactic time', esc(S.galTime)) : ''}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
+    body = `${timeline(true, uni() === 'sw' || isInd(S.cur) || era === 'ult' || era === 'abs' ? era : eraOf(S.cur) === 'ult' ? 'modern' : eraOf(S.cur) === 'abs' ? 'reb' : eraOf(S.cur))}<section class="panel"><h3>Right now</h3>${kv('Now reading', esc(S.marvelArc || '—'))}${S.galTime ? kv('Galactic time', esc(S.galTime)) : ''}${kv('Originally published', esc(S.marvelTime || '—'))}${kv('Current lead', esc(S.curChar || '—'))}${kv('Current writer', esc(S.curWriter || 'Not credited yet'))}</section>
     <section class="panel"><h3>Most-read characters</h3>${S.chars.length ? board(S.chars, cmax, 'c') : '<p class="k">Nothing yet.</p>'}</section>
     <section class="panel"><h3>Most-read writers</h3><p class="k">${uni() !== 'marvel' ? uniName() + ' writer credits aren’t in yet.' : 'Writer credits cover part of the guide so far.'}</p>${S.writers.length ? board(S.writers, wmax, 'w') : '<p class="k">Nothing yet.</p>'}</section>
     ${!S.events.length ? '' : `<section class="panel"><h3>Events</h3><p class="k">${evDone} of ${S.events.length} finished.</p>${evs.map(e => `<div class="ev${e.read >= e.total ? ' done' : ''}"><b style="font-weight:500">${esc(e.name)}</b><span>${e.read} / ${e.total}</span><div class="meter"><i style="width:${e.read / e.total * 100}%"></i></div></div>`).join('')}
@@ -1161,9 +1167,9 @@ function settingsView() {
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and note to a file, or restore from one.</p>
     <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
-  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(multiUni() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasDC() ? kv('DC order', '<a href="https://www.continuityguide.net/dccomics" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('abs').length ? kv('Absolute order', '<a href="https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/" target="_blank" rel="noopener">r/AbsoluteUniverse</a>') : ''}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('swl').length ? kv('Legends order', '<a href="https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('ult').length ? kv('Ultimate order', '<a href="https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/" target="_blank" rel="noopener">Comic Book Herald</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv((uniOfEra(k) === 'dc' ? 'DC ' : '') + ERA_TITLE[k], `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(multiUni() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
+  <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(multiUni() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasDC() ? kv('DC order', '<a href="https://www.continuityguide.net/dccomics" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('abs').length ? kv('Absolute order', '<a href="https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/" target="_blank" rel="noopener">r/AbsoluteUniverse</a>') : ''}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('swl').length ? kv('Legends order', '<a href="https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('en').length ? kv('Energon order', '<a href="https://www.continuityguide.net/energon-universe" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('mv').length ? kv('Massive-Verse order', '<a href="https://www.continuityguide.net/massive-verse" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('ult').length ? kv('Ultimate order', '<a href="https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/" target="_blank" rel="noopener">Comic Book Herald</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv((uniOfEra(k) === 'dc' ? 'DC ' : '') + ERA_TITLE[k], `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(multiUni() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
-    <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel${hasDC() ? ', DC' : ''}${hasSW() ? ', Lucasfilm, Dark Horse, the Continuity Guide, Comic Book Reading Orders or Comic Book Herald' : ' or the Continuity Guide'}.</p></section>`;
+    <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel${hasDC() ? ', DC' : ''}${chapters.some(isInd) ? ', Image Comics, Skybound, Hasbro' : ''}${hasSW() ? ', Lucasfilm, Dark Horse, the Continuity Guide, Comic Book Reading Orders or Comic Book Herald' : ' or the Continuity Guide'}.</p></section>`;
 }
 
 
@@ -1271,19 +1277,21 @@ function galTimeline(full, e = 'sw') {
 /* Ultimate time: publishing years of the 2023 Ultimate Universe. The Ultimate chapters carry years, not dates,
    so the marker moves through each chapter's span as its issues get checked off. */
 // The Absolute Universe gets the same kind of timeline, over its own years.
-const YTL = { ult: { t0: 2023, t1: 2027, title: 'Ultimate time', ticks: [2023, 2024, 2025, 2026] }, abs: { t0: 2024, t1: 2027.5, title: 'Absolute time', ticks: [2024, 2025, 2026, 2027] } };
+const YTL = { ult: { t0: 2023, t1: 2027, title: 'Ultimate time', ticks: [2023, 2024, 2025, 2026] }, abs: { t0: 2024, t1: 2027.5, title: 'Absolute time', ticks: [2024, 2025, 2026, 2027] },
+  en: { t0: 2023, t1: 2027.5, title: 'Energon time', ticks: [2023, 2024, 2025, 2026, 2027] }, mv: { t0: 2014, t1: 2027, title: 'Massive-Verse time', ticks: [2014, 2017, 2020, 2023, 2026] } };
 let UT0 = 2023, UT1 = 2027; const utx = y => Math.max(0, Math.min(100, (y - UT0) / (UT1 - UT0) * 100));
 function ultTimeline(full, e = 'ult') {
   const Y = YTL[e] || YTL.ult; UT0 = Y.t0; UT1 = Y.t1;
   const L = eraCh(e), cur = curChapter(e), started = L.some(c => readCount(c.id) > 0);
   let now = null;
   if (cur && started) { const [a, b] = chYears(cur); now = a + (b - a) * Math.min(1, readCount(cur.id) / cur.total); }
+  const dated = isInd(cur) && now !== null ? marvelNow(e) : null; if (dated) now = dated; // these two date every guide entry, so the marker sits on the month you're in
   const rows = []; // chapters that share a year stack on rows of their own
   const bands = L.map(c => { const [a, b] = chYears(c), x = utx(a), w = Math.max(1.6, utx(b) - x); let r = rows.findIndex(e => x >= e + .6); if (r < 0) r = rows.length; rows[r] = x + w;
     return `<i class="${c === cur ? 'cur' : readCount(c.id) >= c.total ? 'done' : ''}" style="left:${x}%;width:${w}%;top:${r * 7}px;background:${c.colors[1]}" title="${esc(chLabel(c))}"></i>`; }).join('');
   const ticks = Y.ticks.map(y => `<span style="left:${utx(y)}%">${y}</span>`).join('');
   return `<section class="tl${full ? ' full' : ''}" ${full ? '' : 'data-act="tlopen" role="button" tabindex="0"'}>
-    <div class="tlh"><h3>${Y.title}</h3><span>${now !== null ? 'You’re in <b>' + esc(cur.years.replace('-', ' to ')) + '</b>' : ''}</span></div>
+    <div class="tlh"><h3>${Y.title}</h3><span>${now !== null ? 'You’re in <b>' + esc(dated ? FULLMON[Math.floor((dated % 1) * 12 + .001)] + ' ' + Math.floor(dated) : cur.years.replace('-', ' to ')) + '</b>' : ''}</span></div>
     <div class="tltrack"><div class="tlfill" style="width:${now !== null ? utx(now) : 0}%"></div>${now !== null ? `<div class="tlnow" style="left:${utx(now)}%"></div>` : ''}</div>
     <div class="tlbands" style="height:${Math.max(1, rows.length) * 7 + 8}px">${bands}</div>
     <div class="tlticks">${ticks}</div>
@@ -1292,7 +1300,7 @@ function ultTimeline(full, e = 'ult') {
 }
 function timeline(full, e = era) {
   if (e === 'sw' || e === 'swl') return galTimeline(full, e);
-  if (e === 'ult' || e === 'abs') return ultTimeline(full, e);
+  if (e === 'ult' || e === 'abs' || e === 'en' || e === 'mv') return ultTimeline(full, e);
   const u = uniOfEra(e), T = TLS[u] || TLS.marvel; TL0 = T.t0; TL1 = T.t1;
   const now = marvelNow(e), cur = curChapter(e), other = T.lanes.map(x => x[0]).find(k => k !== e), hasPre = eraCh(other).length > 0 && eraCh(e).length > 0;
   const onow = hasPre ? marvelNow(other) : null, olab = (T.lanes.find(x => x[0] === other) || [])[1];

@@ -69,6 +69,10 @@ body.hasnext .view{padding-bottom:calc(var(--nav) + var(--bot) + 140px)}
 @media(min-width:400px){.appbar.home .erasw{order:0;flex:0 0 auto;display:flex}.appbar.home .erasw button{min-height:36px;padding:0 12px;white-space:nowrap}}
 /* With three universes the switch needs its own row on a phone, under the wordmark and the gear */
 @media(max-width:479px){.appbar.home .erasw.unisw:has(>button:nth-child(3)){order:3;flex:1 0 100%;display:grid}}
+/* With five, tabs take the width of their names instead of equal shares, so nothing wraps or gets cut off on a phone */
+.erasw.unisw:has(>button:nth-child(4)){display:flex;gap:2px}
+.erasw.unisw:has(>button:nth-child(4))>button{flex:1 1 auto;padding:0 6px;font-size:13px;white-space:nowrap}
+@media(max-width:479px){.appbar.home .erasw.unisw:has(>button:nth-child(4)){display:flex}.appbar.home .erasw.unisw:has(>button:nth-child(4))>button{padding:0 6px}}
 
 /* covers */
 .cover{position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c2))}

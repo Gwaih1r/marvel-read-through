@@ -1,0 +1,272 @@
+@@PAGE energon-universe
+#
+s Void Rivals
+d Jun 2023 - Nov 2023
+t More Than Meets the Eye
+l Void Rivals (2023) #1-6
+#
+s Transformers
+d Oct 2023 - Mar 2024
+t Robots in Disguise
+l Transformers (2023) #1-6
+#
+s Duke
+d Dec 2023 - Apr 2024
+t Knowing is Half the Battle
+l Duke (2023) #1-5
+#
+s Cobra Commander
+d Jan 2024 - May 2024
+t Determined to Rule the World
+l Cobra Commander (2024) #1-4
+l Energon Universe 2024 Special #1
+l Cobra Commander (2024) #5
+c Energon Universe 2024 Special has three stories split among the Transformers Vol 3, Void Rivals Vol 2, and G.I. Joe Vol 1.
+#
+s Void Rivals
+d Mar 2024 - Aug 2024
+t Hunted Across the Wasteland
+l Void Rivals (2023) #7-12
+#
+s Transformers
+d Apr 2024 - Sep 2024
+t Transport to Oblivion
+l Transformers (2023) #7-12
+#
+s Scarlett
+d Jun 2024 - Oct 2024
+t Special Mission
+l Scarlett (2024) #1-5
+#
+s Destro
+d Jun 2024 - Oct 2024
+t The Enemy
+l Destro (2024) #1-5
+#
+s G.I. Joe
+d Nov 2024 - May 2025
+t The Cobra Strikes!
+l G.I. Joe (2024) #1-6
+l Energon Universe 2025 Special #1
+note Only read the first story in this issue.
+c Energon Universe 2025 Special has three stories, the one read here is in G.I. Joe Vol 2.
+#
+s Void Rivals
+d Oct 2024 - May 2025
+t The Key to Vector Theta
+l Void Rivals (2023) #13-18
+l Energon Universe 2025 Special #1
+n 0
+c Energon Universe 2025 Special has three stories, the two here split among Transformers Vol 4, and Void Rivals Vol 4.
+#
+s Transformers
+d Oct 2024 - Mar 2025
+t Combiner Chaos
+l Transformers (2023) #13-18
+#
+s G.I. Joe
+d May 2025 - Oct 2025
+t Bludd's Revenge
+l G.I. Joe (2024) #7-12
+#
+s Void Rivals
+d May 2025 - Nov 2025
+t First Chosen
+l Void Rivals (2023) #19-24
+#
+s Transformers
+d Apr 2025 - Sep 2025
+t Conquer and Control
+l Transformers (2023) #19-24
+#
+s G.I. Joe
+d Nov 2025 - Jan 2026
+t Dreadnok War
+l G.I. Joe (2024) #13-18
+#
+s Void Rivals
+d Dec 2025 - May 2026
+t Quintesson War
+l Void Rivals (2023) #25-30
+#
+s Transformers
+d Oct 2025 - Mar 2026
+t Generation One
+l Transformers (2023) #25-30
+#
+s G.I. Joe
+d Feb 2026 - Mar 2026
+t The Hunt for Energon
+l G.I. Joe (2024) #19-20
+#
+s M.A.S.K.
+d May 2026 - Nov 2026
+t The Ultimate Weapon
+l Energon Universe 2026 Special #1
+l M.A.S.K. (2026) #1-6
+c Energon Universe 2026 Special has four stories split among the M.A.S.K. Vol 1, Void Rivals Vol 6, G.I. Joe Vol 5, and the Transformers story is not currently collected but it is very skippable.
+#
+s G.I. Joe
+d Apr 2026 - Jul 2026
+t The Hunt for Energon
+l G.I. Joe (2024) #21-24
+#
+s Transformers
+d Apr 2026 - Sep 2026
+t Decepticons Attack!
+l Transformers (2023) #31-36
+#
+s Void Rivals
+d Jun 2026 - Nov 2026
+t Rom
+l Void Rivals (2023) #31
+l Rom Special #1
+l Void Rivals (2023) #32-36
+c The Rom Special is included in Void Rivals Vol 6.
+#
+s G.I. Joe
+d Aug 2026 - Jan 2027
+t Night Force
+l G.I. Joe (2024) #25-30
+@@PAGE massive-verse
+#
+s C.O.W.L.
+d May 2014 - Jul 2015
+t Principles of Power
+l C.O.W.L. (2014) #1-6
+t The Greater Good
+l C.O.W.L. (2014) #7-11
+c Issue 6 is not collected in a trade. It's an in-universe comic book, so optional, but worth reading if you can find it. “The Greater Good” is in a separate trade
+#
+s Radiant Black
+d Feb 2021 - Nov 2021
+t (Not So) Secret Origin
+l Radiant Black (2021) #1-6
+t Team-Up
+l Radiant Black (2021) #7-9
+c “Team-Up” is in a separate trade.
+#
+s Radiant Red
+d May 2022 - Jul 2022
+t Crime and Punishment
+l Radiant Red (2022) #1-5
+#
+s Radiant Black
+d Nov 2021 - Feb 2022
+t Team-Up
+l Radiant Black (2021) #10-12
+#
+s Radiant Pink
+d Dec 2022 - May 2023
+t Across the Universe
+l Radiant Pink (2022) #1-5
+#
+s Inferno Girl Red
+d Jan 2023 - Mar 2023
+t Book 1
+l Inferno Girl Red: Book One (2023) #1-3
+#
+s Inferno Girl Red
+d Dec 2025 - Feb 2026
+t Book 2
+l Inferno Girl Red: Book Two (2025) #1-3
+#
+s Supermassive
+d Feb 2022
+t Supermassive 2022
+l Supermassive (2022) #1
+c There is a Supermassive trade that includes all three issues.
+#
+s Rogue Sun
+d Mar 2022 - Jul 2022
+t Cataclysm
+l Rogue Sun (2022) #1-6
+#
+s Radiant Black
+d Mar 2022 - Sep 2022
+t Rogues' Gallery
+l Radiant Black (2021) #13-18
+#
+s Rogue Sun
+d Oct 2022 - Apr 2023
+t Hellbent
+l Rogue Sun (2022) #7-12
+#
+s Radiant Black
+d Nov 2022 - May 2023
+t Two-In-One
+l Radiant Black (2021) #19-24
+#
+s The Dead Lucky
+d Aug 2022 - Feb 2023
+t The Good Die Young
+l The Dead Lucky (2022) #1-6
+#
+s Supermassive
+d May 2023
+t Supermassive 2023
+l Supermassive (2023) #1
+c There is a Supermassive trade that includes all three issues.
+#
+s The Dead Lucky
+d Jul 2023 - Mar 2024
+t We Didn't Start the Fire
+l The Dead Lucky (2022) #7-12
+#
+s NO/ONE
+d Mar 2023 - Jul 2024
+t NO/ONE
+l NO/ONE (2023) #1-10
+#
+s Rogue Sun
+d Jun 2023 - Feb 2024
+t Knight Sun
+l Rogue Sun (2022) #13-18
+#
+s Radiant Black
+d Jul 2023 - Oct 2024
+? issues [{"title":"The Catalyst War - Crisis","label":"Radiant Black (2021) #25-27.5","n":6},{"title":"Shift","label":"Shift (2023) #1"},{"title":"The Catalyst War - Infinite Earths","label":"Radiant Black (2021) #28-29.5","n":4},{"title":"Supermassive 2024","label":"Supermassive (2024) #1"},{"title":"The Catalyst War - Infinite Earths","label":"Radiant Black (2021) #30-30.5","n":2}]
+c Shift #1 was only released as a single issue and isn't in any trade. “Infinite Earths” (#28-30.5) is in the next Radiant Black trade. Supermassive 2024 is in the Supermassive trade, which has all three Supermassive issues.
+#
+s Rogue Sun
+d May 2024 - Dec 2024
+t Divinity
+l Rogue Sun (2022) #19-24
+#
+s Radiant Black
+d Jan 2025 - Mar 2025
+t The Story So Far
+l Radiant Black: The Story So Far (2025) #1
+url https://imagecomics.com/read/radiant-black-the-story-so-far
+t All-New All-Different
+l Radiant Black (2021) #31-32
+c The Story So Far isn't in a trade, but you can read it free on Image Comics' site.
+#
+s Rogue Sun
+d Jan 2025 - Apr 2025
+t The Story So Far
+l Rogue Sun: The Story So Far (2025) #1
+url https://imagecomics.com/comics/series/rogue-sun-the-story-so-far
+t Noxious
+l Rogue Sun (2022) #25-26
+c The Story So Far isn't in a trade, but you can read it free on Image Comics' site.
+#
+s Radiant Black
+d Apr 2025 - Aug 2025
+t All-New All-Different
+l Radiant Black (2021) #33-36
+#
+s Rogue Sun
+d May 2025 - Aug 2025
+t Noxious
+l Rogue Sun (2022) #27-29
+#
+s Radiant Black
+d Sep 2025 - Jul 2026
+t New Number One
+l Radiant Black (2021) #37-43
+#
+s Rogue Sun
+d Oct 2025 - Sep 2026
+t Mr. Poe
+l Rogue Sun (2022) #30-35

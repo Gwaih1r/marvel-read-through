@@ -565,5 +565,28 @@ Object.assign(ART, {
     <g stroke="#ffd180" stroke-linecap="round">${[[60, 40, 1.8], [190, 25, 1.4], [250, 70, 1.1], [120, 80, 1]].map(([x, y, w]) => `<path d="M${x} ${y}l-28 50" stroke-width="${w * 2}" opacity=".85"/><circle cx="${x - 30}" cy="${y + 54}" r="${w * 2.4}" fill="#fff3e0"/>`).join('')}</g>
     <path d="M0 330q75-22 150-6t150-8V400H0z" fill="url(#m29h)" opacity=".5"/>
     ${embers(129, 40, '#ffab40', 220, 400)}
-    ${skyline(129, 400, '#0a0200', { min: 25, max: 110, lit: '#ff9100', litOp: .5 })}`
+    ${skyline(129, 400, '#0a0200', { min: 25, max: 110, lit: '#ff9100', litOp: .5 })}`,
+
+  // Energon Universe: glowing crystals pushing up through a dead moon, a ringed planet behind them
+  901: () => `<defs>${grad('e1', '#0b0418', '#3a1250')}${glow('e1g', '#ff4fc3', 1)}${grad('e1c', '#ffd6f3', '#d01f9c')}${grad('e1d', '#ff8adb', '#6a1476')}${grad('e1p', '#6a4a9c', '#1c0f36', 1, 1)}</defs><rect width="300" height="400" fill="url(#e1)"/>${stars(110, 901, 260, .8)}
+    <g transform="rotate(-16 218 92)"><path d="M146 92a72 14 0 0 1 144 0" fill="none" stroke="#c9a7ff" stroke-width="3" opacity=".45"/><circle cx="218" cy="92" r="42" fill="url(#e1p)"/><path d="M146 92a72 14 0 0 0 144 0" fill="none" stroke="#e6d4ff" stroke-width="3" opacity=".85"/></g>
+    <path d="M0 262l40-26 34 18 46-40 38 32 44-22 40 26 58-24v174H0z" fill="#1d0a30"/>
+    <circle cx="150" cy="300" r="150" fill="url(#e1g)" opacity=".55"/>
+    <g><path d="M136 340V196l18-34 18 34v144z" fill="url(#e1c)"/><path d="M154 162l18 34v144h-18z" fill="#a3157c" opacity=".45"/>
+    <path d="M96 344l-14-92 10-28 18 24 10 96z" fill="url(#e1d)"/><path d="M92 224l18 24 10 96h-14z" fill="#4d0f5c" opacity=".5"/>
+    <path d="M186 344l16-108 16-24 10 30-16 102z" fill="url(#e1d)"/><path d="M218 212l10 30-16 102h-10z" fill="#4d0f5c" opacity=".5"/>
+    <path d="M56 348l-10-46 8-16 12 14 8 48zM240 348l12-54 12-12 6 18-14 48z" fill="#b0288f"/></g>
+    <path d="M0 338q70-20 150-6t150-10v78H0z" fill="#0d0418"/>${embers(901, 34, '#ffb3e8', 180, 350)}`,
+
+  // Massive-Verse: a tiny black hole hanging over a quiet suburb at night
+  911: () => `<defs>${grad('v1', '#04060f', '#122348')}${glow('v1g', '#3ec7ff', 1)}</defs><rect width="300" height="400" fill="url(#v1)"/>${stars(120, 911, 270, .85)}
+    <circle cx="150" cy="138" r="130" fill="url(#v1g)" opacity=".45"/>
+    <g transform="rotate(-14 150 138)" fill="none"><ellipse cx="150" cy="138" rx="116" ry="20" stroke="#3ec7ff" stroke-width="7" opacity=".35"/><ellipse cx="150" cy="138" rx="98" ry="15" stroke="#c9f1ff" stroke-width="4" opacity=".8"/></g>
+    <circle cx="150" cy="138" r="50" fill="none" stroke="#e8faff" stroke-width="5"/><circle cx="150" cy="138" r="47" fill="#000"/>
+    <g transform="rotate(-14 150 138)" fill="none"><path d="M52 138a98 15 0 0 0 196 0" stroke="#f2fcff" stroke-width="5"/><path d="M34 138a116 20 0 0 0 232 0" stroke="#3ec7ff" stroke-width="4" opacity=".6"/></g>
+    <path d="M132 190h36l46 150H86z" fill="#3ec7ff" opacity=".1"/>
+    ${skyline(911, 316, '#0a1430', { min: 10, max: 46, lit: '#ffe2a0', litOp: .4 })}
+    <g fill="#050a18"><path d="M-6 400V318l34-28 34 28v82zM74 400v-72l40-32 40 32v72zM168 400v-66l32-26 32 26v66zM238 400v-80l36-30 36 30v80z"/><path d="M132 300h9v22h-9zM44 292h8v20h-8z"/></g>
+    <g fill="#ffd98a" opacity=".9"><path d="M18 336h16v16H18zM98 344h13v16H98zM118 344h13v16h-13zM194 346h13v14h-13zM262 338h18v16h-18z"/></g>
+    <path d="M0 384h300v16H0z" fill="#02040b"/>`
 });
