@@ -149,6 +149,36 @@
    ],
    "attempts": 1,
    "last": "2026-12-07"
+  },
+  "58": {
+   "name": "Secret Wars: Agents of Atlas (2015) #1",
+   "reason": "Only the solicit is available (Jimmy Woo's rebels against Baron Zemo's domain); no synopsis or review confirming what happens.",
+   "tried": [
+    "Marvel Database issue page via api.php (solicit only)",
+    "Marvel Database search for Agents of Atlas Battleworld pages"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "73": {
+   "name": "Guardians of Knowhere (2015) #1-4",
+   "reason": "Marvel Database issue pages carry only solicits (Knowhere colony, a mysterious woman takes out Gamora); plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages #1 and #4 via api.php",
+    "Marvel Database search for Knowhere Battleworld pages"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "84": {
+   "name": "Silver Surfer (2014) #15",
+   "reason": "Marvel Database lists deaths (Shaper of Worlds, a Norrin Radd) but has no synopsis; a Reddit summary hints the Surfer and Dawn ride out the universe's rebirth, but the plot is unconfirmed.",
+   "tried": [
+    "Marvel Database issue page via api.php",
+    "DuckDuckGo: Silver Surfer #15 2015 review Slott Allred spoilers (snippets only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
   }
  },
  "116": {
@@ -360,6 +390,16 @@
    ],
    "attempts": 1,
    "last": "2026-12-11"
+  },
+  "69": {
+   "name": "Secret Empire crossover",
+   "reason": "Bundle card (Deadpool #35-36, Avengers #11, Secret Empire: Omega #1, Ultimates 2 #8-9 and #100); Marvel Database has no synopses for any of these issues, so the card's main content is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Deadpool Vol 6 35-36, Avengers Vol 7 11, Secret Empire: Omega Vol 1 1, Ultimates 2 Vol 2 8-9 and 100)",
+    "DuckDuckGo: marvelheroeslibrary Secret Empire: Omega (no MHL page found)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
   }
  },
  "119": {
