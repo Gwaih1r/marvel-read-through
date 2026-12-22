@@ -11,17 +11,6 @@
    ],
    "attempts": 2,
    "last": "2026-12-15"
-  },
-  "83": {
-   "name": "Starstruck",
-   "reason": "Cyclops (2014) #1-4 covered on uncannyxmen.net (dying Corsair and Scott stranded, bounty hunters lured in) but #5 is 404 there and on Marvel Database; ending unconfirmed.",
-   "tried": [
-    "uncannyxmen.net cyclops-2nd-series-1/3/5",
-    "Marvel Database issue pages via api.php (Cyclops Vol 2 4-8)",
-    "uncannyxmen.net cyclops-2nd-series-2, 4, 5 (Dec. 14: #2 and #4 found, #5 still 404)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-14"
   }
  },
  "114": {
@@ -57,14 +46,15 @@
   },
   "23": {
    "name": "Big City",
-   "reason": "Marvel Database has only the solicit for Avengers (2012) #34.2 (Starbrand losing his humanity, Nightmask, Kolobus); a SpiderFan snippet says Kolobus possesses Cassie and attacks the Avengers, but the page would not load, so the plot and ending are unconfirmed.",
+   "reason": "Marvel Database has only the solicit for Avengers (2012) #34.2 (Starbrand losing his humanity, Nightmask, Kolobus); a SpiderFan snippet says Kolobus possesses Cassie and attacks the Avengers, but the page would not load, so the plot and ending are unconfirmed. Marvel Heroes Library's #34.2 page describes a different story, so the issue contents remain unverified.",
    "tried": [
     "Marvel Database Avengers Vol 5 34.2 and Kevin Connor history via api.php",
     "Google searches for Avengers #34.2 reviews",
-    "spiderfan.org avengers_v5/034.2 (failed to load)"
+    "spiderfan.org avengers_v5/034.2 (failed to load)",
+    "marvelheroeslibrary.com code A5-34.2 (Dec. 22: page covers Cap, Iron Lad, Kang and Immortus trapping the Time Gem, which does not match the Starbrand solicit, so it may be mislabeled)"
    ],
-   "attempts": 3,
-   "last": "2026-12-06"
+   "attempts": 4,
+   "last": "2026-12-22"
   },
   "180": {
    "name": "Man Versus Machine",
@@ -633,6 +623,62 @@
    ],
    "attempts": 1,
    "last": "2026-12-21"
+  }
+ },
+ "125": {
+  "0": {
+   "name": "Punisher (2022) #4-7",
+   "reason": "Marvel Database issue pages have no synopses for Punisher (2022) #4-7; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Punisher Vol 13 4 and 7)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "1": {
+   "name": "Red Goblin (2023) #1-4",
+   "reason": "Only #1 is summarized (Normie Osborn is the new Red Goblin; the Goblin King is an undead Phil Urich); #2-4 have no synopses, so the ending is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Red Goblin Vol 1 1 and 4)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "3": {
+   "name": "Thanos: Death Notes (2022) #1; Thor (2020) #29-35",
+   "reason": "No synopses on Marvel Database for Thanos: Death Notes #1 or Thor (2020) #29-35; the Thor arc's plot is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Thanos: Death Notes Vol 1 1, Thor Vol 6 29 and 35)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "5": {
+   "name": "X-Men Annual (2022) #1; X-Men (2021) #15-18",
+   "reason": "Marvel Database has only solicits for X-Men (2021) #15-18 (Children of the Vault return) and no synopsis for the annual; plot unconfirmed. Try House to Astonish annotations next.",
+   "tried": [
+    "Marvel Database issue pages via api.php (X-Men Vol 6 15 and 18, X-Men Annual Vol 3 1 resolved to the 2007 annual, so the 2022 annual's page name still needs finding)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "15": {
+   "name": "Marauders (2022) #7-12",
+   "reason": "Marvel Database issue pages have no synopses; plot unconfirmed. Try House to Astonish annotations next.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Marauders Vol 2 7 and 12)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
+  },
+  "16": {
+   "name": "Daredevil (2022) #4-6",
+   "reason": "Marvel Database issue pages have no synopses (and Daredevil Vol 8 resolves to a 2024 listing, so the 2022 volume number needs checking); plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (Daredevil Vol 8 4 and 6)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-22"
   }
  }
 }
