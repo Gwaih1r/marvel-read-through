@@ -578,6 +578,206 @@
    ],
    "attempts": 1,
    "last": "2026-12-22"
+  },
+  "41": {
+   "name": "Hellcat (2023) #1-5",
+   "reason": "Only the setup is confirmed (Patsy is framed for the murder of her boyfriend Spalding Grantham and investigates to clear her name); the killer and ending are unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses)",
+    "Marvel Database Patricia Walker (Earth-616) history (no coverage)",
+    "TV Tropes ComicBook/Hellcat2023 (setup only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "43": {
+   "name": "Doctor Strange (2023) #1-4",
+   "reason": "TV Tropes covers the run's first arc (Aggamon's murder, General Strange as the hidden killer) but not which issues hold which beats; #1-4 versus #5-10 split unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses)",
+    "Marvel Database Stephen Strange and Clea histories (no 2023 coverage)",
+    "AIPT reviews of #4, #8, #10 and Vol. 1 TPB (vague)",
+    "TV Tropes ComicBook/DoctorStrange2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "58": {
+   "name": "Doctor Strange (2023) #5-10",
+   "reason": "General Strange's return and the two-part Nebraska finale in #9-10 are known from AIPT reviews and TV Tropes, but the arc's plot beats and outcome are not confirmed issue by issue.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses)",
+    "AIPT reviews of #8 and #10",
+    "TV Tropes ComicBook/DoctorStrange2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "44": {
+   "name": "Fantastic Four (2022) #8-11",
+   "reason": "No synopses for Fantastic Four Vol 7 #8-11; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Fantastic Four Vol 7 8-11"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "98": {
+   "name": "Fantastic Four (2022) #12-13",
+   "reason": "Only the premise is confirmed (the FF land in a world of dinosaur counterparts while the dino-FF arrives on Earth-616); outcome unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Fantastic Four Vol 7 12-13",
+    "TV Tropes ComicBook/FantasticFour2022 (premise only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "48": {
+   "name": "Silk (2023) #1-5",
+   "reason": "Only the setup is confirmed (Cindy is trapped unconscious in a noir dream world built with her former therapist's files); villain's endgame and resolution unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Silk Vol 5 1-5",
+    "Marvel Database Cindy Moon (Earth-616) (no coverage)",
+    "TV Tropes ComicBook/Silk2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "50": {
+   "name": "Thor Annual (2023) #1",
+   "reason": "Thor Annual Vol 5 1 has no synopsis; contents unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Thor Annual Vol 5 1"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "60": {
+   "name": "Loki (2023) #1-4",
+   "reason": "No synopses on Marvel Database and no TV Tropes page; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Loki Vol 4 1-4",
+    "TV Tropes ComicBook/Loki2023 (404)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "61": {
+   "name": "Avengers (2023) #1-6",
+   "reason": "Only #2 has a synopsis (Carol saves a wounded Kang; the Impossible City arrives); TV Tropes covers the whole 36-issue run without issue breaks, so the #1-6 arc's outcome is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Avengers Vol 9 1-6 (only #2 summarized)",
+    "TV Tropes ComicBook/TheAvengers2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "139": {
+   "name": "Avengers (2023) #7-10",
+   "reason": "TV Tropes gives pieces (a bad-future vision of the Children of Anti-All in #7, Nightmare's attack as a warning, Myrddin sparing but handicapping Kang in #10) but not a coherent arc summary.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Avengers Vol 9 10",
+    "TV Tropes ComicBook/TheAvengers2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "62": {
+   "name": "Captain Marvel: Dark Tempest (2023) #1-5",
+   "reason": "No synopses for Dark Tempest #1-5 or Assault on Eden #1; no TV Tropes page; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Captain Marvel: Dark Tempest Vol 1 1 and 5, Captain Marvel: Assault on Eden Vol 1 1",
+    "TV Tropes ComicBook/CaptainMarvelDarkTempest (404)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "146": {
+   "name": "Captain Marvel (2023) #1-10",
+   "reason": "TV Tropes confirms Omen kills Genis-Vell in #1, his Nega-Bands pass to Yuna Yang and Omen is Yuna's classmate Leonore, but the ending is unconfirmed and the Genis-Vell death needs a second source.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Captain Marvel Vol 12 1",
+    "Marvel Database Yuna Yang (Earth-616) (no history)",
+    "TV Tropes ComicBook/CaptainMarvel2023"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "64": {
+   "name": "Guardians of the Galaxy (2023) #1-6",
+   "reason": "No synopses for Guardians of the Galaxy Vol 8 #1-6; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Guardians of the Galaxy Vol 8 1"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "137": {
+   "name": "Guardians of the Galaxy (2023) #7-10",
+   "reason": "No synopses for Guardians of the Galaxy Vol 8 #7-10 or the 2023 Annual; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Guardians of the Galaxy Vol 8 10"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "88": {
+   "name": "Red Goblin (2023) #6-10",
+   "reason": "TV Tropes says Normie kills the undead Goblin King Phil Urich and Miles helps him in #7, with the series ending at #12, but which events fall in #6-10 is unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Red Goblin Vol 1 6 and 10",
+    "Marvel Database Phillip Urich (Earth-616) history (stops before series)",
+    "TV Tropes ComicBook/RedGoblin"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "99": {
+   "name": "Marvel's Voices: Pride (2023) #1",
+   "reason": "Anthology; Marvel Database page title for the 2023 issue not found (Vol 2 1 is the 2022 issue) and contents unconfirmed.",
+   "tried": [
+    "Marvel Database api.php (Marvel's Voices: Pride Vol 2 1 is 2022)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "136": {
+   "name": "Incredible Hulk (2023) #1-5",
+   "reason": "Marvel Database volume for the 2023 series not identified (Incredible Hulk Vol 4 is 2011); plot unconfirmed.",
+   "tried": [
+    "Marvel Database api.php (Incredible Hulk Vol 4 and 5 checks)",
+    "TV Tropes ComicBook/IncredibleHulk2023 (404)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "143": {
+   "name": "Avengers Inc. (2023) #1-5",
+   "reason": "No synopses for Avengers Inc. Vol 1; a TV Tropes page exists (ComicBook/AvengersInc) but was not yet read.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Avengers Inc. Vol 1 1 and 5"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "144": {
+   "name": "Immortal Thor (2023) #1-5",
+   "reason": "No synopses for Immortal Thor Vol 1; a TV Tropes page exists (ComicBook/ImmortalThor) but covers a long run and was not yet read.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Immortal Thor Vol 1 1 and 5"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
+  },
+  "145": {
+   "name": "Thanos (2023) #1-4",
+   "reason": "No synopses for Thanos Vol 4; no TV Tropes page; plot unconfirmed.",
+   "tried": [
+    "Marvel Database issue pages via api.php (no synopses): Thanos Vol 4 1 and 4",
+    "TV Tropes ComicBook/Thanos2023 (404)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-24"
   }
  }
 }
