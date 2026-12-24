@@ -1,16 +1,5 @@
 {
  "114": {
-  "0": {
-   "name": "The Finally Woven Thread",
-   "reason": "Earlier attempts read the wrong volume: Black Widow (2014) is Marvel Database Black Widow Vol 5, not Vol 6 (Weeping Lion is the 2016 series). Vol 5 #1 has a synopsis, but #2-6 have none and Natasha Romanova's page does not cover #1-6, so the arc's plot and ending are unconfirmed.",
-   "tried": [
-    "Marvel Database Black Widow Vol 6 1, 6 via api.php",
-    "Marvel Database Black Widow Vol 5 1-6 via api.php (synopsis for #1 only)",
-    "Marvel Database Natalia Romanova (Earth-616) page (no Vol 5 #1-6 refs)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-23"
-  },
   "23": {
    "name": "Big City",
    "reason": "Marvel Database has only the solicit for Avengers (2012) #34.2 (Starbrand losing his humanity, Nightmask, Kolobus); a SpiderFan snippet says Kolobus possesses Cassie and attacks the Avengers, but the page would not load, so the plot and ending are unconfirmed. Marvel Heroes Library's #34.2 page describes a different story, so the issue contents remain unverified.",
@@ -38,12 +27,13 @@
  "115": {
   "110": {
    "name": "Millionaire with a Mouth",
-   "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed.",
+   "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed. TV Tropes confirms only the status quo (rich, beloved Deadpool funds the Avengers and rents out his name).",
    "tried": [
-    "Marvel Database Deadpool Vol 6 1-5 via api.php"
+    "Marvel Database Deadpool Vol 6 1-5 via api.php",
+    "TV Tropes ComicBook/Deadpool2015 (series overview only; no #1-5 plot)"
    ],
-   "attempts": 1,
-   "last": "2026-12-07"
+   "attempts": 2,
+   "last": "2026-12-24"
   },
   "113": {
    "name": "Burnout",
