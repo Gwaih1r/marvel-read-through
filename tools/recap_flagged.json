@@ -7,10 +7,11 @@
     "Marvel Database Avengers Vol 5 34.2 and Kevin Connor history via api.php",
     "Google searches for Avengers #34.2 reviews",
     "spiderfan.org avengers_v5/034.2 (failed to load)",
-    "marvelheroeslibrary.com code A5-34.2 (Dec. 22: page covers Cap, Iron Lad, Kang and Immortus trapping the Time Gem, which does not match the Starbrand solicit, so it may be mislabeled)"
+    "marvelheroeslibrary.com code A5-34.2 (Dec. 22: page covers Cap, Iron Lad, Kang and Immortus trapping the Time Gem, which does not match the Starbrand solicit, so it may be mislabeled)",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 4,
-   "last": "2026-12-22"
+   "attempts": 5,
+   "last": "2026-12-25"
   },
   "180": {
    "name": "Man Versus Machine",
@@ -18,10 +19,11 @@
    "tried": [
     "Marvel Database Deathlok Vol 5 7, 10 and Henry Hayes history via api.php",
     "DuckDuckGo search for Deathlok #10 reviews",
-    "comiccrusaders.com review-deathlok-10"
+    "comiccrusaders.com review-deathlok-10",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 2,
-   "last": "2026-12-06"
+   "attempts": 3,
+   "last": "2026-12-25"
   }
  },
  "115": {
@@ -30,10 +32,11 @@
    "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed. TV Tropes confirms only the status quo (rich, beloved Deadpool funds the Avengers and rents out his name).",
    "tried": [
     "Marvel Database Deadpool Vol 6 1-5 via api.php",
-    "TV Tropes ComicBook/Deadpool2015 (series overview only; no #1-5 plot)"
+    "TV Tropes ComicBook/Deadpool2015 (series overview only; no #1-5 plot)",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 2,
-   "last": "2026-12-24"
+   "attempts": 3,
+   "last": "2026-12-25"
   },
   "113": {
    "name": "Burnout",
@@ -42,39 +45,44 @@
     "Marvel Database Nova Vol 6 and Vol 7 1-6 via api.php",
     "Google: Nova 2015 #6 review",
     "Comic Book Herald Marvel THEN Nova (covers 2013 series only)",
-    "Wikipedia Nova (Sam Alexander)"
+    "Wikipedia Nova (Sam Alexander)",
+    "Major Spoilers Substack archive API search (no review of these issues)",
+    "Major Spoilers: only Nova (2016) #1 review exists, a different series"
    ],
-   "attempts": 1,
-   "last": "2026-12-07"
+   "attempts": 2,
+   "last": "2026-12-25"
   },
   "125": {
    "name": "Global Outreach",
    "reason": "All-New Inhumans #1-2 have synopses (Crystal staged Frenzy attack in Sydney, Sin-Cong mission with Daisy Johnson) but #3-4 and the Sin-Cong ending are unconfirmed.",
    "tried": [
-    "Marvel Database All-New Inhumans Vol 1 1-4 via api.php"
+    "Marvel Database All-New Inhumans Vol 1 1-4 via api.php",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 1,
-   "last": "2026-12-07"
+   "attempts": 2,
+   "last": "2026-12-25"
   },
   "58": {
    "name": "Secret Wars: Agents of Atlas (2015) #1",
    "reason": "Only the solicit is available (Jimmy Woo's rebels against Baron Zemo's domain); no synopsis or review confirming what happens.",
    "tried": [
     "Marvel Database issue page via api.php (solicit only)",
-    "Marvel Database search for Agents of Atlas Battleworld pages"
+    "Marvel Database search for Agents of Atlas Battleworld pages",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 1,
-   "last": "2026-12-22"
+   "attempts": 2,
+   "last": "2026-12-25"
   },
   "73": {
    "name": "Guardians of Knowhere (2015) #1-4",
    "reason": "Marvel Database issue pages carry only solicits (Knowhere colony, a mysterious woman takes out Gamora); plot and ending unconfirmed.",
    "tried": [
     "Marvel Database issue pages #1 and #4 via api.php",
-    "Marvel Database search for Knowhere Battleworld pages"
+    "Marvel Database search for Knowhere Battleworld pages",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 1,
-   "last": "2026-12-22"
+   "attempts": 2,
+   "last": "2026-12-25"
   }
  },
  "116": {
@@ -99,24 +107,15 @@
    "attempts": 1,
    "last": "2026-12-08"
   },
-  "59": {
-   "name": "Through the Lens",
-   "reason": "Squadron Supreme #6 and #8 summarized on Marvel Database, but #7 has no synopsis, so it is unclear how Doctor Spectrum's confrontation with Black Bolt plays out.",
-   "tried": [
-    "Marvel Database issue pages",
-    "Wikipedia Squadron Supreme article"
-   ],
-   "attempts": 1,
-   "last": "2026-12-08"
-  },
   "167": {
    "name": "After Burn",
    "reason": "Nova #11 verified (Marvel Database), but #10 has no synopsis, so the main conflict of the two-parter is unconfirmed.",
    "tried": [
-    "Marvel Database issue pages"
+    "Marvel Database issue pages",
+    "Major Spoilers Substack archive API search (no review of these issues)"
    ],
-   "attempts": 1,
-   "last": "2026-12-08"
+   "attempts": 2,
+   "last": "2026-12-25"
   },
   "28": {
    "name": "Sibling Rivalry",
