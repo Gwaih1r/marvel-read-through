@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.5.1';
+const APP_VERSION = '4.6.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -443,14 +443,35 @@ function toast(msg, canUndo) {
 // ignorePop: closeSheet() has asked the browser to go back and it hasn't happened yet. A sheet opened in that gap waits for it
 // (pushLater) before adding its own history entry; otherwise closing that sheet would leave the page too.
 let sheetOpen = false, ignorePop = false, pushLater = false;
-function openSheet(html, kind) {
-  sheetHost.innerHTML = kind === 'full' ? `<div class="scrim full" data-act="scrim"><div class="celebw" role="dialog" aria-modal="true">${html}</div></div>` : `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;
-  if (!sheetOpen) { sheetOpen = true; if (ignorePop) pushLater = true; else history.pushState({ sheet: 1 }, ''); }
+/* Keyboard focus. Redrawing a screen throws away the button that had focus, so remember which one it was and hand focus to its
+   replacement: same id, same data, or the same place among buttons that do the same thing. */
+const focusHosts = () => [app, navHost, stickyHost, $('nextHost'), sheetHost, toastHost];
+function keepFocus() {
+  const el = document.activeElement; if (!el || el === document.body) return () => { };
+  const host = focusHosts().find(h => h && h.contains(el)), id = el.id, act = el.dataset.act, sig = JSON.stringify(el.dataset);
+  const same = () => act && host ? [...host.querySelectorAll(`[data-act="${act}"]`)] : [], at = same().indexOf(el);
+  return moved => { // moved: a different screen is showing, so start at its top
+    if (document.activeElement !== document.body || id === 'q') return;
+    const L = same(), to = el.isConnected ? el : moved && host === app ? app : (id && $(id)) || L.find(x => JSON.stringify(x.dataset) === sig) || L[at];
+    if (to) to.focus({ preventScroll: true });
+  };
 }
-function closeSheet() { if (!sheetOpen) return; sheetOpen = false; sheetHost.innerHTML = ''; if (pushLater) { pushLater = false; return; } ignorePop = true; history.back(); }
+app.tabIndex = -1;
+let sheetReturn = null;
+const pageInert = on => { for (const h of [app, navHost, stickyHost, $('nextHost')]) if (h) h.inert = on; }; // Tab stays inside an open sheet
+function dropSheet() { sheetOpen = false; sheetHost.innerHTML = ''; pageInert(false); const f = sheetReturn; sheetReturn = null; if (f) f(); }
+function openSheet(html, kind) {
+  const back = keepFocus(); if (!sheetOpen) sheetReturn = back;
+  sheetHost.innerHTML = kind === 'full' ? `<div class="scrim full" data-act="scrim"><div class="celebw" role="dialog" aria-modal="true" tabindex="-1">${html}</div></div>` : `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true" tabindex="-1"><div class="grab"></div>${html}</div></div>`;
+  if (!sheetOpen) { sheetOpen = true; if (ignorePop) pushLater = true; else history.pushState({ sheet: 1 }, ''); pageInert(true); }
+  else back(); // the same sheet redrawn: stay on the control you were using
+  const d = sheetHost.querySelector('[role=dialog]'), h = d.querySelector('h2,h3'); if (h) d.setAttribute('aria-label', h.textContent);
+  if (!d.contains(document.activeElement)) d.focus({ preventScroll: true });
+}
+function closeSheet() { if (!sheetOpen) return; dropSheet(); if (pushLater) { pushLater = false; return; } ignorePop = true; history.back(); }
 window.addEventListener('popstate', () => {
   if (ignorePop) { ignorePop = false; if (pushLater && sheetOpen) history.pushState({ sheet: 1 }, ''); pushLater = false; return; }
-  if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; }
+  if (sheetOpen) dropSheet();
 });
 
 function issueSheet(sid, n) {
@@ -525,7 +546,7 @@ function pathInfo(g) { // a reading path when an arc hops between two or more se
 function coverSheet(sid) {
   const c = chById[sid], cv = covers[sid], has = cv && cv.img;
   openSheet(`<h3>${esc(c.name)} cover</h3><p>${has ? 'Your photo is the cover for this chapter everywhere in the app.' : 'Pick a photo from your phone. It gets resized and synced, so it shows on every device.'}</p>
-    <label class="opt">${I.photo}${has ? 'Choose a different photo' : 'Choose a photo'}<input type="file" accept="image/*" data-cover="${sid}" hidden></label>
+    <label class="opt">${I.photo}${has ? 'Choose a different photo' : 'Choose a photo'}<input type="file" accept="image/*" data-cover="${sid}" class="vh"></label>
     ${has ? `<div class="seg" role="radiogroup" aria-label="Focus" style="margin:6px 0 8px;grid-template-columns:repeat(3,minmax(0,1fr))">${[['top', 'Top'], ['center', 'Middle'], ['bottom', 'Bottom']].map(([k, l]) => `<button role="radio" aria-checked="${(cv.pos || 'center') === k}" class="${(cv.pos || 'center') === k ? 'on' : ''}" data-act="coverpos" data-s="${sid}" data-p="${k}">${l}</button>`).join('')}</div><p class="phint" style="margin-top:0">Which part of the photo to keep when it gets cropped.</p>
     <button class="opt dan" data-act="coverdel" data-s="${sid}">${I.undo}Go back to the original cover</button>` : ''}
     <button class="opt" data-act="closesheet">Done</button>`);
@@ -760,9 +781,9 @@ function arcHtml(sid, g, nx) {
       if (filter === 'unread' && on) return '';
       const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(', ');
       const k = sid + ':' + x[1];
-      return `<button ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}" aria-pressed="${on}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><span class="tt"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${noApp(x) ? '<small class="noapp">No Marvel app link</small>' : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) && chapters.includes(tw) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</span>
-        <span class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</span></button>`;
+      return `<div ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}">
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><button class="tt" id="t${x[1]}" aria-pressed="${on}"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${noApp(x) ? '<small class="noapp">No Marvel app link</small>' : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) && chapters.includes(tw) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</button>
+        <button class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more" aria-label="Read date and more for ${esc(x[2])}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</button></div>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
     return `<section id="g${g.gi}" class="arc${justDone === key ? ' justdone' : ''}${pth ? ' path' : ''}${acc ? ' acc' : ''}"${acc ? ` style="--acc:${acc}"` : ''}>${hd}${items}</section>`;
@@ -774,14 +795,13 @@ function patchChapter(sid, test) {
   if (r >= c.total) return false;
   const hit = groups(sid).filter(g => test(g, nx));
   if (hit.some(g => !$('g' + g.gi))) return false;
-  const foc = document.activeElement && document.activeElement.id;
+  const refocus = keepFocus();
   for (const g of hit) $('g' + g.gi).outerHTML = arcHtml(sid, g, nx);
   const pr = app.querySelector('.cstat .prog'), mt = app.querySelector('.cstat .meter i'), an = app.querySelector('.cstat .arcn'), p = r / c.total * 100;
   if (pr) pr.innerHTML = `${fmt(r)}<span> / ${fmt(c.total)}</span>`;
   if (mt) mt.style.width = p + '%';
   if (an) an.innerHTML = arcCount(sid);
-  if (foc && $(foc)) $(foc).focus({ preventScroll: true });
-  popKey = ''; sticky(); nextBar(); return true;
+  popKey = ''; sticky(); nextBar(); refocus(); return true;
 }
 /* The bar floating above the nav on a chapter page: what's next, and a button to check it off from anywhere. */
 function nextBar() {
@@ -1176,7 +1196,7 @@ function settingsView() {
   ${allCh.some(isPre) ? `<section class="panel"><h3>Eras</h3><button class="row tog" data-act="prehide" role="switch" aria-checked="${!preHidden()}"><span><b>Pre-Modern era</b><small>${preHidden() ? 'Hidden. Your check marks and notes are saved and come back when you turn it on.' : 'Hiding it keeps every check mark and note, so you can bring it back anytime.'}</small></span><i class="sw${preHidden() ? '' : ' on'}"></i></button></section>` : ''}
   <section class="panel"><h3>Sync</h3>${kv('Status', esc(sync))}${user ? kv('Notes and cover photos', privOK ? 'Private to your account' : 'Not private yet') : ''}${lastServer ? kv('Last synced', esc(lastServer.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))) : ''}</section>
   <section class="panel"><h3>Backup</h3><p class="k" style="margin:0 0 12px">Save every check mark, date and note to a file, or restore from one.</p>
-    <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" hidden></label></div></section>
+    <div class="row"><button class="btn line" data-act="export">Download backup</button><label class="btn line" style="cursor:pointer">Restore backup<input id="imp" type="file" accept="application/json,.json" class="vh"></label></div></section>
   <section class="panel"><h3>About</h3>${kv('App version', APP_VERSION)}${kv(multiUni() ? 'Marvel order' : 'Reading order', '<a href="https://www.continuityguide.net/" target="_blank" rel="noopener">Continuity Guide</a>')}${hasDC() ? kv('DC order', '<a href="https://www.continuityguide.net/dccomics" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('abs').length ? kv('Absolute order', '<a href="https://www.reddit.com/r/AbsoluteUniverse/comments/1wr3maj/absolute_universe_reading_guide/" target="_blank" rel="noopener">r/AbsoluteUniverse</a>') : ''}${hasSW() ? kv('Star Wars order', '<a href="https://comicbookreadingorders.com/other/star-wars-marvel-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('swl').length ? kv('Legends order', '<a href="https://comicbookreadingorders.com/other/star-wars-dark-horse-reading-order/" target="_blank" rel="noopener">Comic Book Reading Orders</a>') : ''}${eraCh('en').length ? kv('Energon order', '<a href="https://www.continuityguide.net/energon-universe" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('mv').length ? kv('Massive-Verse order', '<a href="https://www.continuityguide.net/massive-verse" target="_blank" rel="noopener">Continuity Guide</a>') : ''}${eraCh('ult').length ? kv('Ultimate order', '<a href="https://www.comicbookherald.com/the-complete-marvel-reading-order-guide/ultimate-marvel-universe-reading-order/new-marvel-ultimate-universe-2/" target="_blank" rel="noopener">Comic Book Herald</a>') : ''}${ERAS.map(([k, l]) => eraCh(k).length ? kv((uniOfEra(k) === 'dc' ? 'DC ' : '') + ERA_TITLE[k], `${plural(eraCh(k).length, 'chapter')} · ${fmt(eraCh(k).reduce((a, c) => a + c.total, 0))} issues`) : '').join('')}${kv(multiUni() ? 'Everything shown' : preHidden() ? 'Showing' : 'Whole guide', fmt(chapters.reduce((a, c) => a + c.total, 0) - visTwins()) + ' issues')}${visTwins() ? kv('In both eras', fmt(twinPairs) + ' issues, counted once') : ''}
     <div class="row" style="margin-top:12px"><button class="btn line" data-act="checkupdate">Check for updates</button></div>
     <p class="k" style="margin:12px 0 0">Fan-made reading tracker. Not affiliated with Marvel${hasDC() ? ', DC' : ''}${chapters.some(isInd) ? ', Image Comics, Skybound, Hasbro' : ''}${hasSW() ? ', Lucasfilm, Dark Horse, the Continuity Guide, Comic Book Reading Orders or Comic Book Herald' : ' or the Continuity Guide'}.</p></section>`;
@@ -1445,7 +1465,7 @@ function route() {
   else if (!mm) view = ['home', 'chapters', 'stats', 'search', 'settings'].includes(h) ? h : 'home';
   if (typeof view === 'number') { if (!cat[view]) loadCat(view).then(() => render(true)); }
   if (view === 'stats' || view === 'search') loadAll().then(() => { if (view === 'stats' || view === 'search') { if (view === 'search') { const f = $('fbar'), r = $('results'); if (f) f.innerHTML = filterBar(); if (r) r.innerHTML = results(); } else render(); } });
-  if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; }
+  if (sheetOpen) dropSheet();
   // Moving between screens cross-fades where the browser supports it.
   if (document.startViewTransition && synced && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { document.startViewTransition(() => render(true)); return; } catch (e) { } }
   render(true);
@@ -1464,15 +1484,15 @@ function ambient() {
 function render(fresh) {
   if (!loaded) return;
   applyEraVis();
+  const refocus = keepFocus();
   navHost.innerHTML = navBar();
   if (!synced) { app.innerHTML = skHome(); return; }
-  const y = window.scrollY, foc = document.activeElement && document.activeElement.id;
+  const y = window.scrollY;
   const em = $('em')?.value, pw = $('pw')?.value, rx = $('rail')?.scrollLeft, lx = $('lbs')?.scrollLeft;
   app.innerHTML = view === 'home' ? home() : view === 'chapters' ? chaptersView() : view === 'stats' ? statsView() : view === 'search' ? searchView() : view === 'settings' ? settingsView() : chapterView(view, focus);
   if (em !== undefined && $('em')) { $('em').value = em; $('pw').value = pw || ''; }
   if (rx !== undefined && $('rail')) $('rail').scrollLeft = rx;
   if ($('lbs')) { if (lx !== undefined && !fresh) { $('lbs').scrollLeft = lx; lbFan(); } else lbCenter(); }
-  if (foc && $(foc) && foc !== 'q') $(foc).focus();
   ambient(); popKey = ''; const hadFlash = flashN;
   if (typeof view === 'number' && cat[view]) flashN = null;
   if (fresh) {
@@ -1481,7 +1501,7 @@ function render(fresh) {
     if (view === 'home' && $('rail')) { const rl = $('rail'), c = rl.querySelector('.cur'); if (c) rl.scrollLeft += c.getBoundingClientRect().left - rl.getBoundingClientRect().left - 16; }
     if (view === 'search' && $('q') && !q) $('q').focus();
   } else window.scrollTo(0, y);
-  sticky(); nextBar();
+  sticky(); nextBar(); refocus(fresh);
 }
 function navBar() {
   const on = k => (view === k || (k === 'chapters' && typeof view === 'number')) ? ' on' : '';
@@ -1571,6 +1591,10 @@ document.addEventListener('click', e => {
     case 'checkupdate': checkUpdate(); break;
     case 'ambtog': try { localStorage.setItem('rt-amb', ambOn() ? 'off' : 'on'); } catch (e) { } ambKey = '-'; render(); break;
   }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && sheetOpen) { e.preventDefault(); closeSheet(); }
+  else if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && e.target.matches('section[role=button]')) { e.preventDefault(); e.target.click(); } // the timeline card isn't a real button, so it needs this
 });
 document.addEventListener('submit', e => { if (e.target.id === 'auth') { e.preventDefault(); authSubmit(false); } });
 let qt;
@@ -1691,7 +1715,7 @@ function watchSW(r) {
 async function checkUpdate() {
   if (!reg) { toast('Updates aren’t available in this browser.'); return; }
   toast('Checking…'); try { await reg.update(); } catch (e) { }
-  setTimeout(() => { if (!swWaiting) toast('You’re on the latest version.'); }, 2500);
+  setTimeout(() => { if (!swWaiting) toast(reg.installing ? 'Downloading a new version. It will be ready in a moment.' : 'You’re on the latest version.'); }, 2500);
 }
 if ('serviceWorker' in navigator) {
   let reloading = false;

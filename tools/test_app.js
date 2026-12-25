@@ -22,6 +22,14 @@ const AUTH = `export const getAuth = () => ({}), setPersistence = async () => { 
 export const onAuthStateChanged = (a, f) => setTimeout(() => f({ email: 'reader@example.com' }), 10);`;
 
 let browser, base;
+async function serve() { // `version` stands in for sw.js's VERSION, and paths matching `down` fail
+  const site = { version: '', down: null };
+  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; fs.readFile(path.join(ROOT, u === '/' ? 'index.html' : u), (e, b) => {
+    if (site.down && site.down.test(u)) { r.writeHead(503); return r.end(); }
+    if (!e && u === '/sw.js' && site.version) b = String(b).replace(/VERSION = '[^']*'/, `VERSION = '${site.version}'`);
+    r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(u) || '.html'] || 'application/octet-stream' }); r.end(b); }); });
+  await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); site.url = `http://127.0.0.1:${srv.address().port}/`; site.close = () => { srv.close(); srv.closeAllConnections(); }; return site;
+}
 async function open(hash, docs = {}, { ls = {}, fail } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 400, height: 850 }, serviceWorkers: 'block', hasTouch: true }), p = await ctx.newPage();
   p.errors = []; p.on('pageerror', e => p.errors.push(e.message)); p.fail = fail;
@@ -40,6 +48,7 @@ const has = (p, sel) => p.evaluate(s => !!document.querySelector(s), sel);
 const go = async (p, h) => { await p.evaluate(x => { location.hash = x; }, h); await p.waitForTimeout(900); };
 const point = (p, sel, steps) => p.evaluate(([s, st]) => { const el = document.querySelector(s); for (const [t, x] of st) el.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x, clientY: 50 })); }, [sel, steps]);
 
+const active = (p, k) => p.evaluate(x => document.activeElement.dataset[x] || '', k), inSheet = p => p.evaluate(() => !!document.activeElement.closest('[role=dialog]'));
 const A = nums(101), PRE = nums(201), almost = { c101: { reads: Object.fromEntries(A.slice(0, -1).map(n => [n, '2026-12-01'])) } };
 const [TS, TN, OS, ON] = (() => { const t = read('twins.json'); for (const s in t) if (![212, 213, 214].includes(+s)) for (const n in t[s]) return [s, n, ...t[s][n]]; })();
 
@@ -113,14 +122,54 @@ const TESTS = {
     const p = await open('ch-101');
     await point(p, '.is', [['pointerdown', 50]]); await p.waitForTimeout(600); await point(p, '.is', [['pointerup', 50]]);
     await p.tap('.sheet [data-act=closesheet]'); await p.waitForTimeout(300); eq(await has(p, '.sheet'), false, 'sheet still open'); return p;
+  },
+  'keys: Escape closes a sheet and focus goes back': async () => {
+    const p = await open('home'); await p.focus('.gring'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    eq(await inSheet(p), true, 'focus moves into the sheet');
+    for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); eq(await p.evaluate(() => !document.activeElement.closest('#app, #nav')), true, 'Tab stays off the page behind'); }
+    await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    eq([await has(p, '.sheet'), await active(p, 'act'), await p.evaluate(() => location.hash)], [false, 'goalset', '#home'], 'after Escape'); return p;
+  },
+  'keys: Enter opens the timeline': async () => {
+    const p = await open('home'); await p.focus('.tl'); await p.keyboard.press('Enter'); await p.waitForTimeout(600); eq(await p.evaluate(() => location.hash), '#stats', 'screen'); return p;
+  },
+  'keys: check off an issue and set its date': async () => {
+    const p = await open('ch-101'); await p.focus('.is .tt'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    eq(await p.evaluate(n => [document.activeElement.id === 't' + n, document.activeElement.getAttribute('aria-pressed')], A[0]), [true, 'true'], 'read, focus kept');
+    await p.keyboard.press('Tab'); await p.keyboard.press('Enter'); await p.waitForTimeout(200); eq(await has(p, '#rdate'), true, 'date sheet');
+    await p.keyboard.press('Escape'); await p.waitForTimeout(200); eq(await active(p, 'act'), 'isheet', 'focus back on the date button'); return p;
+  },
+  'keys: focus survives a redraw': async () => {
+    const p = await open('home'); await p.focus('.hpanel [data-act=read]'); const n = await active(p, 'n'); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
+    eq([await active(p, 'act'), await active(p, 'n') !== n], ['read', true], 'on the next issue'); return p;
+  },
+  'keys: the backup file picker can be reached': async () => {
+    const p = await open('settings'); await p.focus('[data-act=export]'); await p.keyboard.press('Tab'); eq(await p.evaluate(() => document.activeElement.id), 'imp', 'focus'); return p;
+  },
+  'taps on a row and its date still do different things': async () => {
+    const p = await open('ch-101'); await p.tap('.is .dt'); await p.waitForTimeout(200); eq([await has(p, '#rdate'), await has(p, '.is.on')], [true, false], 'date tap');
+    await p.tap('.sheet [data-act=closesheet]'); await p.waitForTimeout(300); await p.tap('.is .tt'); await p.waitForTimeout(200); eq([await has(p, '.sheet'), await has(p, '.is.on')], [false, true], 'row tap'); return p;
+  },
+  'offline: an update keeps every saved chapter': async () => {
+    const site = await serve(), ctx = await browser.newContext(), p = await ctx.newPage(); site.version = 'mrt-test1';
+    const cached = v => p.evaluate(async v => (await caches.has(v)) ? (await (await caches.open(v)).keys()).map(r => new URL(r.url).pathname.split('/').pop()) : [], v);
+    const until = async (f, what) => { for (let i = 0; i < 60; i++) { if (await f().catch(() => false)) return; await new Promise(r => setTimeout(r, 200)); } throw new Error('waited too long for ' + what); };
+    const total = read('chapters.json').length, chaps = L => L.filter(x => /^c\d+\.json$/.test(x)).length;
+    await p.goto(site.url); await until(async () => chaps(await cached('mrt-test1')) === total, 'the first install');
+    await p.evaluate(async () => { await navigator.serviceWorker.ready; await (await caches.open('mrt-test1')).put('https://www.gstatic.com/firebasejs/10.12.2/firebase-test.js', new Response('sdk')); });
+    site.version = 'mrt-test2'; site.down = /\/data\/c10[1-3]\.json/; // three chapters fail while the update downloads
+    await p.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update(); });
+    await until(async () => !(await p.evaluate(() => caches.has('mrt-test1'))), 'the update to take over'); await p.waitForTimeout(500);
+    const now = await cached('mrt-test2'); eq([chaps(now), now.includes('firebase-test.js')], [total, true], 'chapters and SDK carried over');
+    site.close(); await p.goto(site.url + '#ch-102'); await until(() => has(p, '.chead'), 'the app to open offline');
+    eq(await p.evaluate(async () => (await fetch('data/c102.json')).ok), true, 'chapter offline'); await ctx.close(); return p;
   }
 };
 
 (async () => {
-  const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; fs.readFile(path.join(ROOT, u === '/' ? 'index.html' : u), (e, b) => { r.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(u) || '.html'] || 'application/octet-stream' }); r.end(b); }); });
-  await new Promise(ok => srv.listen(0, '127.0.0.1', ok)); base = `http://127.0.0.1:${srv.address().port}/`;
+  base = (await serve()).url;
   browser = await chromium.launch(); let bad = 0; const queue = Object.entries(TESTS);
-  await Promise.all([1, 2, 3].map(async () => { // three at a time
+  await Promise.all([1, 2, 3, 4].map(async () => { // four at a time
     while (queue.length) { const [name, fn] = queue.shift(); try { const p = await within(fn(), 30000, 'timed out'); console.log('ok    ' + name); await p.context().close(); } catch (e) { bad++; console.log('FAIL  ' + name + '\n      ' + e.message.split('\n')[0]); } }
   }));
   console.log(bad ? bad + ' failed' : 'All ' + Object.keys(TESTS).length + ' passed'); process.exit(bad ? 1 : 0);
