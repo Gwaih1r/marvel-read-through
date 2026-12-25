@@ -22,6 +22,7 @@ A reading tracker for Marvel comics, Pre-Modern and Modern eras, in [Continuity 
 - `art.js`: original chapter cover art, drawn as SVG
 - `tools/guide_update_2026_12_01.py`: one-off record of the Dec. 1, 2026 guide update (Amazing Spider-Man #617-621 to the end of Chapter 7, #622-626 ahead of Siege, Wolverine (1988) #101 into Pre-Modern 11). A pattern for later moves: it renumbers issues and carries recaps, flagged recaps and event issue lists along with the rows
 - `tools/writers.json`: writer credits per issue with status and source notes, moved from the retired Sheet on Nov. 26, 2026
+- `tools/test_app.js`: browser tests for the app, run with `node tools/test_app.js` (needs Playwright with Chromium). Firebase is replaced by a stand-in, so it never touches real progress
 - `tools/build_writers.py`: folds Verified credits into the chapter files and data/meta.json; todo lists issues missing a credit, review lists Needs review entries
 
 ## Arc cards (4.4, Dec. 21, 2026)

@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.5.0';
+const APP_VERSION = '4.5.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -270,8 +270,8 @@ const arcDone = (sid, g) => { const a = arcs(sid).get(g.ai), rd = P(sid).reads; 
 const partOf = g => g.parts ? `Part ${g.parts.indexOf(g) + 1} of ${g.parts.length}` : '';
 function arcOfIssue(sid, n) { for (const g of groups(sid)) if (g.iss.some(r => r[1] === n)) return g; return null; }
 
-async function loadCat(sid) {
-  if (cat[sid] !== undefined) return cat[sid];
+async function loadCat(sid) { // null means the last try failed; asking again tries again
+  if (cat[sid]) return cat[sid];
   if (loadCat.p[sid]) return loadCat.p[sid];
   return loadCat.p[sid] = (async () => {
     try { const r = await fetch('data/c' + sid + '.json'); if (!r.ok) throw 0; cat[sid] = await r.json(); } catch (e) { cat[sid] = null; }
@@ -321,6 +321,10 @@ function flush(sid) {
   const h = held[sid]; delete held[sid];
   if (h) { let ch = false; if (h.pub && !pub) ch = adoptPub(sid, h.pub) || ch; if (h.prv && !prv) ch = adoptPrv(sid, h.prv) || ch; if (ch && !sheetOpen) render(); }
 }
+/* Leaving the app sends whatever is still waiting out its half second, so a quick exit can't lose a check mark. */
+const flushAll = () => { for (const sid in dirty) flush(sid); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAll(); });
+window.addEventListener('pagehide', flushAll);
 function send(col, id, patch, tries = 0) {
   inflight++;
   fb.setDoc(fb.doc(fb.db, col, id), patch, { merge: true }).then(() => { inflight--; if (view === 'settings' && !sheetOpen) render(); }, e => {
@@ -336,6 +340,9 @@ function send(col, id, patch, tries = 0) {
 function adoptPub(sid, v) {
   const p = P(sid), b = baseOf(sid), reads = { ...(v.reads || {}) }, ratings = { ...(v.ratings || {}) };
   let ch = !sameMap(p.reads, reads) || !sameMap(p.ratings, ratings);
+  // An issue unmarked on another device comes off its twin here too. The twin's own document can arrive a moment later,
+  // and until then reconcileTwins() would take the leftover mark for a new one and put this one back.
+  for (const [n, os, on] of TWS[sid] || []) if (b.reads[n] !== undefined && reads[n] === undefined) { delete P(os).reads[on]; delete baseOf(os).reads[on]; }
   p.reads = reads; p.ratings = ratings; b.reads = { ...reads }; b.ratings = { ...ratings };
   const ln = v.notes && Object.keys(v.notes).length ? v.notes : null; // notes still in the old, public spot
   if (ln) legacyNotes[sid] = ln; else delete legacyNotes[sid];
@@ -433,14 +440,16 @@ function toast(msg, canUndo) {
 }
 
 /* ================= bottom sheet (closes with Android back) ================= */
-let sheetOpen = false, ignorePop = false;
+// ignorePop: closeSheet() has asked the browser to go back and it hasn't happened yet. A sheet opened in that gap waits for it
+// (pushLater) before adding its own history entry; otherwise closing that sheet would leave the page too.
+let sheetOpen = false, ignorePop = false, pushLater = false;
 function openSheet(html, kind) {
   sheetHost.innerHTML = kind === 'full' ? `<div class="scrim full" data-act="scrim"><div class="celebw" role="dialog" aria-modal="true">${html}</div></div>` : `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`;
-  if (!sheetOpen) { sheetOpen = true; history.pushState({ sheet: 1 }, ''); }
+  if (!sheetOpen) { sheetOpen = true; if (ignorePop) pushLater = true; else history.pushState({ sheet: 1 }, ''); }
 }
-function closeSheet() { if (!sheetOpen) return; sheetOpen = false; sheetHost.innerHTML = ''; ignorePop = true; history.back(); }
+function closeSheet() { if (!sheetOpen) return; sheetOpen = false; sheetHost.innerHTML = ''; if (pushLater) { pushLater = false; return; } ignorePop = true; history.back(); }
 window.addEventListener('popstate', () => {
-  if (ignorePop) { ignorePop = false; return; }
+  if (ignorePop) { ignorePop = false; if (pushLater && sheetOpen) history.pushState({ sheet: 1 }, ''); pushLater = false; return; }
   if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; }
 });
 
@@ -605,6 +614,7 @@ function coverTile(c, cur) {
 /* Placeholder shapes shown while something loads. */
 const sk = (h, r = 26, w = '100%') => `<div class="sk" style="height:${h}px;border-radius:${r}px;width:${w}"></div>`;
 const skHome = () => `<div class="skw" role="status" aria-label="Opening your longbox">${sk(34, 12, '150px')}${sk(480, 34)}<div class="skg">${sk(124)}${sk(124)}</div>${sk(56, 18)}</div>`;
+const loadAllWait = label => chapters.some(c => cat[c.id] === null) ? '<div class="empty">Some chapters couldn’t load. Check your connection, then open this screen again.</div>' : skList(label);
 const skList = (label) => `<div class="skw" role="status" aria-label="${label}">${sk(190)}${sk(320)}${sk(190)}</div>`;
 function appbar(title, sub, isHome) {
   return `<header class="appbar${isHome ? ' home' : ''}">${isHome ? `<div class="brand">${logo(34)}<b>Longbox</b></div>${multiUni() ? uniSwitch() : eraSwitch()}` : `<div class="ptitle"><h1>${esc(title)}</h1>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`}
@@ -843,7 +853,7 @@ function passFilters(x) {
   return true;
 }
 function results() {
-  if (!allLoaded) return skList('Loading every chapter so you can search the whole guide');
+  if (!allLoaded) return loadAllWait('Loading every chapter so you can search the whole guide');
   if (!searchIdx) buildSearch();
   const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean), anyF = Object.values(sf).some(Boolean);
   if (!terms.length && !anyF) return `<p class="hint">Search all ${fmt(searchIdx.length)} issues, or use the filters. Try “Schism,” “Ultimates” or “Bendis.”</p>`;
@@ -997,9 +1007,9 @@ function heatmap(m, u = '') {
     <div class="heatk"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${set ? 'Goal hit' : fmt(goal) + '+'}</span></div>
     ${bd ? `<p class="hmn">Busiest day: <b>${esc(longDate(bd[0]))}</b>, ${plural(bd[1], 'issue')}. Tap any square to see what you read.</p>` : ''}</div>`;
 }
-function daySheet(d, u = '') {
-  const list = [];
-  for (const sid in prog) for (const n in prog[sid].reads) if (prog[sid].reads[n] === d && !TWP.has(sid + ':' + n) && (!u || (chById[sid] && uniOf(chById[sid]) === u))) {
+function daySheet(d, u = '', retried = false) {
+  const list = [], vis = new Set((u ? uniCh(u) : chapters).map(c => String(c.id))); // the same chapters the calendar counts, so a hidden era stays out
+  for (const sid in prog) if (vis.has(sid)) for (const n in prog[sid].reads) if (prog[sid].reads[n] === d && !TWP.has(sid + ':' + n)) {
     const r = cat[sid] && issues(sid).find(x => x[1] === +n), c = chById[sid];
     list.push({ sid: +sid, n: +n, t: r ? r[2] : 'Issue #' + n, c: c ? chAbbr(c) : '' });
   }
@@ -1007,7 +1017,7 @@ function daySheet(d, u = '') {
   openSheet(`<h3>${esc(longDate(d))}</h3><p>${list.length ? plural(list.length, 'issue') + ' read.' : 'Nothing logged this day.'}</p>
     ${list.length ? `<div class="dlist">${list.map(x => `<button class="opt" data-act="daynav" data-h="ch-${x.sid}/${x.n}"><span><b>${esc(x.t)}</b><small>${esc(x.c)}</small></span></button>`).join('')}</div>` : ''}
     <button class="opt" data-act="closesheet">Close</button>`);
-  if (list.some(x => !cat[x.sid])) loadAll().then(() => { if (sheetOpen) daySheet(d, u); });
+  if (!retried && list.some(x => !cat[x.sid])) loadAll().then(() => { if (sheetOpen) daySheet(d, u, true); }); // one try: a chapter that won't load keeps its issue numbers
 }
 
 /* ================= stats pieces (4.1) ================= */
@@ -1088,7 +1098,7 @@ function statsView() {
   const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
   let body = '';
   const needAll = ['people', 'universe', 'wrapped', 'milestones'].includes(statTab) && !allLoaded;
-  if (needAll) body = skList('Adding up every chapter');
+  if (needAll) body = loadAllWait('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
     const diff = S.thisWeek - S.lastWeekSoFar, pct = S.etot / S.guide * 100, gname = isInd(S.cur) ? 'Whole universe' : uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
@@ -1176,10 +1186,10 @@ function settingsView() {
 /* ================= settings (synced) ================= */
 // hidePre starts on (Kyle hid Pre-Modern on Nov. 29, 2026); the Settings switch saves his choice for every device.
 let appSettings = (() => { try { return { goal: 40, hidePre: true, ...JSON.parse(localStorage.getItem('rt-settings') || '{}') }; } catch (e) { return { goal: 40, hidePre: true }; } })();
-let settingsDirty = false;
-function saveSettings() {
+/* Sends only the settings that changed and merges them, like every other save, so a device with old settings can't undo newer ones. */
+function saveSettings(patch) {
   try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { }
-  if (fb && canWrite) { settingsDirty = true; fb.setDoc(fb.doc(fb.db, 'progress', 'settings'), appSettings).catch(() => { }).finally(() => { settingsDirty = false; }); }
+  if (fb && canWrite) fb.setDoc(fb.doc(fb.db, 'progress', 'settings'), patch, { merge: true }).catch(() => { });
 }
 
 /* ================= celebrations ================= */
@@ -1414,7 +1424,7 @@ document.addEventListener('pointermove', e => {
   swFired = true; setTimeout(() => { swFired = false; }, 350);
   s.r.classList.remove('swiping', 'arm'); s.r.style.transform = '';
   const sid = +s.r.dataset.s, n = +s.r.dataset.n;
-  if (e.type === 'pointerup' && s.dx > 90) { if (navigator.vibrate) navigator.vibrate(10); toggle(sid, n); }
+  if (e.type === 'pointerup' && s.dx > 90) { buzz(10); toggle(sid, n); }
   else if (e.type === 'pointerup' && s.dx < -90) issueSheet(sid, n);
   setTimeout(() => s.r.classList.remove('sw-r', 'sw-l'), 220);
 }));
@@ -1492,9 +1502,10 @@ window.addEventListener('scroll', () => { if (typeof view === 'number') sticky()
 /* ================= events ================= */
 let lp = null, lpFired = false, lpX = 0, lpY = 0;
 document.addEventListener('pointerdown', e => {
+  lpFired = false; // any new touch, so a long press that ended without a click can't swallow the next tap
   const r = e.target.closest('.is'); if (!r) return;
-  lpFired = false; lpX = e.clientX; lpY = e.clientY;
-  lp = setTimeout(() => { lpFired = true; if (navigator.vibrate) navigator.vibrate(15); issueSheet(+r.dataset.s, +r.dataset.n); }, 480);
+  lpX = e.clientX; lpY = e.clientY;
+  lp = setTimeout(() => { lpFired = true; buzz(15); issueSheet(+r.dataset.s, +r.dataset.n); }, 480);
 });
 document.addEventListener('pointermove', e => { if (lp && (Math.abs(e.clientX - lpX) > 8 || Math.abs(e.clientY - lpY) > 8)) { clearTimeout(lp); lp = null; } }, { passive: true });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { clearTimeout(lp); lp = null; }));
@@ -1539,18 +1550,18 @@ document.addEventListener('click', e => {
     case 'goalset': { const gu = b.dataset.u || uni(); if (sheetOpen) { closeSheet(); setTimeout(() => goalSheet(gu), 60); } else goalSheet(gu); break; }
     case 'goalpick': { const i = $('goalin'); if (i) i.value = b.dataset.v; break; }
     case 'goalsave': case 'goaloff': { const i = $('goalin'), gu = (i && i.dataset.u) || uni(), v = b.dataset.act === 'goaloff' ? 0 : Math.round(+(i?.value || 0)); if (v && !(v >= 1 && v <= 300)) { toast('Pick a number from 1 to 300.'); break; }
-      const g = { ...(appSettings.goals || {}) }; if (!('marvel' in g)) g.marvel = +appSettings.goal || 0; g[gu] = v; appSettings.goals = g; if (gu === 'marvel' && v) appSettings.goal = v; // the old single goal stays in step with Marvel for older installs
-      saveSettings(); closeSheet(); render(); toast((multiUni() ? uniName(gu) + ' goal ' : 'Daily goal ') + (v ? 'set to ' + v : 'turned off')); break; }
+      const patch = { goals: { [gu]: v } }; if (gu === 'marvel' && v) patch.goal = v; appSettings = { ...appSettings, ...patch, goals: { ...(appSettings.goals || {}), [gu]: v } }; // the old single goal stays in step with Marvel for older installs
+      saveSettings(patch); closeSheet(); render(); toast((multiUni() ? uniName(gu) + ' goal ' : 'Daily goal ') + (v ? 'set to ' + v : 'turned off')); break; }
     case 'markupto': { const v = today(); closeSheet(); markUpTo(s, n, v); break; }
     case 'tlopen': statTab = 'universe'; navTo('stats'); break;
     case 'wrapm': wrapMonth = b.dataset.m; render(); break;
     case 'wrapsave': saveWrapped(); break;
     case 'celebgo': { const h = b.dataset.h; closeSheet(); setTimeout(() => navTo(h), 80); break; }
-    case 'note': if (!guard()) break; if (sheetOpen) { sheetOpen = false; sheetHost.innerHTML = ''; history.back(); setTimeout(() => noteSheet(s, +b.dataset.a), 60); } else noteSheet(s, +b.dataset.a); break;
+    case 'note': if (!guard()) break; if (sheetOpen) { closeSheet(); setTimeout(() => noteSheet(s, +b.dataset.a), 60); } else noteSheet(s, +b.dataset.a); break;
     case 'savenote': { const v = $('notetext')?.value; closeSheet(); saveNote(s, +b.dataset.a, v); break; }
     case 'delnote': closeSheet(); saveNote(s, +b.dataset.a, ''); break;
     case 'theme': localStorage.setItem('theme', b.dataset.t); applyTheme(); render(); break;
-    case 'prehide': if (!guard()) break; appSettings.hidePre = !preHidden(); saveSettings(); applyEraVis(); buzz(8); render(); toast(preHidden() ? 'Pre-Modern hidden. Everything in it is saved.' : 'Pre-Modern is back'); break;
+    case 'prehide': if (!guard()) break; appSettings.hidePre = !preHidden(); saveSettings({ hidePre: appSettings.hidePre }); applyEraVis(); buzz(8); render(); toast(preHidden() ? 'Pre-Modern hidden. Everything in it is saved.' : 'Pre-Modern is back'); break;
     case 'haptics': try { localStorage.setItem('haptics', hapticsOn() ? 'off' : 'on'); } catch (e) {} if (hapticsOn()) buzz(12); render(); break;
     case 'export': exportBackup(); break;
     case 'doimport': closeSheet(); doImport(); break;
@@ -1568,7 +1579,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.filt !== undefined) { sf[e.target.dataset.filt] = e.target.value; refreshSearch(); if (sheetOpen) filterSheet(); return; } if (e.target.id === 'imp' && e.target.files[0]) readImport(e.target.files[0]); if (e.target.dataset && e.target.dataset.cover && e.target.files[0]) pickCover(+e.target.dataset.cover, e.target.files[0]); });
 window.addEventListener('hashchange', route);
-window.addEventListener('online', () => render());
+window.addEventListener('online', () => { render(); if (loaded && !allLoaded) loadAll().then(() => { if (!sheetOpen && document.activeElement?.id !== 'q') render(); else refreshSearch(); }); });
 window.addEventListener('offline', () => render());
 
 /* ================= theme ================= */
@@ -1648,7 +1659,7 @@ async function startFirebase() {
         const k = +id.slice(6); if (gone) { delete legacyCovers[k]; continue; } legacyCovers[k] = v;
         if (!privOK ? applyCover(k, v) : (v.img && !covers[k] && !privCoverIds.has(k) && applyCover(k, v))) covCh = true; continue;
       }
-      if (id === 'settings') { if (!gone && !settingsDirty) { const nv = { ...appSettings, ...v }; if (JSON.stringify(nv) !== JSON.stringify(appSettings)) { appSettings = nv; ch = true; applyEraVis(); try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } } continue; }
+      if (id === 'settings') { if (!gone) { const nv = { ...appSettings, ...v }; if (JSON.stringify(nv) !== JSON.stringify(appSettings)) { appSettings = nv; ch = true; applyEraVis(); try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { } } } continue; }
       const sid = +id.slice(1); if (gone || !chById[sid]) continue;
       if (dirty[sid]) { (held[sid] = held[sid] || {}).pub = v; continue; }
       if (adoptPub(sid, v)) ch = true;
