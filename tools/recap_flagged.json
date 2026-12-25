@@ -75,16 +75,6 @@
    ],
    "attempts": 1,
    "last": "2026-12-22"
-  },
-  "84": {
-   "name": "Silver Surfer (2014) #15",
-   "reason": "Marvel Database lists deaths (Shaper of Worlds, a Norrin Radd) but has no synopsis; a Reddit summary hints the Surfer and Dawn ride out the universe's rebirth, but the plot is unconfirmed.",
-   "tried": [
-    "Marvel Database issue page via api.php",
-    "DuckDuckGo: Silver Surfer #15 2015 review Slott Allred spoilers (snippets only)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-22"
   }
  },
  "116": {
