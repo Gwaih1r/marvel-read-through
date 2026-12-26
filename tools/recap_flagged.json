@@ -1,35 +1,5 @@
 {
- "114": {
-  "23": {
-   "name": "Big City",
-   "reason": "Marvel Database has only the solicit for Avengers (2012) #34.2 (Starbrand losing his humanity, Nightmask, Kolobus); a SpiderFan snippet says Kolobus possesses Cassie and attacks the Avengers, but the page would not load, so the plot and ending are unconfirmed. Marvel Heroes Library's #34.2 page describes a different story, so the issue contents remain unverified.",
-   "tried": [
-    "Marvel Database Avengers Vol 5 34.2 and Kevin Connor history via api.php",
-    "Google searches for Avengers #34.2 reviews",
-    "spiderfan.org avengers_v5/034.2 (failed to load)",
-    "marvelheroeslibrary.com code A5-34.2 (Dec. 22: page covers Cap, Iron Lad, Kang and Immortus trapping the Time Gem, which does not match the Starbrand solicit, so it may be mislabeled)",
-    "Major Spoilers Substack archive API search (no review of these issues)",
-    "Comic Book Roundup avengers-(2012)/34.2 (solicit and Outright Geekery and CBR blurbs with no plot)",
-    "AIPT wp-json search"
-   ],
-   "attempts": 6,
-   "last": "2026-12-26"
-  },
-  "180": {
-   "name": "Man Versus Machine",
-   "reason": "Deathlok (2014) #7-10 have no Marvel Database synopses; the #10 solicit and a Comic Crusaders review say Henry Hayes, freed of Biotek's control, faces S.H.I.E.L.D., Biotek and a second Deathlok while protecting his daughter Aria, but the plot of #7-9 and the ending are unconfirmed.",
-   "tried": [
-    "Marvel Database Deathlok Vol 5 7, 10 and Henry Hayes history via api.php",
-    "DuckDuckGo search for Deathlok #10 reviews",
-    "comiccrusaders.com review-deathlok-10",
-    "Major Spoilers Substack archive API search (no review of these issues)",
-    "Comic Book Roundup deathlok-(2014)/10 (solicit and one Comic Crusaders blurb only)",
-    "AIPT wp-json search Deathlok 2015"
-   ],
-   "attempts": 4,
-   "last": "2026-12-26"
-  }
- },
+ "114": {},
  "115": {
   "113": {
    "name": "Burnout",
