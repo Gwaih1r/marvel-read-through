@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.9.0';
+const APP_VERSION = '4.10.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -142,7 +142,7 @@ function titleHtml(t) { const si = splitIssue(t); return si.num ? `${esc(si.seri
 const numCls = n => n.length > 5 ? ' xlong' : n.length > 3 ? ' long' : '';
 
 /* ================= state ================= */
-let core = {}, rated = {}, recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
+let recaps = {}, allCh = [], chapters = [], meta = null, cat = {}, prog = {}, loaded = false, synced = false, note = '';
 let user = null, canWrite = false, fb = null, lastServer = null;
 const dirty = {}, timers = {}, open = {};
 let sf = { w: '', c: '', e: '', s: '' };
@@ -265,17 +265,6 @@ function arcs(sid) {
 }
 /* The collected edition an arc is in. Absolute arc rows carry it as a seventh field; a card with two series lists both books. */
 const tradeLine = g => { const T = [...new Set([g.a, ...g.items.filter(x => x[0] === 's').map(x => x[1])].map(r => r[6]).filter(Boolean))]; return T.length ? `<span class="s trade"><b>Trade</b> ${esc(T.join('; '))}</span>` : ''; };
-/* Labels, never filters: nothing is hidden. Core (data/core.json) carries the larger story. Highly rated (data/rated.json) is about quality, in the chapters checked so far.
-   A card that's only partly Core or Highly rated says how many issues are and marks each one. An event card (four or more series) always counts. */
-function labels(sid, g) {
-  const C = core[sid] || [], R = rated[sid] || { arcs: [], lines: [] }, by = {}, n = g.iss.length;
-  let ln = g.hi ? g.hi[0] : -1, nc = 0, nr = 0;
-  for (const x of g.items) { if (x[0] === 's') ln = x[2]; else if (x[0] === 'i') { const c = C.includes(ln), h = R.lines.includes(ln); by[x[1]] = [c, h]; nc += c; nr += h; } }
-  const event = !!g.a && new Set([g.a, ...g.items.filter(x => x[0] === 's').map(x => x[1])].map(r => serKey(r[1]))).size > 3;
-  const part = (k, name) => !k ? '' : k < n ? `${name}: ${k} of ${n}` : name;
-  const rt = !event && R.arcs.includes(g.ai) ? 'Highly rated' : event || nr * 2 >= n ? part(nr, 'Highly rated') : ''; // a smaller card goes by its average, or counts its best stretch when that's at least half of it
-  return { core: part(nc, 'Core'), rated: rt, issue: k => [by[k] && by[k][0] && nc < n ? 'Core' : '', by[k] && by[k][1] && /:/.test(rt) ? 'Highly rated' : ''] };
-}
 /* A recap is what happened, then a blank line, then how it fits the larger story. Older one-line recaps have only the first part. */
 const recapHtml = t => { const [what, ...fit] = t.split('\n\n'); return `<div class="recap"><span>Recap</span>${esc(what)}</div>${fit.length ? `<div class="recap"><span>The bigger picture</span>${esc(fit.join(' '))}</div>` : ''}`; };
 /* An arc counts as finished once every part of it is read. */
@@ -775,10 +764,10 @@ function arcHtml(sid, g, nx) {
     const key = sid + '-' + g.gi, hasFocus = flashN && iss.some(x => x[1] === flashN);
     if (hasFocus) open[key] = true;
     const isOpen = hasFocus || (open[key] ?? (!done || iss.some(x => nx && x[1] === nx[1])));
-    let hd = ''; const lab = labels(sid, g);
+    let hd = '';
     if (g.a) {
       const A = arcs(sid).get(g.ai), rdn = iss.filter(x => rd[x[1]] !== undefined).length;
-      const tags = [lab.core ? `<span class="tag core">${lab.core}</span>` : '', lab.rated ? `<span class="tag rated">${lab.rated}</span>` : '', ...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
+      const tags = [...writerNames(A.writers).slice(0, 2).map(w => `<span class="tag">${esc(w)}</span>`), A.char != null && charName(A.char) ? `<span class="tag ch">${esc(charName(A.char))}</span>` : ''].join('');
       hd = `${A.event ? `<div class="evbar"><span>Event</span>${esc(A.event)}</div>` : ''}<div class="ah"><div class="t${done ? ' done-t' : ''}">${esc(g.a[2] || g.a[1])}</div>
         <div class="hbtns">${openBtn(readLink(sid, iss, g.a), sid)}<button class="more" data-act="arcsheet" data-s="${sid}" data-g="${g.gi}" aria-label="Arc options">${I.dots}</button></div>
         <span class="s">${g.parts ? partOf(g) + ' · ' : ''}${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
@@ -794,9 +783,9 @@ function arcHtml(sid, g, nx) {
       const on = rd[x[1]] !== undefined, isNx = nx && x[1] === nx[1];
       if (filter === 'unread' && on) return '';
       const who = isNx ? 'Up next' : [charName(x[5]), writerNames(x[6])[0]].filter(Boolean).join(', ');
-      const k = sid + ':' + x[1], lb = lab.issue(x[1]);
+      const k = sid + ':' + x[1];
       return `<div ${pth ? `style="--sc:${pth.color[curS] || PATH_HUES[0]}" ` : ''}class="is${pth ? ' pt' : ''}${on ? ' on' : ''}${isNx ? ' nx' : ''}${popKey === k ? ' pop' : ''}${flashN === x[1] ? ' flash' : ''}" id="i${x[1]}" data-act="read" data-s="${sid}" data-n="${x[1]}">
-        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><button class="tt" id="t${x[1]}" aria-pressed="${on}"><b>${titleHtml(x[2])}</b>${lb[0] || lb[1] ? `<small class="lbl">${lb[0] ? '<i class="lc">Core</i>' : ''}${lb[1] ? '<i>Highly rated</i>' : ''}</small>` : ''}${who ? `<small>${esc(who)}</small>` : ''}${noApp(x) ? '<small class="noapp">No Marvel app link</small>' : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) && chapters.includes(tw) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</button>
+        ${pth ? '<span class="pdot"></span>' : ''}<span class="chk">${I.check}</span><button class="tt" id="t${x[1]}" aria-pressed="${on}"><b>${titleHtml(x[2])}</b>${who ? `<small>${esc(who)}</small>` : ''}${noApp(x) ? '<small class="noapp">No Marvel app link</small>' : ''}${(() => { const tw = twinOf(sid, x[1]); return tw && !HIDE_TWINS.has(tw.id) && chapters.includes(tw) ? `<small class="twin">Also in ${esc(chLabel(tw))}</small>` : ''; })()}</button>
         <button class="dt" data-act="isheet" data-s="${sid}" data-n="${x[1]}" title="Set the read date and more" aria-label="Read date and more for ${esc(x[2])}">${on ? esc(short(rd[x[1]])) : '#' + x[1]}${I.kebab}</button></div>`;
     }).join('') : '';
     const acc = g.a ? charHue(arcs(sid).get(g.ai)?.char) : '';
@@ -1744,8 +1733,6 @@ if ('serviceWorker' in navigator) {
     const [c, m] = await Promise.all([fetch('data/chapters.json').then(r => r.json()), fetch('data/meta.json').then(r => r.json()).catch(() => null)]);
     allCh = c; meta = m || { characters: [], writers: [], events: [] };
     try { const tj = await fetch('data/twins.json'); if (tj.ok) setTwins(await tj.json()); } catch (e) { }
-    fetch('data/core.json').then(r => r.ok ? r.json() : {}).then(j => { core = j || {}; render(); }).catch(() => { });
-    fetch('data/rated.json').then(r => r.ok ? r.json() : {}).then(j => { rated = j || {}; render(); }).catch(() => { });
     fetch('data/recaps.json').then(r => r.ok ? r.json() : {}).then(j => { recaps = j || {}; render(); }).catch(() => { });
   } catch (e) { app.innerHTML = '<p class="status">Couldn’t load the chapter list. Check your connection.</p>'; return; }
   allCh.forEach(c => chById[c.id] = c); applyEraVis();
