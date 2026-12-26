@@ -41,6 +41,8 @@ Chapters are checked one at a time, before Kyle reads them. Checked so far: 104 
 
 A recap in a checked chapter has two parts split by a blank line: what happens, then how it fits the larger story using only what's been read by that point. Other chapters still have one-sentence recaps, which show as before.
 
+A scheduled task, "Longbox chapter labels and recaps," works through the unchecked Modern chapters. `tools/locg_series.json` holds League of Comic Geeks series ids and page slugs found so far, and `tools/label_wip_<chapter>.json` holds a half-finished chapter between runs.
+
 ## Look (4.0, Dec. 7, 2026)
 
 Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.
