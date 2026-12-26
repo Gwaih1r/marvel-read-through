@@ -35,9 +35,9 @@ Second volumes: when a series relaunched within a year of its first volume, the 
 
 ## Labels and recaps (4.8, Dec. 26, 2026)
 
-Labels never hide anything. **Core** (`data/core.json`) marks what carries Marvel's larger story. **Highly rated** (`data/rated.json`) is about quality: issues averaging 97% or better in League of Comic Geeks' community score, plus a few arcs a named critic singles out. On an event card (four or more series) the tags count issues and each issue carries its own label.
+Labels never hide anything. **Core** (`data/core.json`) marks what carries Marvel's larger story. **Highly rated** (`data/rated.json`) is about quality: 90% or better in League of Comic Geeks' community score, averaged over the card (Kyle's number, Dec. 26, 2026). A card that averages lower but has a stretch at 90% covering at least half of it says how many issues that is. On an event card (four or more series), or any card that's only partly Core, the tags count issues and each issue carries its own label.
 
-Chapters are checked one at a time, before Kyle reads them. Checked so far: 104 (Civil War). To check one, add its Core lines, scores and any critic picks to `tools/labels.py` with where they came from, then run `python3 tools/build_core.py`. Chapters not in that file still use the first-pass list in `tools/core_spec.py`, where Core mixes importance with acclaim, and have no Highly rated tags. Load League of Comic Geeks series pages one at a time in the browser; rapid background requests trip its bot check.
+Chapters are checked one at a time, before Kyle reads them. Checked so far: 104 (Civil War) and 105 (World War Hulk). To check one, add its Core lines and scores to `tools/labels.py` with where they came from, then run `python3 tools/build_core.py`. Chapters not in that file still use the first-pass list in `tools/core_spec.py`, where Core mixes importance with acclaim, and have no Highly rated tags. Load League of Comic Geeks series pages one at a time in the browser; rapid background requests trip its bot check.
 
 A recap in a checked chapter has two parts split by a blank line: what happens, then how it fits the larger story using only what's been read by that point. Other chapters still have one-sentence recaps, which show as before.
 

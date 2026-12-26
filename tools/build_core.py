@@ -35,8 +35,7 @@ for ch in json.load(open(os.path.join(D, 'chapters.json'))):
         missing = want - {t for t, _ in lines}
         assert not missing, missing
         hits = [k for k, (t, _) in enumerate(lines) if t in want]
-        sc, good = labels.SCORES[ch['id']], set(labels.ACCLAIMED.get(ch['id'], []))
-        assert good <= {t for t, _ in lines}
+        sc = labels.SCORES[ch['id']]
         def score(x):
             m = re.match(r'(.*) #(\d+)$', x); v = sc.get(m[1], {}).get(int(m[2])) if m else None
             if v is None: print('no score', x)
@@ -47,8 +46,8 @@ for ch in json.load(open(os.path.join(D, 'chapters.json'))):
         own = cards(ch['id'], heads=True)
         for k in keys:
             v = [x for h in own[k] for x in S[h]]
-            if ok(v) or any(lines[h][0] in good for h in own[k]): arcs_.append(k)
-        rated[str(ch['id'])] = {'arcs': arcs_, 'lines': [k for k, v in enumerate(S) if ok(v) or lines[k][0] in good]}
+            if ok(v): arcs_.append(k)
+        rated[str(ch['id'])] = {'arcs': arcs_, 'lines': [k for k, v in enumerate(S) if ok(v)]}
     out[str(ch['id'])] = hits; tot += len(hits)
 json.dump(out, open(os.path.join(D, 'core.json'), 'w'), separators=(',', ':'))
 json.dump(rated, open(os.path.join(D, 'rated.json'), 'w'), separators=(',', ':'))

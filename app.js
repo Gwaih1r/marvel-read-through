@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.8.0';
+const APP_VERSION = '4.9.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -266,14 +266,15 @@ function arcs(sid) {
 /* The collected edition an arc is in. Absolute arc rows carry it as a seventh field; a card with two series lists both books. */
 const tradeLine = g => { const T = [...new Set([g.a, ...g.items.filter(x => x[0] === 's').map(x => x[1])].map(r => r[6]).filter(Boolean))]; return T.length ? `<span class="s trade"><b>Trade</b> ${esc(T.join('; '))}</span>` : ''; };
 /* Labels, never filters: nothing is hidden. Core (data/core.json) carries the larger story. Highly rated (data/rated.json) is about quality, in the chapters checked so far.
-   An event card runs through four or more series, so it says how many of its issues are Core and marks each one. */
+   A card that's only partly Core or Highly rated says how many issues are and marks each one. An event card (four or more series) always counts. */
 function labels(sid, g) {
   const C = core[sid] || [], R = rated[sid] || { arcs: [], lines: [] }, by = {}, n = g.iss.length;
   let ln = g.hi ? g.hi[0] : -1, nc = 0, nr = 0;
   for (const x of g.items) { if (x[0] === 's') ln = x[2]; else if (x[0] === 'i') { const c = C.includes(ln), h = R.lines.includes(ln); by[x[1]] = [c, h]; nc += c; nr += h; } }
   const event = !!g.a && new Set([g.a, ...g.items.filter(x => x[0] === 's').map(x => x[1])].map(r => serKey(r[1]))).size > 3;
-  const part = (k, name) => !k ? '' : event && k < n ? `${name}: ${k} of ${n}` : name;
-  return { core: part(nc, 'Core'), rated: event ? part(nr, 'Highly rated') : R.arcs.includes(g.ai) ? 'Highly rated' : '', issue: k => event && by[k] ? [by[k][0] && nc < n ? 'Core' : '', by[k][1] && nr < n ? 'Highly rated' : ''] : ['', ''] };
+  const part = (k, name) => !k ? '' : k < n ? `${name}: ${k} of ${n}` : name;
+  const rt = !event && R.arcs.includes(g.ai) ? 'Highly rated' : event || nr * 2 >= n ? part(nr, 'Highly rated') : ''; // a smaller card goes by its average, or counts its best stretch when that's at least half of it
+  return { core: part(nc, 'Core'), rated: rt, issue: k => [by[k] && by[k][0] && nc < n ? 'Core' : '', by[k] && by[k][1] && /:/.test(rt) ? 'Highly rated' : ''] };
 }
 /* A recap is what happened, then a blank line, then how it fits the larger story. Older one-line recaps have only the first part. */
 const recapHtml = t => { const [what, ...fit] = t.split('\n\n'); return `<div class="recap"><span>Recap</span>${esc(what)}</div>${fit.length ? `<div class="recap"><span>The bigger picture</span>${esc(fit.join(' '))}</div>` : ''}`; };
