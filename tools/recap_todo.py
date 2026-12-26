@@ -14,7 +14,7 @@ A header with a release date is a new guide entry and starts a card; inside an e
 title starts one too. Cards with the same title AND the same series are one arc in parts and share
 the first part's key. Cards that only share a title (Dark Reign, Last Days) each get their own key
 and recap, and so does a tie-in that sits apart from its event (an event is a card with more than
-three series). Chapters that don't come from the Continuity Guide (Star Wars, Absolute) go by title
+three series). Chapters that don't come from the Continuity Guide (Star Wars, Absolute's Beyond the Guide) go by title
 alone. A chapter's "join" list in chapters.json names the few titles kept on one card across
 entries. This matches groups() in app.js. Each line printed below is: arc_key | arc name | every series
 range filed under that name | release dates.

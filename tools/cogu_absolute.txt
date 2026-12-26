@@ -1,0 +1,77 @@
+# Absolute Batman | Oct 2024 - Mar 2025
+l Absolute Batman (2024) #1-6 | The Zoo | absolute-batman-2024-1/fdd6b87e-0bd1-435a-b2ee-e1d9e2495d9c/c
+# Absolute Wonder Woman | Oct 2024 - Feb 2025
+l Absolute Wonder Woman (2024) #1-5 | The Last Amazon | absolute-wonder-woman-2024-1/56b5f591-9657-4baa-9fe7-86ee0b98cc63/c
+# Absolute Superman | Nov 2024 - Apr 2025
+l Absolute Superman (2024) #1-6 | Last Dust of Krypton | absolute-superman-2024-1/3d75ee7f-dc26-431b-925b-b04b8d4ad475/c
+# Absolute Flash | Mar 2025 - May 2025
+l Absolute Flash (2025) #1-3 | Of Two Worlds | absolute-flash-2025-1/4b6161fd-a742-430e-beeb-ab9e9ff97fb3/c
+# Absolute Martian Manhunter | Mar 2025 - Aug 2025
+l Absolute Martian Manhunter (2025) #1-6 | Martian Vision | absolute-martian-manhunter-2025-1/e5b527b8-79eb-457e-94ed-0ff6e251170e/c
+# Absolute Wonder Woman | Mar 2025 - Apr 2025
+l Absolute Wonder Woman (2024) #6-7 | The Lady or the Tiger | absolute-wonder-woman-2024-6/9ae25270-0e16-4115-be0a-c00ba632d090/c
+# Absolute Green Lantern | Apr 2025 - Sep 2025
+l Absolute Green Lantern (2025) #1-6 | Without Fear | absolute-green-lantern-2025-1/740aab35-2b10-4991-906c-57c38ae98e40/c
+# Absolute Batman | Apr 2025 - May 2025
+? {"collectors":"This trade also collects issues 9-14, which will be read later in the chapter."}
+l Absolute Batman (2024) #7-8 | Absolute Zero | absolute-batman-2024-7/df8e8764-cfc0-47ec-aab9-00564cf3aa1c/c
+# Absolute Superman | May 2025 - Sep 2025
+? {"collectors":"This trade also collects issues #12-14, which will be read later in the chapter."}
+l Absolute Superman (2024) #7-11 | Son of the Demon | absolute-superman-2024-7/5c37ba99-2693-4da6-ae5a-5300d022e2a7/c
+# Absolute Flash | Jun 2025 - Sep 2025
+? {"collectors":"Issue #7 will be collected in volume 2."}
+l Absolute Flash (2025) #4-7 | Trials of the Flash | --/29de19ad-8c87-4095-997a-1dbc379b93d7
+# Absolute | May 2025
+? {"note":"The first story of this issue is for Earth-0. You only need to read the second story titled \"Mirror, Mirror\" that is set in the Absolute Universe.","collectors":"This has not been collected in any trades."}
+l DC All In 2025 FCBD Special Edition #1 | Mirror, Mirror | dc-all-in-2025-fcbd-special-edition-2025-1/ee53de03-4fb7-46f8-a093-6621a7dcaa76/c
+# Absolute Wonder Woman | May 2025 - Sep 2025
+? {"collectors":"This trade also collects issues #13-14, which will be read later in the chapter."}
+l Absolute Wonder Woman (2024) #8-12 | As My Mothers Made Me | absolute-wonder-woman-2024-8/96d833c2-6b27-470b-a2ce-a35b26c47103/c
+# Absolute Batman | Jun 2025 - Nov 2025
+l Absolute Batman (2024) #9-14 | Abomination | absolute-batman-2024-9/1ba51934-81e2-4fb3-b359-a253ab94d5ab/c
+# Absolute | Oct 2025
+? {"collectors":"This issue is collected in the Absolute Green Arrow trade, which will be read later in the guide."}
+l Absolute Evil (2025) #1 | Absolute Justice | absolute-evil-2025-1/cf48769c-f531-419f-9aa9-26df32607fc9/c
+# Absolute Superman | Oct 2025 - Dec 2025
+l Absolute Superman (2024) #12-14 | The Battle of Kansas | absolute-superman-2024-12/ddffaacf-bd41-47bd-84e7-f8ddb6fffa4c/c
+# Absolute Green Lantern | Oct 2025 - Mar 2026
+l Absolute Green Lantern (2025) #7-12 | Sojourner | absolute-green-lantern-2025-7/2e65e59c-c2cb-4c3a-9f16-92ce9f08dbc8/c
+# Absolute Flash | Oct 2025 - Dec 2025
+? {"collectors":"This trade also collects issues #11-12, which will be read later in the chapter."}
+l Absolute Flash (2025) #8-10 | Rogues' Revenge | absolute-flash-2025-8/94e0836b-b2cd-436d-bf00-b6a107b86aaa/c
+# Absolute Wonder Woman | Oct 2025 - Nov 2025
+l Absolute Wonder Woman (2024) #13-14 | The Price | absolute-wonder-woman-2024-13/88f9b92c-a81f-4c3f-bc0d-fbd62e810d5d/c
+# Absolute Batman | Oct 2025 - Dec 2025
+l Absolute Batman Annual (2025) #1 |  | absolute-batman-2025-annual-2025-1/23019bc4-c6b6-4e19-b869-4fb409cd4574/c
+l Absolute Batman (2024) #15 | The Joker | absolute-batman-2024-15/104df55e-0743-4101-ab64-618be3b24f72/c
+# Mark of Hecate/Bat Out of Hell | Dec 2025 - Jan 2026
+? {"crossover":true,"collectors":"The link is to Absolute Wonder Woman Vol. 3. Batman #16 is collected in Absolute Batman Vol. 3"}
+l Absolute Wonder Woman (2024) #15 | Mark of Hecate/Bat Out of Hell | absolute-wonder-woman-2024-15/f9dcc1f2-cce1-4567-afd0-f2451e9cb36a/c
+l Absolute Batman (2024) #16 |  | --/cd9804e9-1929-4bda-a463-bc4a04dd3baf/
+# Absolute Martian Manhunter | Dec 2025 - Jul 2026
+l Absolute Martian Manhunter (2025) #7-12 | Agency | --/394db6c5-3543-4613-a6f5-96bb621eb146/
+# Absolute Superman | Jan 2026 - Mar 2026
+? {"collectors":"This trade also collects issues #18-21, which will be read later in the chapter."}
+l Absolute Superman (2024) #15-17 | The Never-Ending Begins | --/79c95823-8387-40ba-9441-e95ed241bcbb/
+# Absolute Flash | Jan 2026 - Mar 2026
+l Absolute Flash (2025) #11-12 | The War of the Flashes | --/e5d9f25b-4d37-4e85-b9d4-b7be74987401/
+# Absolute Wonder Woman | Jan 2026 - May 2026
+l Absolute Wonder Woman Annual (2026) #1 |  | --/5f161846-110b-4505-ac0b-42a3e64578d1/
+l Absolute Wonder Woman (2024) #16-20 | Season of the Witch | --/dd5aca00-e951-4292-9c00-b62ac3bee594/
+# Absolute Batman | Jan 2026 - Mar 2026
+l Absolute Batman: Ark M Special (2026) #1 | Ark M | --/0926eb68-38a6-4481-9ad6-604099307f4c/
+l Absolute Batman (2024) #17-18 | The Seventh Kingdom | --/05d77603-bce0-4690-bda3-b161efb96758/
+# Absolute Flash | Mar 2026 - Jul 2026
+l Absolute Flash (2025) #13-14 | Mirror Master | --/0cebe6eb-ed4c-4c6d-a271-1ddeadad1c6f/
+l Absolute Flash (2025) #15-17 | Gorilla City | --/6e44f526-a0e8-41d6-a5bb-4c86033bcc92/
+# Absolute Superman | Apr 2026 - Jul 2026
+l Absolute Superman (2024) #18-21 | Reign of the Superman | --/9375d668-2cc1-486e-a5a4-5f24f4041a1a/
+# Absolute Green Lantern | Apr 2026 - Aug 2026
+l Absolute Green Lantern (2025) #13-17 | Anomalies | --/f7a008bc-7114-478d-b4ed-4a45980be515/
+# Absolute Batman | Apr 2026 - Oct 2026
+l Absolute Batman (2024) #19-25 | The Straw Man | --/f70941be-6f2c-4849-b549-9153ca493a5a/
+# Absolute Green Arrow | May 2026 - Oct 2026
+l Absolute Green Arrow (2026) #1-6 | The Longbow Killer | --/ac283141-22c7-4099-928c-60cc936bccff/
+# Absolute Wonder Woman | Jun 2026 - Jul 2026
+? {"collectors":"This trade also collects issues #23-26, which will be read later in the chapter."}
+l Absolute Wonder Woman (2024) #21-22 | Friends & Neighbors | --/4fb6b57b-d21c-44c7-b5e7-58be55ddd30f/
