@@ -1,6 +1,6 @@
 // Bump VERSION whenever the app changes so installed copies pick up the update.
-const VERSION = 'mrt-v4.7.1';
-const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'art.js', 'config.js', 'manifest.json', 'data/chapters.json', 'data/meta.json', 'data/recaps.json', 'data/twins.json', 'data/core.json',
+const VERSION = 'mrt-v4.8.0';
+const SHELL = ['./', 'index.html', 'app.js', 'app.css', 'art.js', 'config.js', 'manifest.json', 'data/chapters.json', 'data/meta.json', 'data/recaps.json', 'data/twins.json', 'data/core.json', 'data/rated.json',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'fonts/geist-variable.woff2'];
 // Chapter files come from the chapter list itself, so a newly added chapter is cached without touching this file.

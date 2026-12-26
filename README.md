@@ -33,6 +33,14 @@ A card is one Continuity Guide entry. An arc row with a release date starts a ne
 
 Second volumes: when a series relaunched within a year of its first volume, the guide gives both the same name and year (Uncanny Avengers (2015) #1 is two comics). The later volume carries its year range here, `Uncanny Avengers (2015-2017) #1`, which is how Marvel's app and League of Comic Geeks list it. The nightly League of Comic Geeks sync matches by title, so any title that appears twice outside Pre-Modern has to be the same comic. `tools/volumes_2026_12_21.py` made that change and fixed 18 Marvel app links that opened the wrong comic, mostly the first volume. To check a link by hand, `marvelcomicsapp.com/issues/<viewer id>` shows the comic's title and release date.
 
+## Labels and recaps (4.8, Dec. 26, 2026)
+
+Labels never hide anything. **Core** (`data/core.json`) marks what carries Marvel's larger story. **Highly rated** (`data/rated.json`) is about quality: issues averaging 97% or better in League of Comic Geeks' community score, plus a few arcs a named critic singles out. On an event card (four or more series) the tags count issues and each issue carries its own label.
+
+Chapters are checked one at a time, before Kyle reads them. Checked so far: 104 (Civil War). To check one, add its Core lines, scores and any critic picks to `tools/labels.py` with where they came from, then run `python3 tools/build_core.py`. Chapters not in that file still use the first-pass list in `tools/core_spec.py`, where Core mixes importance with acclaim, and have no Highly rated tags. Load League of Comic Geeks series pages one at a time in the browser; rapid background requests trip its bot check.
+
+A recap in a checked chapter has two parts split by a blank line: what happens, then how it fits the larger story using only what's been read by that point. Other chapters still have one-sentence recaps, which show as before.
+
 ## Look (4.0, Dec. 7, 2026)
 
 Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.

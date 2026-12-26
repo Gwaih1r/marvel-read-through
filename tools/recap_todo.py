@@ -51,7 +51,7 @@ def ser(t):
     return re.sub(r' Annual$', '', re.sub(r'\s*[(#].*$', '', t or '')).strip()
 
 
-def arcs(sid):
+def arcs(sid, heads=False):  # heads=True: which guide lines (0-based) each card holds
     rows = json.load(open(os.path.join(ROOT, 'data', f'c{sid}.json')))
     ch = CHS.get(sid, {})
     guide, join = 'continuityguide.net' in ch.get('url', ''), set(ch.get('join', []))
@@ -64,8 +64,9 @@ def arcs(sid):
         same = bool(cards) and cards[-1]['title'] == nm
         if cards and ((not nm or same) if not r[3] else bool(nm) and same and (not guide or nm in join)):
             cards[-1]['series'].append(r[1])
+            cards[-1]['heads'].append(ai)
             continue
-        cards.append({'key': ai, 'title': nm, 'name': nm or r[1], 'series': [r[1]], 'dates': r[3]})
+        cards.append({'key': ai, 'title': nm, 'name': nm or r[1], 'series': [r[1]], 'dates': r[3], 'heads': [ai]})
     out, seen = {}, {}
     for c in cards:
         mine = {ser(x) for x in c['series']}
@@ -74,25 +75,31 @@ def arcs(sid):
         if part:
             part[1].update(mine)
             out[part[0]]['series'] += c['series']
+            out[part[0]]['heads'] += c['heads']
             continue
         seen.setdefault(c['title'], []).append((c['key'], mine, len(mine)))
-        out[c['key']] = {'name': c['name'], 'series': c['series'], 'dates': c['dates']}
-    return out
+        out[c['key']] = {'name': c['name'], 'series': c['series'], 'dates': c['dates'], 'heads': c['heads']}
+    return {k: v['heads'] for k, v in out.items()} if heads else out
 
 
-CH = json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))
-NAME = {c['id']: ('Pre-Modern Chapter %d: %s' % (c['num'], c['name'])) if c.get('era') == 'pre' else ('Chapter %d: %s' % (c['num'], c['name']) if c['num'] else c['name']) for c in CH}
-# Kyle hid the Pre-Modern era on Nov. 29, 2026 and is back on Modern, so Modern comes first. Pre-Modern
-# follows in case he brings it back, with 1 and 2 (Assemble, Kree/Skrull War, skipped Nov. 28) last.
-LAST = [201, 202]
-ids = [int(x) for x in sys.argv[1:]] or [c['id'] for c in CH if c.get('era') != 'pre'] + [c['id'] for c in CH if c.get('era') == 'pre' and c['id'] not in LAST] + [i for i in LAST if any(c['id'] == i for c in CH)]
-for sid in ids:
-    have = recaps.get(str(sid), {})
-    skip = {} if RETRY else skipped.get(str(sid), {})
-    todo = {k: v for k, v in arcs(sid).items() if str(k) not in have and str(k) not in skip}
-    if len(sys.argv) == 1:
-        print(f'{sid} ({NAME.get(sid, sid)}): {len(todo)} to do, {len(skip)} flagged, of {len(arcs(sid))}')
-        continue
-    print(f'== Chapter file c{sid}: {len(todo)} arcs need recaps')
-    for k, v in todo.items():
-        print(f"{k} | {v['name']} | {'; '.join(v['series'])} | {v['dates']}")
+def main():
+    CH = json.load(open(os.path.join(ROOT, 'data', 'chapters.json')))
+    NAME = {c['id']: ('Pre-Modern Chapter %d: %s' % (c['num'], c['name'])) if c.get('era') == 'pre' else ('Chapter %d: %s' % (c['num'], c['name']) if c['num'] else c['name']) for c in CH}
+    # Kyle hid the Pre-Modern era on Nov. 29, 2026 and is back on Modern, so Modern comes first. Pre-Modern
+    # follows in case he brings it back, with 1 and 2 (Assemble, Kree/Skrull War, skipped Nov. 28) last.
+    LAST = [201, 202]
+    ids = [int(x) for x in sys.argv[1:]] or [c['id'] for c in CH if c.get('era') != 'pre'] + [c['id'] for c in CH if c.get('era') == 'pre' and c['id'] not in LAST] + [i for i in LAST if any(c['id'] == i for c in CH)]
+    for sid in ids:
+        have = recaps.get(str(sid), {})
+        skip = {} if RETRY else skipped.get(str(sid), {})
+        todo = {k: v for k, v in arcs(sid).items() if str(k) not in have and str(k) not in skip}
+        if len(sys.argv) == 1:
+            print(f'{sid} ({NAME.get(sid, sid)}): {len(todo)} to do, {len(skip)} flagged, of {len(arcs(sid))}')
+            continue
+        print(f'== Chapter file c{sid}: {len(todo)} arcs need recaps')
+        for k, v in todo.items():
+            print(f"{k} | {v['name']} | {'; '.join(v['series'])} | {v['dates']}")
+
+
+if __name__ == '__main__':
+    main()

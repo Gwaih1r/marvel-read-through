@@ -146,6 +146,13 @@ const TESTS = {
   'keys: the backup file picker can be reached': async () => {
     const p = await open('settings'); await p.focus('[data-act=export]'); await p.keyboard.press('Tab'); eq(await p.evaluate(() => document.activeElement.id), 'imp', 'focus'); return p;
   },
+  'labels: an event marks its Core issues one by one, and recaps come in two parts': async () => {
+    const N = nums(104), all = Object.fromEntries(N.map(n => [n, today])), p = await open('ch-104', { c104: { reads: all } });
+    const o = await p.evaluate(() => { const c = [...document.querySelectorAll('.arc')], ev = c.find(x => x.querySelector('.evbar')); ev.querySelector('.fold').click(); return [...ev.querySelectorAll('.tag.core,.tag.rated')].map(x => x.textContent); });
+    await p.waitForTimeout(300);
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('.arc')], ev = c.find(x => x.querySelector('.evbar')); return [ev.querySelectorAll('.lc').length, ev.querySelectorAll('.recap').length, c[0].querySelector('.tag.core') === null, c[0].querySelector('.tag.rated').textContent]; });
+    eq(o[0], `Core: ${r[0]} of 141`, 'event count matches its rows'); eq(r.slice(1), [2, true, 'Highly rated'], 'recap parts and Daredevil #82'); return p;
+  },
   'taps on a row and its date still do different things': async () => {
     const p = await open('ch-101'); await p.tap('.is .dt'); await p.waitForTimeout(200); eq([await has(p, '#rdate'), await has(p, '.is.on')], [true, false], 'date tap');
     await p.tap('.sheet [data-act=closesheet]'); await p.waitForTimeout(300); await p.tap('.is .tt'); await p.waitForTimeout(200); eq([await has(p, '.sheet'), await has(p, '.is.on')], [false, true], 'row tap'); return p;
