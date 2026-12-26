@@ -758,5 +758,43 @@
    "attempts": 1,
    "last": "2026-12-24"
   }
+ },
+ "126": {
+  "48": {
+   "name": "Women of Marvel (2024) #1",
+   "reason": "Anthology one-shot: could not identify its stories or what happens in them; Marvel Database has only a stub synopsis and Comic Book Roundup and AIPT searches found no review.",
+   "tried": [
+    "Marvel Database Women of Marvel Vol 5 1 via api.php",
+    "AIPT wp-json search Women of Marvel",
+    "Comic Watch wp-json search Women of Marvel",
+    "Comic Book Roundup women-of-marvel-(2024)/1 (wrong slug)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-26"
+  },
+  "64": {
+   "name": "Reuben's Train",
+   "reason": "No synopsis or review found for Giant-Size Hulk (2024) #1; need the plot of the Reuben's Train story.",
+   "tried": [
+    "Marvel Database Giant-Size Hulk Vol 3 1 via api.php (no synopsis)",
+    "AIPT wp-json search Giant-Size Hulk (preview only)",
+    "Comic Watch search",
+    "Comic Book Roundup giant-size-hulk-(2024)/1 (wrong slug)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-26"
+  },
+  "89": {
+   "name": "Enter...the Spider-Versers",
+   "reason": "Only know that Arana leads a new Spider-Society that loses its first mission and regroups against a villain described as Peter Parker's evil aunt; need who the villain is and how it ends.",
+   "tried": [
+    "Comic Book Roundup spider-society-(2024)/4 solicit and critic blurbs",
+    "AIPT edge-of-spider-verse-spider-society-review (covers the Edge lead-in only)",
+    "Marvel Database Spider-Society Vol 1 1-4 via api.php (no synopses)",
+    "Comic Watch search"
+   ],
+   "attempts": 1,
+   "last": "2026-12-26"
+  }
  }
 }
