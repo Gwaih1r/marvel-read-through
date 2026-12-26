@@ -8,10 +8,12 @@
     "Google searches for Avengers #34.2 reviews",
     "spiderfan.org avengers_v5/034.2 (failed to load)",
     "marvelheroeslibrary.com code A5-34.2 (Dec. 22: page covers Cap, Iron Lad, Kang and Immortus trapping the Time Gem, which does not match the Starbrand solicit, so it may be mislabeled)",
-    "Major Spoilers Substack archive API search (no review of these issues)"
+    "Major Spoilers Substack archive API search (no review of these issues)",
+    "Comic Book Roundup avengers-(2012)/34.2 (solicit and Outright Geekery and CBR blurbs with no plot)",
+    "AIPT wp-json search"
    ],
-   "attempts": 5,
-   "last": "2026-12-25"
+   "attempts": 6,
+   "last": "2026-12-26"
   },
   "180": {
    "name": "Man Versus Machine",
@@ -20,24 +22,15 @@
     "Marvel Database Deathlok Vol 5 7, 10 and Henry Hayes history via api.php",
     "DuckDuckGo search for Deathlok #10 reviews",
     "comiccrusaders.com review-deathlok-10",
-    "Major Spoilers Substack archive API search (no review of these issues)"
+    "Major Spoilers Substack archive API search (no review of these issues)",
+    "Comic Book Roundup deathlok-(2014)/10 (solicit and one Comic Crusaders blurb only)",
+    "AIPT wp-json search Deathlok 2015"
    ],
-   "attempts": 3,
-   "last": "2026-12-25"
+   "attempts": 4,
+   "last": "2026-12-26"
   }
  },
  "115": {
-  "110": {
-   "name": "Millionaire with a Mouth",
-   "reason": "Marvel Database has no synopses for Deadpool (2015) #1-5 and the Vol 6 #5 solicit (Halloween zombies) may belong to a different volume; volume name and plot unconfirmed. TV Tropes confirms only the status quo (rich, beloved Deadpool funds the Avengers and rents out his name).",
-   "tried": [
-    "Marvel Database Deadpool Vol 6 1-5 via api.php",
-    "TV Tropes ComicBook/Deadpool2015 (series overview only; no #1-5 plot)",
-    "Major Spoilers Substack archive API search (no review of these issues)"
-   ],
-   "attempts": 3,
-   "last": "2026-12-25"
-  },
   "113": {
    "name": "Burnout",
    "reason": "Nova (2015) #1-6 have no synopses on Marvel Database (tried Vol 6 and Vol 7); #6 solicit says Sam learns the truth about the man posing as his father, but the plot is unconfirmed.",
@@ -47,10 +40,12 @@
     "Comic Book Herald Marvel THEN Nova (covers 2013 series only)",
     "Wikipedia Nova (Sam Alexander)",
     "Major Spoilers Substack archive API search (no review of these issues)",
-    "Major Spoilers: only Nova (2016) #1 review exists, a different series"
+    "Major Spoilers: only Nova (2016) #1 review exists, a different series",
+    "Comic Book Roundup nova-(2015)/6 (solicit and one user review, no critic reviews)",
+    "AIPT wp-json search Nova 2015-16"
    ],
-   "attempts": 2,
-   "last": "2026-12-25"
+   "attempts": 3,
+   "last": "2026-12-26"
   },
   "125": {
    "name": "Global Outreach",
@@ -75,14 +70,16 @@
   },
   "73": {
    "name": "Guardians of Knowhere (2015) #1-4",
-   "reason": "Marvel Database issue pages carry only solicits (Knowhere colony, a mysterious woman takes out Gamora); plot and ending unconfirmed.",
+   "reason": "Comic Book Roundup blurbs confirm a mysterious blue-skinned woman takes out Gamora and that Gamora and Angela team up to fight her in #4, with Gamora and Angela the bigger danger to Knowhere, but her identity and the ending are unconfirmed.",
    "tried": [
     "Marvel Database issue pages #1 and #4 via api.php",
     "Marvel Database search for Knowhere Battleworld pages",
-    "Major Spoilers Substack archive API search (no review of these issues)"
+    "Major Spoilers Substack archive API search (no review of these issues)",
+    "Comic Book Roundup guardians-of-knowhere-(2015)/1 and /4 (solicits plus IGN, Comic Book Herald and CBR blurbs)",
+    "AIPT wp-json search 2015"
    ],
-   "attempts": 2,
-   "last": "2026-12-25"
+   "attempts": 3,
+   "last": "2026-12-26"
   }
  },
  "116": {
