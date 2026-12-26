@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.7.0';
+const APP_VERSION = '4.7.1';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -263,6 +263,8 @@ function arcs(sid) {
   }
   return arcMemo[sid] = m;
 }
+/* The collected edition an arc is in. Absolute arc rows carry it as a seventh field; a card with two series lists both books. */
+const tradeLine = g => { const T = [...new Set([g.a, ...g.items.filter(x => x[0] === 's').map(x => x[1])].map(r => r[6]).filter(Boolean))]; return T.length ? `<span class="s trade"><b>Trade</b> ${esc(T.join('; '))}</span>` : ''; };
 /* Core list (data/core.json): arcs that carry the main story or rank among the era's best. A label only; nothing is hidden. */
 const isCore = (sid, g) => { const c = core[sid]; return !!(c && g && g.hi && g.hi.some(i => c.includes(i))); };
 /* An arc counts as finished once every part of it is read. */
@@ -769,6 +771,7 @@ function arcHtml(sid, g, nx) {
       hd = `${A.event ? `<div class="evbar"><span>Event</span>${esc(A.event)}</div>` : ''}<div class="ah"><div class="t${done ? ' done-t' : ''}">${esc(g.a[2] || g.a[1])}</div>
         <div class="hbtns">${openBtn(readLink(sid, iss, g.a), sid)}<button class="more" data-act="arcsheet" data-s="${sid}" data-g="${g.gi}" aria-label="Arc options">${I.dots}</button></div>
         <span class="s">${g.parts ? partOf(g) + ' · ' : ''}${esc(g.a[2] ? g.a[1] : '')}${g.a[2] && g.a[3] ? ', ' : ''}${esc(pubRange(g.a[3]))}</span>
+        ${tradeLine(g)}
         ${tags ? `<div class="tags">${tags}</div>` : ''}
         ${(() => { const rc = recaps[sid] && recaps[sid][g.ai], nt = P(sid).notes[g.ai]; if (!done && !nt) return ''; return (done ? (!arcDone(sid, g) ? '<p class="recap pending"><span>Recap</span>Shows up here once you finish the rest of this arc.</p>' : rc ? `<p class="recap"><span>Recap</span>${esc(rc)}</p>` : `<p class="recap pending"><span>Recap</span>Still being researched. It will show up here once it's verified.</p>`) : '') + (nt ? `<button class="mynote" data-act="note" data-s="${sid}" data-a="${g.ai}"><span>Your note</span>${esc(nt)}</button>` : ''); })()}
         <div class="arow">        <button class="fold" data-act="fold" data-k="${key}" aria-expanded="${isOpen}">${isOpen ? 'Hide issues' : `${fmt(rdn)} of ${fmt(iss.length)} read`}</button></div></div>`;

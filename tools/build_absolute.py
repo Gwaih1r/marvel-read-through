@@ -78,6 +78,34 @@ BEYOND = [
  ('Absolute Batman: Beyond Ark M (2026) #1', '', ''),
 ]
 
+# Collected editions, checked Dec. 26, 2026 on Penguin Random House (DC's book distributor), Wikipedia (the Vol. 1s) and League of Comic Geeks.
+# Series -> (book, first issue, last issue, release date if it wasn't out yet). The distributor lists Flash Vol. 3 as #13-18, but League of
+# Comic Geeks and a reader who has the paperback say it runs through #19 and holds the Free Comic Book Day story.
+TRADES = {
+ 'Absolute Batman': [('Absolute Batman Vol. 1: The Zoo', 1, 6, ''), ('Absolute Batman Vol. 2: Abomination', 7, 14, ''), ("Absolute Batman Vol. 3: Devil's Workshop", 15, 18, ''), ('Absolute Batman Vol. 4: The Straw Man', 19, 25, 'March 2, 2027')],
+ 'Absolute Batman 2025 Annual': [("Absolute Batman Vol. 3: Devil's Workshop", 1, 1, '')],
+ 'Absolute Batman: Ark M': [("Absolute Batman Vol. 3: Devil's Workshop", 1, 1, '')],
+ 'Absolute Wonder Woman': [('Absolute Wonder Woman Vol. 1: The Last Amazon', 1, 7, ''), ('Absolute Wonder Woman Vol. 2: As My Mothers Made Me', 8, 14, ''), ('Absolute Wonder Woman Vol. 3: Season of the Witch', 15, 20, ''), ('Absolute Wonder Woman Vol. 4: Heretic', 21, 27, 'April 13, 2027')],
+ 'Absolute Wonder Woman 2026 Annual': [('Absolute Wonder Woman Vol. 3: Season of the Witch', 1, 1, '')],
+ 'Absolute Superman': [('Absolute Superman Vol. 1: Last Dust of Krypton', 1, 6, ''), ('Absolute Superman Vol. 2: Son of the Demon', 7, 14, ''), ('Absolute Superman Vol. 3: The Neverending Begins', 15, 21, ''), ('Absolute Superman Vol. 4: Get Brainiac', 22, 26, 'May 4, 2027')],
+ 'Absolute Flash': [('Absolute Flash Vol. 1: Of Two Worlds', 1, 6, ''), ('Absolute Flash Vol. 2: Still Point', 7, 12, ''), ('Absolute Flash Vol. 3: Mirror Mirror', 13, 19, ''), ('Absolute Flash Vol. 4', 20, 24, 'Aug. 3, 2027')],
+ 'DC All In 2025 FCBD Special Edition': [('Absolute Flash Vol. 3: Mirror Mirror', 1, 1, '')],
+ 'Absolute Green Lantern': [('Absolute Green Lantern Vol. 1: Without Fear', 1, 6, ''), ('Absolute Green Lantern Vol. 2: Sojourner', 7, 12, ''), ('Absolute Green Lantern Vol. 3: Anomalies', 13, 17, ''), ('Absolute Green Lantern Vol. 4', 18, 24, 'June 1, 2027')],
+ 'Absolute Martian Manhunter': [('Absolute Martian Manhunter Vol. 1: Martian Vision', 1, 6, ''), ('Absolute Martian Manhunter Vol. 2: The Agency', 7, 12, '')],
+ 'Absolute Evil': [('Absolute Green Arrow Vol. 1: The Longbow Killer', 1, 1, 'Feb. 23, 2027')],
+ 'Absolute Green Arrow': [('Absolute Green Arrow Vol. 1: The Longbow Killer', 1, 6, 'Feb. 23, 2027')],
+ 'Absolute Catwoman': [('Absolute Catwoman: The Yarn', 1, 6, 'July 13, 2027')],
+ "Absolute Cassandra Cain: The Shadow's Hand": [('Absolute Catwoman: The Yarn', 1, 1, 'July 13, 2027')],
+ 'DC All In Special': [('DC All In Saga', 1, 1, '')],
+}
+def trade(s, lo, hi):
+    """The line a card shows for its collected edition: every book that holds part of the run, with issue numbers when it takes two."""
+    hit = [(b, max(lo, x), min(hi, y), d) for b, x, y, d in TRADES.get(s, []) if x <= hi and y >= lo]
+    if not hit: return 'None yet, single issues only'
+    if sum(y - x + 1 for _, x, y, _ in hit) != hi - lo + 1: raise SystemExit(f'Trades miss part of {s} #{lo}-{hi}')
+    rng = lambda x, y: f' (#{x}' + (f'-{y}' if y > x else '') + ')'
+    return '; '.join(b + (rng(x, y) if len(hit) > 1 else '') + (f', out {d}' if d else '') for b, x, y, d in hit)
+
 META = json.load(open(f'{ROOT}/data/meta.json')); CH = META['characters']
 def cid(s):
     name = CHAR[s]
@@ -94,7 +122,7 @@ def span(s, lo, hi):
 out, seen = {801: [], 802: []}, set()
 def add(sid, label, title, note, dated=True):
     rows = out[sid]; name, s, lo, hi = split(label)
-    rows.append(['a', label, title, span(s, lo, hi) if dated else '', DCUI[s][lo][0]])
+    rows.append(['a', label, title, span(s, lo, hi) if dated else '', DCUI[s][lo][0], '', trade(s, lo, hi)])  # the sixth field is the Star Wars year; the seventh is the trade
     if note: rows.append(['n', note])
     for x in range(lo, hi + 1):
         t = f'{name} #{x}'
