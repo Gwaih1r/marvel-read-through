@@ -1,69 +1,7 @@
 {
  "114": {},
- "115": {
-  "113": {
-   "name": "Burnout",
-   "reason": "Nova (2015) #1-6 have no synopses on Marvel Database (tried Vol 6 and Vol 7); #6 solicit says Sam learns the truth about the man posing as his father, but the plot is unconfirmed.",
-   "tried": [
-    "Marvel Database Nova Vol 6 and Vol 7 1-6 via api.php",
-    "Google: Nova 2015 #6 review",
-    "Comic Book Herald Marvel THEN Nova (covers 2013 series only)",
-    "Wikipedia Nova (Sam Alexander)",
-    "Major Spoilers Substack archive API search (no review of these issues)",
-    "Major Spoilers: only Nova (2016) #1 review exists, a different series",
-    "Comic Book Roundup nova-(2015)/6 (solicit and one user review, no critic reviews)",
-    "AIPT wp-json search Nova 2015-16"
-   ],
-   "attempts": 3,
-   "last": "2026-12-26"
-  },
-  "125": {
-   "name": "Global Outreach",
-   "reason": "All-New Inhumans #1-2 have synopses (Crystal staged Frenzy attack in Sydney, Sin-Cong mission with Daisy Johnson) but #3-4 and the Sin-Cong ending are unconfirmed.",
-   "tried": [
-    "Marvel Database All-New Inhumans Vol 1 1-4 via api.php",
-    "Major Spoilers Substack archive API search (no review of these issues)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-25"
-  },
-  "58": {
-   "name": "Secret Wars: Agents of Atlas (2015) #1",
-   "reason": "Only the solicit is available (Jimmy Woo's rebels against Baron Zemo's domain); no synopsis or review confirming what happens.",
-   "tried": [
-    "Marvel Database issue page via api.php (solicit only)",
-    "Marvel Database search for Agents of Atlas Battleworld pages",
-    "Major Spoilers Substack archive API search (no review of these issues)"
-   ],
-   "attempts": 2,
-   "last": "2026-12-25"
-  },
-  "73": {
-   "name": "Guardians of Knowhere (2015) #1-4",
-   "reason": "Comic Book Roundup blurbs confirm a mysterious blue-skinned woman takes out Gamora and that Gamora and Angela team up to fight her in #4, with Gamora and Angela the bigger danger to Knowhere, but her identity and the ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages #1 and #4 via api.php",
-    "Marvel Database search for Knowhere Battleworld pages",
-    "Major Spoilers Substack archive API search (no review of these issues)",
-    "Comic Book Roundup guardians-of-knowhere-(2015)/1 and /4 (solicits plus IGN, Comic Book Herald and CBR blurbs)",
-    "AIPT wp-json search 2015"
-   ],
-   "attempts": 3,
-   "last": "2026-12-26"
-  }
- },
+ "115": {},
  "116": {
-  "26": {
-   "name": "Skyspears",
-   "reason": "All-New Inhumans #5-6: only solicits and a trade-level review found; no issue summary confirming what happens with the Skyspear in China or how Crystal's turn resolves.",
-   "tried": [
-    "Marvel Database issue pages (no synopsis)",
-    "DuckDuckGo: All-New Inhumans 6 Skyspears review spoilers",
-    "theslingsandarrows.com Skyspears trade review"
-   ],
-   "attempts": 1,
-   "last": "2026-12-08"
-  },
   "57": {
    "name": "Father Lost",
    "reason": "All-New Wolverine #7 verified (Marvel Database), but All-New Wolverine Annual #1 (2016) has no synopsis found yet.",
@@ -83,18 +21,6 @@
    ],
    "attempts": 2,
    "last": "2026-12-25"
-  },
-  "28": {
-   "name": "Sibling Rivalry",
-   "reason": "All-New Inhumans #7-11 have only solicits on Marvel Database and Comic Vine; Ikelli's page covers only the arrival in Utolan, so Gorgon's trial, Flint's fight with Ikelli and the ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (All-New Inhumans Vol 1 7-11)",
-    "Marvel Database character pages: Jaycen, Ikelli, Ana Kravinoff",
-    "Wikipedia search",
-    "attilanrising.com Inhumans recap (no plot)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
   },
   "54": {
    "name": "The Strongest Viking There Is",
