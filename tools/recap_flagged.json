@@ -763,5 +763,164 @@
    "attempts": 1,
    "last": "2026-12-26"
   }
+ },
+ "127": {
+  "14": {
+   "name": "The Son of Thor",
+   "reason": "Only solicits found for Immortal Thor #16-18 (Gods of Midgard, Radioactive Man, Enchantress, heir to the throne); Comic Watch #16 review covers setup only. No source describes how #17-18 play out.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php",
+    "Comic Watch REST search Immortal Thor #16-18",
+    "comicon.com search"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "22": {
+   "name": "Deathlok 50th Anniversary Special (2024) #1",
+   "reason": "Only the solicit and Marvel Database cast list (Luther Manning, Simon Ryker, Dr. Rachelle Everett, Earth-7484); no plot description found.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php",
+    "Comic Watch solicit post",
+    "comicon.com search"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "30": {
+   "name": "Unraveled",
+   "reason": "Spider-Gwen: The Ghost-Spider #6-10 solicits only (Jessica Jones team-up, Black Tarantula secret, why Gwen left her dimension); no review of Vol. 2 found.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "32": {
+   "name": "Necessary Monsters",
+   "reason": "Sentinels #1-5: Marvel Database synopses for #4-5 and Comicon #1 review give fragments (Larry Trask at Graymalkin, Scurvy, Lockstep, Sawtooth grafting, Juston Seyfert, Omega Red mission) but not a coherent arc summary or ending.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php",
+    "comicon.com review of #1"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "33": {
+   "name": "X-Men: Wedding Special (2024) #1",
+   "reason": "No synopsis or review found; Marvel Database page has no synopsis.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php",
+    "comicon.com search"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "56": {
+   "name": "Deadpool/Wolverine: Weapon X-Traction (2024) #1",
+   "reason": "Eight-part backup by Ryan North and Javier Garron; AIPT Wolverines and Deadpools trade review mentions it but gives no plot.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "59": {
+   "name": "X-Factor (2024) #5-6",
+   "reason": "Solicits only: X-Term besieges X-Factor HQ and one member dies, then a betrayal. Need which member dies and who betrays.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php",
+    "Comic Watch preview post for #6"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "71": {
+   "name": "TVA (2024) #1-5",
+   "reason": "Solicits only: TVA recruits Peggy Carter, Gambit and Spider-Gwen from erased timelines; R and D team traces the Madness to the Department of Deferment. No review found.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "121": {
+   "name": "Pooluminati (2025) #1",
+   "reason": "Pooluminati #1 solicit only (elite Deadpools recruit Wade); nothing found for Deadpool #13-15.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "127": {
+   "name": "X-Factor (2024) #9-10",
+   "reason": "Solicits plus AIPT Vol. 2 review (Angel leads, Havok black ops, General Mills loyalty test, secret floor reveal); the reveal and outcome are not described.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "130": {
+   "name": "X-Force (2024) #10",
+   "reason": "AIPT Vol. 2 review covers #6-10 broadly (La Diabla, Sage and Xavier, last Krakoan egg) but not what #10 itself contains; Marvel Database #10 synopsis empty.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "144": {
+   "name": "Storm (2024) #10-12",
+   "reason": "Thunder War finale: AIPT Vol. 2 review and solicits give only broad strokes (cosmic battle, Earth as Eternity's heart); outcome unknown.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "145": {
+   "name": "Savage Wolverine (2025) #1",
+   "reason": "Solicit only: print edition of an Infinity Comic where Wolverine cuts through the American West as Krakoa's sins return.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "146": {
+   "name": "Moon Knight: Fist of Khonshu (2024) #11-15",
+   "reason": "Solicits only (50th anniversary returns from Marc, Jake and Steven's pasts; Midnight Mission torn apart, Marc ambushed by a violent foe).",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  },
+  "152": {
+   "name": "Spirits of Violence (2025) #1-5",
+   "reason": "AIPT #1 review and solicits only (a resurrected Spirit of Vengeance from the Blaze/Ketch family; Johnny Blaze torn apart in the finale); no arc summary.",
+   "tried": [
+    "AIPT WP REST API search (issue and trade reviews)",
+    "Marvel Database issue wikitext via api.php"
+   ],
+   "attempts": 1,
+   "last": "2026-12-27"
+  }
  }
 }
