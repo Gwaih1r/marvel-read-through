@@ -2,16 +2,6 @@
  "114": {},
  "115": {},
  "116": {
-  "57": {
-   "name": "Father Lost",
-   "reason": "All-New Wolverine #7 verified (Marvel Database), but All-New Wolverine Annual #1 (2016) has no synopsis found yet.",
-   "tried": [
-    "Marvel Database issue pages",
-    "uncannyxmen.net slug guesses (404)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-08"
-  },
   "167": {
    "name": "After Burn",
    "reason": "Nova #11 verified (Marvel Database), but #10 has no synopsis, so the main conflict of the two-parter is unconfirmed.",
@@ -21,16 +11,6 @@
    ],
    "attempts": 2,
    "last": "2026-12-25"
-  },
-  "54": {
-   "name": "The Strongest Viking There Is",
-   "reason": "Mighty Thor (2015) #6-7 have only solicits; a Retcon Punch review of #12 mentions a folk tale about Bodolf the Black, but the plot of #6-7 is unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Mighty Thor Vol 2 6-7",
-    "Retcon Punch search (no #6-7 review)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
   },
   "73": {
    "name": "Lords of Midgard",
@@ -54,32 +34,12 @@
    "attempts": 1,
    "last": "2026-12-09"
   },
-  "62": {
-   "name": "Good Night, and Good Duck",
-   "reason": "Retcon Punch's #11 review confirms Howard dies at the hands of in-story creators Chipp and Jho and realizes he is already home, but #7-10 are unconfirmed and it is unclear how his death resolves.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Howard the Duck Vol 6 7-11",
-    "Retcon Punch Howard the Duck 11"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
   "67": {
    "name": "Cosmic Cuties",
    "reason": "Lunella Lafayette's Marvel Database page covers #7-9 (body swaps with Devil Dinosaur, Captain Kree tries to haul her to trial, Ms. Marvel arrives) but #10-12 and the ending are unconfirmed.",
    "tried": [
     "Marvel Database issue pages via api.php (solicits only) Moon Girl and Devil Dinosaur Vol 1 7-12",
     "Marvel Database Lunella Lafayette page"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
-  "70": {
-   "name": "Blind Man's Bluff",
-   "reason": "Daredevil (2015) #8-9 have only solicits; Matt Murdock's page cites #8 only for resisting a telepath, so the plot is unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Daredevil Vol 5 8-9",
-    "Marvel Database Matthew Murdock and Samuel Chung pages"
    ],
    "attempts": 1,
    "last": "2026-12-09"
