@@ -2,7 +2,7 @@ import { firebaseConfig } from './config.js';
 import { ART } from './art.js';
 
 const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
-const APP_VERSION = '4.10.0';
+const APP_VERSION = '4.11.0';
 
 /* ================= helpers ================= */
 const $ = id => document.getElementById(id);
@@ -48,15 +48,16 @@ const chAbbr = c => isInd(c) ? c.name : isDC(c) ? (c.num ? DCW[c.era] + ' ' + c.
 const chList = c => (isInd(c) ? '' : isDC(c) ? (c.num ? ({ n52: 'N', reb: 'R', abs: 'A' })[c.era] + c.num + '. ' : '') : isUlt(c) ? 'U' + c.num + '. ' : isLeg(c) ? 'L' + c.num + '. ' : isSW(c) ? 'SW' + c.num + '. ' : isPre(c) ? 'PM' + c.num + '. ' : c.num ? c.num + '. ' : '') + c.name;
 /* Two universes. Marvel has two eras (Pre-Modern and Modern) that share one reading plan and Marvel time.
    Star Wars (added Nov. 29, 2026) is its own universe: its own chapters, galactic timeline and stats,
-   in Comic Book Reading Orders order. The daily goal, streak and calendar count both.
+   in Comic Book Reading Orders order. The streak counts both.
    Star Wars has two eras of its own: Canon (Marvel, 2015 on) and Legends (Dark Horse, 1991-2014, added Nov. 29, 2026).
    Marvel's Ultimate tab (Nov. 29, 2026) was retired Dec. 7, 2026: the guide's Chapter 28, New Ultimate, now carries that run.
    Its code paths stay so the tab could come back, but no chapter has era 'ult'.
    DC (added Dec. 6, 2026) is a third universe from the Continuity Guide's DC pages, with two eras: New 52 and Rebirth
    (the Rebirth guide's Prologue sits at the front of Rebirth). The Absolute Universe, DC's third era, moved from the r/AbsoluteUniverse
    reading guide to the Continuity Guide's updated page on Dec. 25, 2026; books the guide doesn't list yet sit in a second chapter.
-   Stats are kept apart for each universe (Kyle's call, Dec. 6, 2026): progress, pace, forecasts, the calendar, milestones
-   and Wrapped all count one universe at a time. Only the reading streak counts every universe; since Dec. 7, 2026 each universe has its own daily goal.
+   Stats are kept apart for each universe (Kyle's call, Dec. 6, 2026): progress, the calendar, milestones
+   and Wrapped all count one universe at a time. Only the reading streak counts every universe.
+   Daily goals, pace and finish-date forecasts came out Dec. 28, 2026 (Kyle wants casual reading, nothing to fall behind on). Don't add them back.
    The Energon Universe and the Massive-Verse (added Dec. 22, 2026) are universes of their own, each a single chapter in Continuity Guide order. */
 const ERAS = [['pre', 'Pre-Modern'], ['modern', 'Modern'], ['ult', 'Ultimate'], ['n52', 'New 52'], ['reb', 'Rebirth'], ['abs', 'Absolute'], ['sw', 'Canon'], ['swl', 'Legends'], ['en', 'Energon'], ['mv', 'Massive-Verse']];
 const UNIS = [['marvel', 'Marvel'], ['dc', 'DC'], ['sw', 'Star Wars'], ['en', 'Energon'], ['mv', 'Massive-Verse']];
@@ -73,11 +74,7 @@ const hasDC = () => chapters.some(isDC);
 const uniList = () => UNIS.filter(([u]) => chapters.some(c => uniOf(c) === u));
 const multiUni = () => uniList().length > 1;
 const uniName = (u = uni()) => (UNIS.find(([k]) => k === u) || UNIS[0])[1];
-/* Daily goals, one per universe (Kyle's call, Dec. 7, 2026): settings.goals maps a universe key to issues a day, 0 or missing is off.
-   Any universe added to UNIS later gets its own goal with no other changes. Marvel falls back to the old single goal. */
-const goalFor = (u = uni()) => { const g = appSettings.goals || {}; return u in g ? Math.max(0, +g[u] || 0) : u === 'marvel' ? (+appSettings.goal || 0) : 0; };
 const ERA_TITLE = { pre: 'Pre-Modern era', modern: 'Modern era', ult: 'Ultimate Universe', n52: 'New 52 era', reb: 'Rebirth era', abs: 'Absolute Universe', sw: 'Star Wars canon', swl: 'Star Wars Legends', en: 'Energon Universe', mv: 'Massive-Verse' };
-const guideName = (u = uni()) => u === 'en' ? 'the Energon Universe' : u === 'mv' ? 'the Massive-Verse' : u === 'sw' ? 'Star Wars' : u === 'dc' ? 'the DC guide' : 'the whole guide';
 // Reading plan for each universe. Marvel: Pre-Modern first, then Modern, then Ultimate; with Pre-Modern hidden (Kyle's call, Nov. 29, 2026) it's Modern, then Ultimate.
 const planOrder = (u = uni()) => uniEras(u).flatMap(([k]) => eraCh(k));
 /* The chapter you're on in a list: the one you read from last. Once that one is finished, it's the next unfinished one after it,
@@ -194,7 +191,7 @@ const guideTotal = () => eraCh().reduce((a, c) => a + c.total, 0);
 const eraRead = () => eraCh().reduce((a, c) => a + readCount(c.id), 0);
 const totalRead = (L = chapters) => { const ids = new Set(L.map(c => c.id)); return L.reduce((a, c) => a + readCount(c.id), 0) - (preHidden() ? 0 : [...TWP].filter(k => { const [a, b] = k.split(':'); return ids.has(+a) && !HIDE_TWINS.has(+a) && P(+a).reads[b] !== undefined; }).length); };
 const isRead = (sid, n) => P(sid).reads[n] !== undefined;
-// Issues read per day. With a universe, only that universe's chapters; without one, everything (the streak and daily goal).
+// Issues read per day. With a universe, only that universe's chapters; without one, everything (the streak).
 function allDays(u) { const m = {}, vis = new Set((u ? uniCh(u) : chapters).map(c => String(c.id))); for (const sid in prog) { if (!vis.has(sid)) continue; for (const k in prog[sid].reads) { if (TWP.has(sid + ':' + k)) continue; const d = prog[sid].reads[k]; if (d) m[d] = (m[d] || 0) + 1; } } return m; }
 const curChapter = (e = era) => onNow(eraCh(e));
 const issues = sid => (cat[sid] || []).filter(r => r[0] === 'i' && !hid(sid, r[1]));
@@ -679,23 +676,14 @@ function home() {
   // this week, Monday to Sunday, in this universe
   const mon = monday(new Date()), wk = [];
   for (let i = 0; i < 7; i++) { const k = iso(addDays(mon, i)); wk.push([k, mu[k] || 0]); }
-  // The goal ring, the week, the era's pace and the forecast count this universe against its own goal; only the streak counts every universe.
-  const wsum = wk.reduce((a, x) => a + x[1], 0), goal = goalFor(), s = streakFrom(m), t = mu[today()] || 0;
-  let hit = 0; for (let i = 0; i < 7; i++) { const k = iso(addDays(new Date(), -i)); if (goal && (mu[k] || 0) >= goal) hit++; }
-  const ep = etot / guide * 100, f = chapterForecast(mu)[0], rp = recentPace(mu);
-  const R = 54, C = 2 * Math.PI * R, pct = goal ? Math.min(1, t / goal) : 0, un = multiUni() ? uniName() + ' ' : '';
-  const ring = `<button class="tile gring${goal && t >= goal ? ' met' : ''}" data-act="goalset" data-u="${uni()}" aria-label="Today ${t} of ${goal || 'no'} ${esc(un)}goal. Change goal">
-    <span class="rw"><svg viewBox="0 0 130 130" aria-hidden="true"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs><circle cx="65" cy="65" r="${R}" class="rb"/><circle cx="65" cy="65" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - pct)}"/></svg>
-    <span class="rn"><b>${fmt(t)}</b><small>${goal ? 'of ' + fmt(goal) : 'today'}</small></span></span>
-    <span class="gl1">${goal && t >= goal ? 'Goal hit' : esc(un) + 'goal'}</span><small>${goal ? t >= goal ? fmt(t - goal) + ' past it today' : fmt(goal - t) + ' to go today' : 'Tap to set one'}</small></button>`;
-  const streakT = `<button class="tile stk" data-act="nav" data-h="stats"><span class="th"><span>Streak</span><span class="flame">${I.flame}</span></span><span class="big"><b>${fmt(s)}</b> ${s === 1 ? 'day' : 'days'}</span>${goal ? `<small>Goal met ${hit} of the last 7</small>` : ''}</button>`;
+  // The week counts this universe; the streak counts every universe.
+  const wsum = wk.reduce((a, x) => a + x[1], 0), s = streakFrom(m);
+  const streakT = `<button class="tile stk" data-act="nav" data-h="stats"><span class="th"><span>Streak</span><span class="flame">${I.flame}</span></span><span class="big"><b>${fmt(s)}</b> ${s === 1 ? 'day' : 'days'}</span></button>`;
   const weekT = `<button class="tile wkt" data-act="nav" data-h="stats"><span class="th"><span>This week</span><b>${fmt(wsum)}</b></span>${spines(wk.map(x => x[0]))}</button>`;
   const lb = longbox(cur);
   return `${appbar('', '', true)}${multiUni() ? eraSwitch() : ''}
   ${banner()}${hero}
-  <div class="bento">${ring}<div class="bcol">${streakT}${weekT}</div>
-  </div>
-  ${f ? `<p class="fc">At ${rp.pace.toFixed(1)} a day, your ${rp.span >= 30 ? '30-day' : 'recent'} average, ${esc(chLabel(f.c))} wraps up around ${esc(shortDate(f.date))}.</p>` : ''}
+  <div class="bento">${streakT}${weekT}</div>
   ${qh}
   ${lb}
   ${diary()}
@@ -815,9 +803,8 @@ function nextBar() {
 }
 const arcCount = sid => { if (!cat[sid]) return '—'; const rd = P(sid).reads, L = [...arcs(sid).values()]; return `${fmt(L.filter(a => a.iss.length && a.iss.every(r => rd[r[1]] !== undefined)).length)}<span> / ${fmt(L.length)}</span>`; };
 function chStats(c) {
-  const r = readCount(c.id), p = r / c.total * 100, done = r >= c.total;
-  const f = done ? null : chapterForecast(allDays(uniOf(c)), eraCh(eraOf(c))).find(x => x.c === c);
-  return `<p class="csum">${esc(c.summary)}</p><div class="panel cstat"><div class="cs3"><div><small>Read</small><b class="prog">${fmt(r)}<span> / ${fmt(c.total)}</span></b></div><div><small>Arcs finished</small><b class="arcn">${arcCount(c.id)}</b></div><div><small>${done ? 'Finished' : 'Done around'}</small><b>${done ? 'Yes' : f ? esc(shortDate(f.date)) : '—'}</b></div></div><div class="meter"><i style="width:${p}%"></i></div></div>`;
+  const r = readCount(c.id), p = r / c.total * 100;
+  return `<p class="csum">${esc(c.summary)}</p><div class="panel cstat"><div class="cs2"><div><small>Read</small><b class="prog">${fmt(r)}<span> / ${fmt(c.total)}</span></b></div><div><small>Arcs finished</small><b class="arcn">${arcCount(c.id)}</b></div></div><div class="meter"><i style="width:${p}%"></i></div></div>`;
 }
 function chapterView(sid, focus) {
   const c = chById[sid]; if (!c) return home();
@@ -889,21 +876,6 @@ function results() {
 }
 
 
-/* ================= forecast ================= */
-// Recent pace: issues per day over the last 30 days, counted from your first reading day if that's sooner.
-function recentPace(m) {
-  const days = Object.keys(m).sort(); if (!days.length) return { pace: 0, span: 0 };
-  const span = Math.min(30, Math.round((parse(today()) - parse(days[0])) / 864e5) + 1);
-  let n = 0; for (let i = 0; i < span; i++) n += m[iso(addDays(new Date(), -i))] || 0;
-  return { pace: span ? n / span : 0, span };
-}
-function chapterForecast(m, list = eraCh()) { // projected finish date for every unfinished chapter: the one you're on, the ones after it, then anything left behind
-  const { pace } = recentPace(m); if (!(pace > 0)) return [];
-  const at = list.indexOf(onNow(list)); if (at > 0) list = [...list.slice(at), ...list.slice(0, at)];
-  let left = 0; const out = [], seen = new Set(list.map(c => c.id));
-  for (const c of list) { let l = c.total - readCount(c.id); if (!isPre(c)) l -= (TWS[c.id] || []).filter(([n, os]) => seen.has(os) && !HIDE_TWINS.has(os) && P(c.id).reads[n] === undefined).length; if (l <= 0) continue; left += l; out.push({ c, left: l, date: iso(addDays(new Date(), Math.ceil(left / pace))) }); }
-  return out;
-}
 const shortDate = d => { const x = parse(d); return APM[x.getMonth()] + ' ' + x.getDate() + (x.getFullYear() !== new Date().getFullYear() ? ', ' + x.getFullYear() : ''); };
 
 
@@ -947,32 +919,20 @@ function computeStats() {
   for (const d of Object.keys(ma).sort()) { run = prev && iso(addDays(parse(prev), 1)) === d ? run + 1 : 1; best = Math.max(best, run); prev = d; }
   S.longest = best;
   S.readingDays = days.length;
-  S.perDay = days.length ? S.all / days.length : 0;
-  let l7 = 0, l30 = 0; for (let i = 0; i < 30; i++) { const v = m[iso(addDays(new Date(), -i))] || 0; l30 += v; if (i < 7) l7 += v; }
-  S.avg7 = l7 / 7; S.avg30 = l30 / 30;
   const bd = Object.entries(m).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0]; S.bestDay = bd;
   const wk = {}, mo = {};
   for (const [d, v] of Object.entries(m)) { const w = iso(monday(parse(d))); wk[w] = (wk[w] || 0) + v; const k = d.slice(0, 7); mo[k] = (mo[k] || 0) + v; }
   S.bestWeek = Object.entries(wk).sort((a, b) => b[1] - a[1])[0];
   S.bestMonth = Object.entries(mo).sort((a, b) => b[1] - a[1])[0];
-  const tw = iso(monday(new Date())), lw = iso(addDays(monday(new Date()), -7));
-  S.thisWeek = wk[tw] || 0; S.lastWeek = wk[lw] || 0;
-  const dIdx = (new Date().getDay() + 6) % 7; S.lastWeekSoFar = 0; for (let i = 0; i <= dIdx; i++) S.lastWeekSoFar += m[iso(addDays(parse(lw), i))] || 0;
+  const tw = iso(monday(new Date()));
+  S.thisWeek = wk[tw] || 0;
   S.thisMonth = mo[t.slice(0, 7)] || 0;
-  const span = days.length ? Math.min(30, Math.round((parse(t) - parse(days[0])) / 864e5) + 1) : 0;
-  let lspan = 0; for (let i = 0; i < span; i++) lspan += m[iso(addDays(new Date(), -i))] || 0;
-  S.spanDays = span; const pace = span ? lspan / span : 0;
-  const cur = planCur(), left = cur.total - readCount(cur.id);
-  S.cur = cur;
-  { const fc = chapterForecast(m, planOrder()); S.eraFinish = S.eras.length < 2 ? [] : uniEras().filter(([k]) => eraCh(k).some(c => readCount(c.id) < c.total)).map(([k, l]) => [l, (fc.filter(x => eraOf(x.c) === k).pop() || {}).date || null]); } S.pace = pace;
-  S.chFinish = pace > 0 && left > 0 ? iso(addDays(new Date(), Math.ceil(left / pace))) : null;
-  S.guideFinish = pace > 0 && guide > S.etot ? iso(addDays(new Date(), Math.ceil((guide - S.etot) / pace))) : null;
+  S.cur = planCur(); const cur = S.cur;
   S.dow = [0, 0, 0, 0, 0, 0, 0]; for (const [d, v] of Object.entries(m)) S.dow[(parse(d).getDay() + 6) % 7] += v;
   // weekday averages: total on that weekday over how many of that weekday have passed since the first reading day
   S.dowAvg = S.dow.map((v, i) => { if (!days.length) return 0; let n = 0; for (let d = parse(days[0]); iso(d) <= t; d = addDays(d, 1)) if ((d.getDay() + 6) % 7 === i) n++; return n ? v / n : 0; });
   S.weeks = []; for (let i = 15; i >= 0; i--) { const k = iso(addDays(monday(new Date()), -7 * i)); S.weeks.push([k, wk[k] || 0]); }
   S.days30 = []; for (let i = 29; i >= 0; i--) { const k = iso(addDays(new Date(), -i)); S.days30.push([k, m[k] || 0]); }
-  S.goal = goalFor(); S.goalHit30 = S.goal ? S.days30.filter(x => x[1] >= S.goal).length : 0;
   // every streak (all universes), longest first
   { const runs = []; let st = null, pv = null, n = 0;
     for (const d of Object.keys(ma).sort()) { if (pv && iso(addDays(parse(pv), 1)) === d) n++; else { if (st) runs.push({ start: st, end: pv, len: n }); st = d; n = 1; } pv = d; }
@@ -1012,8 +972,8 @@ function heatmap(m, u = '') {
   const ds = Object.keys(m).sort(), first = ds.length ? monday(parse(ds[0])) : monday(new Date());
   const since = Math.round((monday(new Date()) - first) / 6048e5) + 1;
   const weeks = Math.max(12, Math.min(26, since + 1)), start = addDays(monday(new Date()), -7 * (weeks - 1)), t = today();
-  const set = goalFor(), goal = set || 30; // shades follow this universe's daily goal: a full-strength square means you hit it
-  const lvl = v => !v ? '' : v < goal * .25 ? 'l1' : v < goal * .6 ? 'l2' : v < goal ? 'l3' : 'l4';
+  const full = 30; // issues in a day for a full-strength square
+  const lvl = v => !v ? '' : v < full * .25 ? 'l1' : v < full * .6 ? 'l2' : v < full ? 'l3' : 'l4';
   let cells = '', months = '', lastMo = -1;
   for (let w = 0; w < weeks; w++) {
     const wd = addDays(start, w * 7), mo = wd.getMonth();
@@ -1027,7 +987,7 @@ function heatmap(m, u = '') {
   return `<div class="hmw"><div class="hmm" style="grid-template-columns:repeat(${weeks},minmax(0,1fr))">${months}</div>
     <div class="hmb"><div class="hmd"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span></span></div>
     <div class="heat" role="group" aria-label="Issues read per day over the last ${weeks} weeks">${cells}</div></div>
-    <div class="heatk"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${set ? 'Goal hit' : fmt(goal) + '+'}</span></div>
+    <div class="heatk"><span>Less</span><i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>${full}+</span></div>
     ${bd ? `<p class="hmn">Busiest day: <b>${esc(longDate(bd[0]))}</b>, ${plural(bd[1], 'issue')}. Tap any square to see what you read.</p>` : ''}</div>`;
 }
 function daySheet(d, u = '', retried = false) {
@@ -1044,23 +1004,22 @@ function daySheet(d, u = '', retried = false) {
 }
 
 /* ================= stats pieces (4.1) ================= */
-/* Column chart: one bar per value, a dashed goal line, the last bar lit. Labels under the first, middle and last bars. */
-function colChart(vals, { goal = 0, labels = [], lit = 'last', h = 120, unit = 'issues', fmtV = fmt } = {}) {
-  const mx = Math.max(1, goal * 1.08, ...vals.map(v => v[1])), n = vals.length;
-  const gl = goal ? `<i class="cgl" style="bottom:${goal / mx * 100}%"><span>Goal ${fmtV(goal)}</span></i>` : '';
-  return `<div class="cch" style="--h:${h}px"><div class="cbars" role="img" aria-label="${esc(vals.map(v => v[2] || v[0]).slice(-3).join(', '))}">${gl}${vals.map((v, i) => `<i class="${(lit === 'last' && i === n - 1) || (lit === 'max' && v[1] === mx) ? 'lit' : goal && v[1] >= goal ? 'hit' : ''}" style="height:${v[1] ? Math.max(3, v[1] / mx * 100) : 0}%" title="${esc((v[2] || v[0]) + ': ' + fmtV(v[1]) + ' ' + unit)}"></i>`).join('')}</div>
+/* Column chart: one bar per value, the last bar lit. Labels under the first, middle and last bars. */
+function colChart(vals, { labels = [], lit = 'last', h = 120, unit = 'issues', fmtV = fmt } = {}) {
+  const mx = Math.max(1, ...vals.map(v => v[1])), n = vals.length;
+  return `<div class="cch" style="--h:${h}px"><div class="cbars" role="img" aria-label="${esc(vals.map(v => v[2] || v[0]).slice(-3).join(', '))}">${vals.map((v, i) => `<i class="${(lit === 'last' && i === n - 1) || (lit === 'max' && v[1] === mx) ? 'lit' : ''}" style="height:${v[1] ? Math.max(3, v[1] / mx * 100) : 0}%" title="${esc((v[2] || v[0]) + ': ' + fmtV(v[1]) + ' ' + unit)}"></i>`).join('')}</div>
     <div class="clab" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${vals.map((v, i) => `<span>${labels[i] || ''}</span>`).join('')}</div></div>`;
 }
-/* Area chart of weekly totals, with the goal's weekly equivalent as a dashed line. */
-function areaChart(vals, goal) {
-  const W = 320, H = 120, mx = Math.max(1, goal * 1.1, ...vals.map(v => v[1])), n = vals.length;
+/* Area chart of weekly totals. */
+function areaChart(vals) {
+  const W = 320, H = 120, mx = Math.max(1, ...vals.map(v => v[1])), n = vals.length;
   const pt = (v, i) => [(i / (n - 1)) * W, H - 6 - (v / mx) * (H - 16)];
   const ps = vals.map((v, i) => pt(v[1], i)), line = ps.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  const last = ps[n - 1], gy = H - 6 - (goal / mx) * (H - 16);
+  const last = ps[n - 1];
   return `<svg class="area" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Issues read per week, last ${n} weeks"><defs><linearGradient id="arf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--red)" stop-opacity=".42"/><stop offset="1" stop-color="var(--red)" stop-opacity="0"/></linearGradient><linearGradient id="arl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--amber)"/><stop offset="1" stop-color="var(--red)"/></linearGradient></defs>
-    ${goal ? `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" class="agl"/>` : ''}<path d="${line} L${W} ${H} L0 ${H}Z" fill="url(#arf)"/><path d="${line}" fill="none" stroke="url(#arl)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="${line} L${W} ${H} L0 ${H}Z" fill="url(#arf)"/><path d="${line}" fill="none" stroke="url(#arl)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     <circle cx="${last[0]}" cy="${last[1]}" r="4" class="adot"/></svg>
-    <div class="alab"><span>${esc(shortDate(vals[0][0]))}</span>${goal ? `<span class="ag">Goal ${fmt(goal)} a week</span>` : ''}<span>This week</span></div>`;
+    <div class="alab"><span>${esc(shortDate(vals[0][0]))}</span><span>This week</span></div>`;
 }
 /* A small round avatar: initials on a color (the character's color, or one picked from the name). */
 const AV = ['#ff4d5a', '#ffb347', '#6fa8ff', '#5ee0a0', '#e0458a', '#b36bff', '#ff8a3d', '#4fc3d9'];
@@ -1104,9 +1063,9 @@ function streakPanel(S) {
 }
 /* Wrapped as story cards you swipe through. */
 function storyCards(W) {
-  const c = W.mainCh, diff = W.tot - W.prev, card = (cls, inner, cc = c, hue = '') => `<section class="story cover ${cls}" style="${coverStyle(cc)}${hue ? ';--sh:' + hue : ''}">${coverArt(cc)}<div class="sin">${inner}</div></section>`;
+  const c = W.mainCh, card = (cls, inner, cc = c, hue = '') => `<section class="story cover ${cls}" style="${coverStyle(cc)}${hue ? ';--sh:' + hue : ''}">${coverArt(cc)}<div class="sin">${inner}</div></section>`;
   const k = `<span class="sk2">Longbox Wrapped${multiUni() ? ' · ' + esc(uniName()) : ''} · ${esc(monthName(W.mk))}</span>`;
-  const cards = [card('s1', `${k}<span class="slab">You read</span><b class="sbig">${fmt(W.tot)}</b><span class="slab">issues${W.prev ? ` · ${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last month` : ''}</span>`),
+  const cards = [card('s1', `${k}<span class="slab">You read</span><b class="sbig">${fmt(W.tot)}</b><span class="slab">issues</span>`),
     card('s2', `${k}<span class="slab">Your rhythm</span><div class="sgrid"><div><b>${W.readingDays}</b><span>reading days</span></div><div><b>${W.longest}</b><span>longest streak</span></div><div><b>${W.best ? W.best[1] : 0}</b><span>best day${W.best ? ', ' + esc(short(W.best[0])) : ''}</span></div><div><b>${W.arcsFin}</b><span>arcs finished</span></div></div>`)];
   if (W.topChar) cards.push(card('s3', `${k}<span class="slab">Most-read character</span><b class="sname">${esc(W.topChar[0])}</b><span class="slab">${plural(W.topChar[1], 'issue')}</span>`, c, W.topCharHue));
   if (W.topWriter) cards.push(card('s4', `${k}<span class="slab">Most-read writer</span><b class="sname">${esc(W.topWriter[0])}</b><span class="slab">${plural(W.topWriter[1], 'issue')}</span>`, c, hueOf(W.topWriter[0])));
@@ -1118,45 +1077,28 @@ document.addEventListener('scroll', e => { const s = e.target; if (!s || s.id !=
 
 function statsView() {
   const S = computeStats();
-  const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['pace', 'Pace'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
+  const tabs = [['overview', 'Overview'], ['wrapped', 'Wrapped'], ['history', 'History'], ['people', 'People'], ['universe', 'Universe'], ['milestones', 'Milestones']];
   let body = '';
   const needAll = ['people', 'universe', 'wrapped', 'milestones'].includes(statTab) && !allLoaded;
   if (needAll) body = loadAllWait('Adding up every chapter');
   else if (statTab === 'wrapped') body = wrappedView();
   else if (statTab === 'overview') {
-    const diff = S.thisWeek - S.lastWeekSoFar, pct = S.etot / S.guide * 100, gname = isInd(S.cur) ? 'Whole universe' : uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
+    const pct = S.etot / S.guide * 100, gname = isInd(S.cur) ? 'Whole universe' : uni() === 'sw' ? 'Star Wars order' : uni() === 'dc' ? 'DC guide' : preHidden() ? (eraCh('ult').length ? 'Modern and Ultimate' : 'Modern era') : 'Whole guide';
     body = `<section class="panel ohero"><span class="ok">${multiUni() ? esc(uniName()) + ' · ' : ''}${esc(gname)}</span>
       <div class="obig"><b>${pct < 10 ? pct.toFixed(1) : pct.toFixed(0)}<small>%</small></b><span>${fmt(S.etot)} of ${fmt(S.guide)} issues</span></div>
-      <div class="meter big"><i style="width:${Math.min(100, pct)}%"></i></div>
-      <p class="ofc">${S.guideFinish ? `At ${S.pace.toFixed(1)} a day you finish around <b>${esc(longDate(S.guideFinish))}</b>.` : 'Read a few days to see when you finish.'}${S.chFinish ? ` ${esc(chLabel(S.cur))} wraps up ${esc(shortDate(S.chFinish))}.` : ''}</p></section>
-    <section class="panel ostrip"><div><small>Today</small><b>${fmt(S.today)}</b><span>${S.goal ? 'of ' + fmt(S.goal) : 'issues'}</span></div><div><small>This week</small><b>${fmt(S.thisWeek)}</b><span class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : ''}${fmt(diff)} vs. last</span></div><div><small>Streak</small><b>${fmt(S.streak)}</b><span>best ${fmt(S.longest)}</span></div><div><small>Per day</small><b>${S.avg7.toFixed(0)}</b><span>last 7</span></div></section>
-    <section class="panel"><div class="ph"><h3>Last 30 days</h3><span>${S.goal ? `Goal hit ${S.goalHit30} of 30` : fmt(S.days30.reduce((a, x) => a + x[1], 0)) + ' issues'}</span></div>${colChart(S.days30.map(([d, v]) => [d, v, longDate(d)]), { goal: S.goal, labels: S.days30.map(([d], i) => i === 29 ? 'Today' : i % 7 === 1 ? APM[parse(d).getMonth()].replace('.', '') + ' ' + parse(d).getDate() : '') })}</section>
+      <div class="meter big"><i style="width:${Math.min(100, pct)}%"></i></div></section>
+    <section class="panel ostrip"><div><small>Today</small><b>${fmt(S.today)}</b><span>issues</span></div><div><small>This week</small><b>${fmt(S.thisWeek)}</b><span>issues</span></div><div><small>This month</small><b>${fmt(S.thisMonth)}</b><span>issues</span></div><div><small>Streak</small><b>${fmt(S.streak)}</b><span>best ${fmt(S.longest)}</span></div></section>
+    <section class="panel"><div class="ph"><h3>Last 30 days</h3><span>${fmt(S.days30.reduce((a, x) => a + x[1], 0))} issues</span></div>${colChart(S.days30.map(([d, v]) => [d, v, longDate(d)]), { labels: S.days30.map(([d], i) => i === 29 ? 'Today' : i % 7 === 1 ? APM[parse(d).getMonth()].replace('.', '') + ' ' + parse(d).getDate() : '') })}</section>
     <section class="panel"><h3>Reading calendar</h3><p class="k">Each square is one day${multiUni() ? ` of ${uniName()} reading` : ''}. Columns run Monday to Sunday.</p>${heatmap(S.m, multiUni() ? uni() : '')}</section>
     ${S.eras.length > 1 ? `<section class="panel"><h3>By era</h3><div class="rows">${S.eras.map(([l, r, t, d, n]) => hbar(esc(l) + ` <small style="color:var(--dim)">· ${d} of ${n} chapters done</small>`, r, t, fmt(r) + ' / ' + fmt(t))).join('')}</div></section>` : ''}
     <section class="panel"><h3>Chapters</h3><div class="chrows">${planOrder().filter(c => readCount(c.id) > 0 || c === S.cur).map(c => { const r = readCount(c.id), p = r / c.total * 100; return `<button class="chr" data-act="nav" data-h="ch-${c.id}"><span class="cth cover" style="${coverStyle(c)}">${coverArt(c)}</span><span class="cn"><b>${esc(chList(c))}</b><span class="meter"><i style="width:${p}%"></i></span></span><span class="cp">${p >= 99.95 ? 'Done' : fmt(r) + '<small> / ' + fmt(c.total) + '</small>'}</span></button>`; }).join('')}</div></section>`;
-  } else if (statTab === 'pace') {
-    const dmax = Math.max(1, ...S.dowAvg), topD = S.dowAvg.indexOf(dmax), R = 34, C = 2 * Math.PI * R;
-    body = `<section class="panel"><div class="ph"><h3>Weekly pace</h3><span>${fmt(S.thisWeek)} this week</span></div>${areaChart(S.weeks, S.goal * 7)}</section>
+  } else if (statTab === 'history') {
+    const dmax = Math.max(1, ...S.dowAvg), topD = S.dowAvg.indexOf(dmax);
+    body = `<section class="panel"><div class="ph"><h3>Week by week</h3><span>${fmt(S.thisWeek)} this week</span></div>${areaChart(S.weeks)}</section>
     <div class="figs pb">${[[S.bestDay, 'Best day', x => esc(longDate(x[0]))], [S.bestWeek, 'Best week', x => esc(weekLabel(x[0]))], [S.bestMonth, 'Best month', x => esc(monthLabel(x[0]))]].map(([x, l, f]) => `<div class="fig"><span class="fl">${l}</span><b>${x ? fmt(x[1]) : '—'}</b><span>${x ? f(x) : 'None yet'}</span></div>`).join('')}
-      ${S.goal ? `<div class="fig gfig"><span class="fl">Goal, last 30 days</span><span class="mring"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${R}" class="rb"/><circle cx="40" cy="40" r="${R}" class="rf" style="stroke-dasharray:${C};stroke-dashoffset:${C * (1 - S.goalHit30 / 30)}"/></svg><b>${S.goalHit30}</b></span><span>days hit</span></div>` : `<div class="fig"><span class="fl">Reading days</span><b>${fmt(S.readingDays)}</b><span>all time</span></div>`}</div>
+      <div class="fig"><span class="fl">Reading days</span><b>${fmt(S.readingDays)}</b><span>all time</span></div></div>
     <section class="panel"><div class="ph"><h3>By weekday</h3><span>${esc(['Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays', 'Sundays'][topD])} are biggest</span></div>${colChart(S.dowAvg.map((v, i) => [DOW[i], v, DOW[i] + ' average']), { labels: DOW.map(d => d.slice(0, 1)), lit: 'max', h: 100, unit: 'a day on average', fmtV: v => v.toFixed(1) })}</section>
     ${streakPanel(S)}
-    <section class="panel"><h3>Pace</h3>
-      ${kv('This week', `${S.thisWeek} <small>(last week ${S.lastWeek})</small>`)}
-      ${kv('This month', fmt(S.thisMonth))}
-      ${kv('Daily average, last 7 days', S.avg7.toFixed(1))}
-      ${kv('Daily average, last 30 days', S.avg30.toFixed(1))}
-      ${kv('Average per reading day', S.perDay.toFixed(1))}</section>
-    <section class="panel"><h3>At this pace</h3><p class="k">Based on your average of ${S.pace.toFixed(1)}${multiUni() ? ' ' + uniName() + ' issues' : ''} a day over the last ${plural(S.spanDays, 'day')}.</p>
-      ${kv(`Finish ${esc(chLabel(S.cur))}`, S.chFinish ? esc(longDate(S.chFinish)) : '—')}
-      ${S.eraFinish.filter(([l]) => l !== chLabel(S.cur)).map(([l, d]) => kv(`Finish ${l}`, d ? esc(longDate(d)) : '—')).join('')}
-      ${kv('Finish ' + guideName(), S.guideFinish ? esc(longDate(S.guideFinish)) : '—')}
-      ${kv('Issues left in ' + (uni() === 'marvel' ? 'the guide' : guideName()), fmt(S.guide - S.etot))}</section>
-    ${(() => { const f = chapterForecast(S.m, planOrder()); if (!f.length) return ''; const left = S.guide - S.etot;
-      const need = d => Math.ceil(left / Math.max(1, Math.round((parse(d) - parse(today())) / 864e5)));
-      const y = new Date().getFullYear(), tg = [[`${y + 1}-06-30`, 'By June 30, ' + (y + 1)], [`${y + 1}-12-31`, 'By the end of ' + (y + 1)], [`${y + 2}-12-31`, 'By the end of ' + (y + 2)]].filter(([d]) => d > today());
-      return `<section class="panel"><h3>Chapter by chapter</h3><p class="k">When you'd finish each chapter at ${S.pace.toFixed(1)} a day, reading on from ${esc(chAbbr(S.cur))}${planOrder().slice(0, planOrder().indexOf(S.cur)).some(c => readCount(c.id) < c.total) ? ' and then going back for anything before it' : ''}.</p>${f.map(x => kv(esc(chList(x.c)), `${esc(shortDate(x.date))} <small>· ${fmt(x.left)} left</small>`)).join('')}</section>
-      <section class="panel"><h3>To finish ${guideName()}</h3><p class="k">Issues a day you'd need from today.</p>${tg.map(([d, l]) => kv(l, `${fmt(need(d))} a day`)).join('')}</section>`; })()}
 `;
   } else if (statTab === 'people') {
     body = peopleView();
@@ -1170,7 +1112,7 @@ function statsView() {
       ${S.events.filter(e => !e.read).length ? `<p class="k" style="margin:12px 0 0">Still ahead: ${esc(S.events.filter(e => !e.read).map(e => e.name).join(', '))}.</p>` : ''}</section>`}`;
   } else {
     const all = S.all;
-    body = `${S.nextMs ? `<section class="panel"><h3>Next milestone</h3>${kv('Issue ' + fmt(S.nextMs), plural(S.nextMs - all, 'issue') + ' to go')}${S.pace > 0 ? kv('Expected', esc(longDate(iso(addDays(new Date(), Math.ceil((S.nextMs - all) / S.pace)))))) : ''}<div class="meter" style="margin-top:10px"><i style="width:${all / S.nextMs * 100}%"></i></div></section>` : ''}
+    body = `${S.nextMs ? `<section class="panel"><h3>Next milestone</h3>${kv('Issue ' + fmt(S.nextMs), plural(S.nextMs - all, 'issue') + ' to go')}<div class="meter" style="margin-top:10px"><i style="width:${all / S.nextMs * 100}%"></i></div></section>` : ''}
     ${(() => { const bg = badgeGrid(S, allLoaded ? peopleStats() : null); return `<section class="panel"><div class="ph"><h3>Badges</h3><span>${bg.on} of ${bg.total} unlocked</span></div>${bg.html}</section>`; })()}
     <section class="panel"><h3>Milestone log</h3>${S.ms.map(x => `<div class="ml"><span class="dot${x.ch ? ' c' : ''}"></span><span>${esc(x.label)}</span><span>${esc(short(x.date))}</span></div>`).join('') || '<p class="k">Your first issue unlocks the first milestone.</p>'}</section>`;
   }
@@ -1192,7 +1134,6 @@ function settingsView() {
   return `<header class="appbar"><button class="ibtn plain" data-act="back" aria-label="Back">${I.back}</button><div class="ptitle"><h1>Settings</h1></div></header>
   ${banner()}
   <section class="panel"><h3>Account</h3>${acct}</section>
-  <section class="panel"><h3>${multiUni() ? 'Daily goals' : 'Daily goal'}</h3>${multiUni() ? '<p class="k" style="margin:0 0 12px">Each universe has its own goal. The streak still counts any reading.</p>' : ''}${(multiUni() ? uniList() : [[uni(), 'Issues per day']]).map(([k, l]) => `<button class="row tog" data-act="goalset" data-u="${k}"><span><b>${esc(multiUni() ? l : 'Issues per day')}</b><small>${goalFor(k) ? fmt(goalFor(k)) + ' issues a day' : 'No goal set'}</small></span>${I.chev}</button>`).join('')}</section>
   <section class="panel"><h3>Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${[['system', 'System'], ['dark', 'Dark'], ['black', 'Black'], ['light', 'Light']].map(([k, l]) => `<button role="radio" aria-checked="${th === k}" class="${th === k ? 'on' : ''}" data-act="theme" data-t="${k}">${l}</button>`).join('')}</div><p class="phint">Black turns the background fully off on your phone's AMOLED screen.</p>
     <button class="row tog" data-act="haptics" role="switch" aria-checked="${hapticsOn()}"><span><b>Haptics</b><small>A short buzz when you check off an issue or finish an arc</small></span><i class="sw${hapticsOn() ? ' on' : ''}"></i></button>
     <button class="row tog" data-act="ambtog" role="switch" aria-checked="${ambOn()}"><span><b>Chapter color</b><small>Tint every screen with the art of the chapter you're reading</small></span><i class="sw${ambOn() ? ' on' : ''}"></i></button></section>
@@ -1208,7 +1149,7 @@ function settingsView() {
 
 /* ================= settings (synced) ================= */
 // hidePre starts on (Kyle hid Pre-Modern on Nov. 29, 2026); the Settings switch saves his choice for every device.
-let appSettings = (() => { try { return { goal: 40, hidePre: true, ...JSON.parse(localStorage.getItem('rt-settings') || '{}') }; } catch (e) { return { goal: 40, hidePre: true }; } })();
+let appSettings = (() => { try { return { hidePre: true, ...JSON.parse(localStorage.getItem('rt-settings') || '{}') }; } catch (e) { return { hidePre: true }; } })();
 /* Sends only the settings that changed and merges them, like every other save, so a device with old settings can't undo newer ones. */
 function saveSettings(patch) {
   try { localStorage.setItem('rt-settings', JSON.stringify(appSettings)); } catch (e) { }
@@ -1229,18 +1170,16 @@ function confetti(n = 70) {
 }
 let justDone = '';
 function beforeState(sid, ns) {
-  const m = allDays(uniOf(chById[sid])), rd = P(sid).reads;
+  const rd = P(sid).reads;
   const arcsDone = new Set(); for (const g of groups(sid)) if (g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) arcsDone.add(g.gi);
-  return { today: m[today()] || 0, arcsDone, chDone: readCount(sid) >= chById[sid].total };
+  return { arcsDone, chDone: readCount(sid) >= chById[sid].total };
 }
 function afterChange(sid, b) {
-  const gu = uniOf(chById[sid]), t = (allDays(gu)[today()] || 0), goal = goalFor(gu);
   const rd = P(sid).reads; let finished = null;
   for (const g of groups(sid)) if (g.a && !b.arcsDone.has(g.gi) && g.iss.length && g.iss.every(x => rd[x[1]] !== undefined)) { finished = g; break; }
   const chNow = readCount(sid) >= chById[sid].total;
   if (chNow && !b.chDone) { buzz([20, 60, 20, 60, 40]); chapterCelebration(sid); confetti(120); return; }
   if (finished) { justDone = sid + '-' + finished.gi; setTimeout(() => { justDone = ''; }, 1800); const whole = arcDone(sid, finished); if (!patchChapter(sid, g => g === finished || (finished.parts && g.parts === finished.parts))) render(); if (whole) { confetti(40); buzz([14, 50, 14]); } setTimeout(() => toast((whole ? 'Arc finished: ' : partOf(finished) + ' finished: ') + (finished.a[2] || finished.a[1]), true), 50); }
-  if (goal && b.today < goal && t >= goal) { confetti(90); setTimeout(() => toast((multiUni() ? uniName(gu) + ' goal hit: ' : 'Daily goal hit: ') + t + ' issues today.', true), finished ? 2200 : 50); }
 }
 function chapterCelebration(sid) {
   const c = chById[sid], rd = P(sid).reads, ds = Object.values(rd).filter(Boolean).sort();
@@ -1357,15 +1296,6 @@ function timeline(full, e = era) {
   </section>`;
 }
 
-/* ================= goal sheet ================= */
-function goalSheet(u = uni()) {
-  const cur = goalFor(u), nm = multiUni() ? uniName(u) + ' daily goal' : 'Daily goal';
-  openSheet(`<h3>${esc(nm)}</h3><p>How many ${multiUni() ? esc(uniName(u)) + ' ' : ''}issues do you want to read each day? It syncs to your other devices.</p>
-    <div class="field"><label for="goalin">Issues per day</label><input id="goalin" type="number" inputmode="numeric" min="1" max="300" value="${cur || (u === 'marvel' ? 40 : 10)}" data-u="${u}"></div>
-    <div class="row" style="margin-bottom:10px">${[10, 20, 30, 40, 50, 60].map(v => `<button class="chip" data-act="goalpick" data-v="${v}">${v}</button>`).join('')}</div>
-    <button class="btn red" style="width:100%;margin-bottom:8px" data-act="goalsave">Save goal</button>${cur ? '<button class="opt" data-act="goaloff">Turn this goal off</button>' : ''}<button class="opt" data-act="closesheet">Cancel</button>`);
-}
-
 /* ================= mark up to here ================= */
 function markUpTo(sid, n, d) {
   if (!guard()) return; const b = beforeState(sid); snapshot(sid);
@@ -1381,7 +1311,6 @@ function monthStats(mk) { // one universe's month; the longest streak counts eve
   const tot = days.reduce((a, x) => a + x[1], 0), best = days.sort((a, b) => b[1] - a[1])[0];
   let longest = 0, run = 0; const [y, mo] = mk.split('-').map(Number); const dim = new Date(y, mo, 0).getDate();
   for (let d = 1; d <= dim; d++) { if (ma[mk + '-' + pad(d)]) { run++; longest = Math.max(longest, run); } else run = 0; }
-  const prevK = iso(new Date(y, mo - 2, 1)).slice(0, 7); const prev = Object.entries(m).filter(([d]) => d.startsWith(prevK)).reduce((a, x) => a + x[1], 0);
   const ch = {}, wr = {}, chap = {}; let arcsFin = [], chFin = [];
   for (const c of uniCh()) {
     const rd = P(c.id).reads; if (!cat[c.id]) continue;
@@ -1392,7 +1321,7 @@ function monthStats(mk) { // one universe's month; the longest streak counts eve
   const top = o => { const e = Object.entries(o).sort((a, b) => b[1] - a[1])[0]; return e; };
   const tc = top(ch), tw = top(wr), mainCh = top(chap);
   const topArc = [...arcsFin].sort((a, b) => b.iss.length - a.iss.length)[0];
-  return { mk, tot, readingDays: days.length, best, longest, prev, arcsFin: arcsFin.length, chFin, topArc, topCharHue: tc ? charHue(+tc[0]) : '', topChar: tc ? [charName(+tc[0]), tc[1]] : null, topWriter: tw ? [meta.writers[+tw[0]], tw[1]] : null, mainCh: mainCh ? chById[+mainCh[0]] : curChapter() };
+  return { mk, tot, readingDays: days.length, best, longest, arcsFin: arcsFin.length, chFin, topArc, topCharHue: tc ? charHue(+tc[0]) : '', topChar: tc ? [charName(+tc[0]), tc[1]] : null, topWriter: tw ? [meta.writers[+tw[0]], tw[1]] : null, mainCh: mainCh ? chById[+mainCh[0]] : curChapter() };
 }
 const monthName = mk => { const [y, m] = mk.split('-'); return FULLMON[+m - 1] + ' ' + y; };
 function wrappedView() {
@@ -1570,11 +1499,6 @@ document.addEventListener('click', e => {
     case 'savedate': { const v = $('rdate')?.value; if (!v || v > today()) { toast('Pick a date up to today.'); break; } closeSheet(); setDate(s, n, v); break; }
     case 'unmark': closeSheet(); unmark(s, n); break;
     case 'closesheet': closeSheet(); break;
-    case 'goalset': { const gu = b.dataset.u || uni(); if (sheetOpen) { closeSheet(); setTimeout(() => goalSheet(gu), 60); } else goalSheet(gu); break; }
-    case 'goalpick': { const i = $('goalin'); if (i) i.value = b.dataset.v; break; }
-    case 'goalsave': case 'goaloff': { const i = $('goalin'), gu = (i && i.dataset.u) || uni(), v = b.dataset.act === 'goaloff' ? 0 : Math.round(+(i?.value || 0)); if (v && !(v >= 1 && v <= 300)) { toast('Pick a number from 1 to 300.'); break; }
-      const patch = { goals: { [gu]: v } }; if (gu === 'marvel' && v) patch.goal = v; appSettings = { ...appSettings, ...patch, goals: { ...(appSettings.goals || {}), [gu]: v } }; // the old single goal stays in step with Marvel for older installs
-      saveSettings(patch); closeSheet(); render(); toast((multiUni() ? uniName(gu) + ' goal ' : 'Daily goal ') + (v ? 'set to ' + v : 'turned off')); break; }
     case 'markupto': { const v = today(); closeSheet(); markUpTo(s, n, v); break; }
     case 'tlopen': statTab = 'universe'; navTo('stats'); break;
     case 'wrapm': wrapMonth = b.dataset.m; render(); break;

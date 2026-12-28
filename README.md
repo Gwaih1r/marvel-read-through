@@ -43,15 +43,17 @@ The Core and Highly rated labels came out in v4.10.0 because Kyle reads the full
 
 ## Look (4.0, Dec. 7, 2026)
 
-Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, goal ring, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.
+Geist type in sentence case, frosted glass panels and one set of corners (12, 16, 24, 30). The current chapter's art sits blurred behind every screen (`#ambHost`, redrawn only when the chapter changes; Settings > Chapter color turns it off). Home: hero, streak, this week's reads as spines colored by character, next in the pile as covers, the longbox flip-through, and a diary of recently finished arcs.
 
 ## Stats
 
-Stats (4.1): Overview leads with progress through the era and its forecast, a four-number strip, a 30-day chart with the goal line, the calendar and chapters with covers. Pace has a weekly area chart, personal bests, goal days hit, weekday averages and streak history. Universe and People rank characters and writers as leaderboards. Milestones shows badges for issues, streaks, finished arcs, finished chapters and events, and writers you're caught up on (by credited issues). Wrapped is a set of story cards you swipe through.
+Stats (4.1): Overview leads with progress through the era, a four-number strip, a 30-day chart, the calendar and chapters with covers. History has a weekly area chart, personal bests, weekday averages and streak history. Universe and People rank characters and writers as leaderboards. Milestones shows badges for issues, streaks, finished arcs, finished chapters and events, and writers you're caught up on (by credited issues). Wrapped is a set of story cards you swipe through.
 
-Each universe (Marvel, DC, Star Wars, Energon, Massive-Verse) keeps its own stats: progress, pace and forecasts, the reading calendar, personal bests, milestones and Wrapped. Each universe also has its own daily goal (since v3.11.0), set from Settings or by tapping the goal ring; any universe added to `UNIS` later gets one automatically. Only the reading streak counts every universe.
+Each universe (Marvel, DC, Star Wars, Energon, Massive-Verse) keeps its own stats: progress, the reading calendar, personal bests, milestones and Wrapped. Only the reading streak counts every universe.
 
-The chapter you're on is the one you read from last. When it's finished, the app moves to the next unfinished chapter after it, so issues left behind in an older chapter never pull Home back. Forecasts start there too, at your average over the last 30 days. Skipping chapters came out in v4.3.0; a `skipped` list may still sit in `progress/settings` and nothing reads it.
+Daily goals, pace, finish-date forecasts and comparisons with last week or month came out in v4.11.0 (Kyle's call, Dec. 28, 2026): reading is casual, so nothing in the app should say he's behind.
+
+The chapter you're on is the one you read from last. When it's finished, the app moves to the next unfinished chapter after it, so issues left behind in an older chapter never pull Home back. Skipping chapters came out in v4.3.0; a `skipped` list may still sit in `progress/settings` and nothing reads it.
 
 An event counts only its own run: a later miniseries with the same name (House of M 2015, Siege 2015, Secret Invasion 2022) stays out of the event's issue list in data/meta.json.
 
@@ -63,7 +65,7 @@ Firestore collection `progress`, one document per chapter (`c100` to `c129`, `c2
 { "reads": { "268": "2026-11-25" }, "ratings": { "54": 4.5 } }
 ```
 
-`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating. Ratings came out of the app in v4.4.0; the saved ones stay here and in backups, and nothing shows them. `progress/settings` holds `goals` (issues a day per universe key, e.g. `{ "marvel": 40, "dc": 15 }`; 0 or missing is off), the older single `goal` (kept in step with Marvel for installs before v3.11.0) and `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents).
+`reads` maps the guide's issue number to the date it was read. `ratings` maps an arc's index in the chapter file to a star rating. Ratings came out of the app in v4.4.0; the saved ones stay here and in backups, and nothing shows them. `progress/settings` holds `hidePre` (whether the Pre-Modern era is hidden; hiding never touches its progress documents). Old `goals` and `goal` values may still sit there and nothing reads them.
 
 Firestore collection `private`, readable only by the owner's account: `c101` and so on hold `{ "notes": { "54": "..." } }`, and `cover-101` and so on hold custom cover photos.
 

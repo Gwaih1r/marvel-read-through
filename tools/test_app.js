@@ -56,7 +56,7 @@ const TESTS = {
   'every screen draws without errors': async () => {
     const p = await open('home', { c101: { reads: { [A[0]]: today } } });
     for (const h of ['chapters', 'ch-101', 'search', 'settings', 'stats']) await go(p, h);
-    for (const t of ['wrapped', 'pace', 'people', 'universe', 'milestones', 'overview']) { await click(p, `[data-t=${t}]`); await p.waitForTimeout(100); }
+    for (const t of ['wrapped', 'history', 'people', 'universe', 'milestones', 'overview']) { await click(p, `[data-t=${t}]`); await p.waitForTimeout(100); }
     eq(p.errors, [], 'page errors'); return p;
   },
   '1 a day with hidden Pre-Modern reads opens': async () => {
@@ -92,10 +92,15 @@ const TESTS = {
   },
   '5 settings saves merge only what changed': async () => {
     const p = await open('settings', { settings: { goal: 40, hidePre: true, goals: { marvel: 40, dc: 15 } } });
-    await click(p, '[data-act=prehide]'); await click(p, '[data-act=goalset][data-u=dc]');
-    await p.evaluate(() => { document.querySelector('#goalin').value = 20; document.querySelector('[data-act=goalsave]').click(); }); await p.waitForTimeout(200);
-    eq(await p.evaluate(() => WRITES.map(w => [w.v, w.merge])), [[{ hidePre: false }, true], [{ goals: { dc: 20 } }, true]], 'writes');
-    const t = await text(p, '#app'); eq(/40 issues a day/.test(t) && /20 issues a day/.test(t), true, 'both goals on screen'); return p;
+    await click(p, '[data-act=prehide]'); await p.waitForTimeout(200);
+    eq(await p.evaluate(() => WRITES.map(w => [w.v, w.merge])), [[{ hidePre: false }, true]], 'writes'); return p;
+  },
+  'no goals, pace or finish dates anywhere, even with old goals saved': async () => {
+    const p = await open('home', { c101: { reads: { [A[0]]: today } }, settings: { goal: 1, goals: { marvel: 1 } } }), seen = [];
+    const look = async n => { const x = await text(p, '#app'); if (/\bgoals?\b|\bpace\b|a day\b(?! of| on| is)|wraps up|done around|vs\. last/i.test(x)) seen.push(n + ': ' + x.match(/.{0,40}(\bgoals?\b|\bpace\b|a day\b(?! of| on| is)|wraps up|done around|vs\. last).{0,20}/i)[0]); };
+    await look('home'); for (const h of ['chapters', 'ch-101', 'settings', 'stats']) { await go(p, h); await look(h); }
+    for (const t of ['wrapped', 'history', 'milestones', 'overview']) { await click(p, `[data-t=${t}]`); await p.waitForTimeout(100); await look(t); }
+    eq(seen, [], 'leftovers'); return p;
   },
   '6 closing the chapter card stays on the chapter': async () => {
     const p = await open('home', almost); await go(p, 'ch-101');
@@ -124,11 +129,11 @@ const TESTS = {
     await p.tap('.sheet [data-act=closesheet]'); await p.waitForTimeout(300); eq(await has(p, '.sheet'), false, 'sheet still open'); return p;
   },
   'keys: Escape closes a sheet and focus goes back': async () => {
-    const p = await open('home'); await p.focus('.gring'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
+    const p = await open('stats', { c101: { reads: { [A[0]]: today } } }); await p.focus('.heat .td'); await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     eq(await inSheet(p), true, 'focus moves into the sheet');
     for (let i = 0; i < 14; i++) { await p.keyboard.press('Tab'); eq(await p.evaluate(() => !document.activeElement.closest('#app, #nav')), true, 'Tab stays off the page behind'); }
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    eq([await has(p, '.sheet'), await active(p, 'act'), await p.evaluate(() => location.hash)], [false, 'goalset', '#home'], 'after Escape'); return p;
+    eq([await has(p, '.sheet'), await active(p, 'act'), await p.evaluate(() => location.hash)], [false, 'day', '#stats'], 'after Escape'); return p;
   },
   'keys: Enter opens the timeline': async () => {
     const p = await open('home'); await p.focus('.tl'); await p.keyboard.press('Enter'); await p.waitForTimeout(600); eq(await p.evaluate(() => location.hash), '#stats', 'screen'); return p;
