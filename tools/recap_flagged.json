@@ -18,10 +18,12 @@
    "tried": [
     "Marvel Database issue pages via api.php (solicits only) Mighty Thor Vol 2 8-14",
     "Retcon Punch Mighty Thor 8 and 12",
-    "Marvel Database Dario Agger page (refs to #8-11)"
+    "Marvel Database Dario Agger page (refs to #8-11)",
+    "Marvel Database search for Mighty Thor Vol 2 14 and Jane Foster page refs (none for #13-14)",
+    "Wikipedia search: Lords of Midgard Thor (no plot)"
    ],
-   "attempts": 1,
-   "last": "2026-12-09"
+   "attempts": 2,
+   "last": "2026-12-29"
   },
   "60": {
    "name": "I Kissed a Squirrel and I Liked It",
@@ -66,16 +68,6 @@
    "attempts": 1,
    "last": "2026-12-09"
   },
-  "78": {
-   "name": "Itsy Bitsy",
-   "reason": "AIPT reviews of Spider-Man/Deadpool #10, #13 and #14 confirm Patient Zero's clone Itsy Bitsy, the Weirdworld detour and a confession to Nightcrawler, but Patient Zero's identity and the #17-18 ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Spider-Man/Deadpool Vol 1 8-18",
-    "AIPT WordPress API: Spider-Man/Deadpool #10, #13, #14 reviews; #8, #9, #17, #18 previews"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
   "169": {
    "name": "Deadpool 2099",
    "reason": "Only the AIPT preview of Deadpool #25 (Wade's two daughters battle for his legacy) is found; Deadpool (2015) #19-20 and #25 pages are missing on Marvel Database under Vol 6, and #6 and #12 have solicits only.",
@@ -101,31 +93,12 @@
   }
  },
  "118": {
-  "104": {
-   "name": "Red Ledger",
-   "reason": "Confirmed premise only (Black Widow dead, someone killing her enemies, Hawkeye and Winter Soldier team up); who the killer is and how #104 ends unconfirmed.",
-   "tried": [
-    "AIPT Tales of Suspense #100 and #101 reviews via WP API",
-    "Marvel Database Tales of Suspense Vol 1 104 (solicit only)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
   "106": {
    "name": "Girl-Moon",
    "reason": "Only solicits found (first appearance of Girl-Moon, Lunella and Devil land in a new cosmos); no synopsis of #19-24 or ending.",
    "tried": [
     "Marvel Database Moon Girl and Devil Dinosaur Vol 1 24",
     "Google: Moon Girl and Devil Dinosaur Girl-Moon review Kree #24"
-   ],
-   "attempts": 1,
-   "last": "2026-12-11"
-  },
-  "108": {
-   "name": "Fire from Heaven",
-   "reason": "No synopsis found for Royals #9-12 (final arc); Marvel Database #12 solicit only.",
-   "tried": [
-    "Marvel Database Royals Vol 1 12 via api.php"
    ],
    "attempts": 1,
    "last": "2026-12-11"
