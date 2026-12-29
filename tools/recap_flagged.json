@@ -808,5 +808,33 @@
    "attempts": 1,
    "last": "2026-12-27"
   }
+ },
+ "128": {
+  "212": {
+   "name": "Bring on the Bad Guys: Red Skull (2025) #1",
+   "reason": "Only the solicit and a vague Nerd Initiative review found: in the last days of World War II the Red Skull makes a deal with Mephisto and clashes with a Nazi scientist with many clones; who the scientist is and how the deal plays out are unconfirmed.",
+   "tried": [
+    "Marvel Database Bring on the Bad Guys: Red Skull Vol 1 1 via api.php (solicit only)",
+    "Comic Watch WP API preview",
+    "Nerd Initiative review",
+    "Comic Book Roundup issue page",
+    "Marvel Heroes Library BOTBGRS-1 (not indexed)",
+    "AIPT Bring on the Bad Guys trade review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "217": {
+   "name": "Bring on the Bad Guys: Dormammu (2025) #1",
+   "reason": "Only the solicit (Dormammu drawn into a battle across generations) and the AIPT trade review's one line (the cost of asking Dormammu for protection) found; plot and ending unconfirmed.",
+   "tried": [
+    "Marvel Database Bring on the Bad Guys: Dormammu Vol 1 1 via api.php (solicit only)",
+    "Comic Watch WP API preview",
+    "AIPT Bring on the Bad Guys trade review",
+    "Google: Bring on the Bad Guys: Dormammu #1 review spoilers (user reviews only)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  }
  }
 }
