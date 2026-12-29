@@ -836,5 +836,75 @@
    "attempts": 1,
    "last": "2026-12-29"
   }
+ },
+ "129": {
+  "8": {
+   "name": "Sorcerer Supreme (2026) #1-5",
+   "reason": "Only the premise from the AIPT #1 review (Wanda Maximoff takes up the Sorcerer Supreme mantle after Doom's death and Strange's disappearance); plot of #2-5 and ending unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup (sorcerer-supreme-1 through 5 reviews; only #1 found)",
+    "AIPT search: Sorcerer Supreme Scarlet Witch review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "15": {
+   "name": "Uncanny X-Men (2024) #22-27",
+   "reason": "AIPT reviews of #22 (Mutina returns, Nightcrawler's date) and #27 (Who's Been Sleeping in My Bed? part two, Outliers in Elsewhen with Moira) found, but the run's stories between and their outcomes are unconfirmed.",
+   "tried": [
+    "AIPT Uncanny X-Men #22 and #27 reviews via WP API"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "19": {
+   "name": "New Avengers (2025) #8-10",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup (new-avengers-8 and 10 reviews)",
+    "AIPT search: New Avengers review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "23": {
+   "name": "Amazing Spider-Man Annual (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup",
+    "AIPT search: Amazing Spider-Man Annual"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "24": {
+   "name": "Infernal Hulk (2025) #3-7",
+   "reason": "No review of #3-7 found; AIPT has #10 and Infernal Hulk vs. Avengers reviews only.",
+   "tried": [
+    "AIPT WP API slug lookup (infernal-hulk-3 and 7 reviews)",
+    "AIPT search: Infernal Hulk review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "26": {
+   "name": "Magik & Colossus (2026) #1-5",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup (magik-colossus-1 and 5 reviews)",
+    "AIPT search: Magik and Colossus"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "30": {
+   "name": "Wade Wilson: Deadpool (2026) #1-5",
+   "reason": "AIPT #1 review gives only mood (Wade seeks pain, kills drug-trade farmers, Blind Al back); the arc's villain and plot of #2-5 unconfirmed.",
+   "tried": [
+    "AIPT Wade Wilson: Deadpool #1 and #6 reviews via WP API"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  }
  }
 }
