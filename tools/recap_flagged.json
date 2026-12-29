@@ -1072,6 +1072,211 @@
    ],
    "attempts": 1,
    "last": "2026-12-29"
+  },
+  "110": {
+   "name": "Doctor Strange (2025) #7-10",
+   "reason": "No review of #7-10 found; the AIPT Journey Into Mystery trade review covers only the earlier issues.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Doctor Strange: Journey Into Mystery review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "113": {
+   "name": "X-Men: Elsewhen (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "115": {
+   "name": "Spider-Man: Long Way Home (2026) #1-4",
+   "reason": "Only the AIPT #4 review found (an evil Hulk with the Cosmic Cube, Punisher's trap within a trap); the setup and the story's ending are unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Spider-Man: Long Way Home #4 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "116": {
+   "name": "Infernal Hulk (2025) #8-10",
+   "reason": "Only the AIPT #10 review found (Sumanguru's riddle test for Bruce and Brother Voodoo amid the Eldest's conquest); #8-9 unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Infernal Hulk #10 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "117": {
+   "name": "X-Men: Outback (2026) #1-5",
+   "reason": "AIPT #1 review gives only the setting (the late-1980s Australian outback era); plot unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT X-Men: Outback #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "120": {
+   "name": "Jeff the Land Shark: Superstar (2026) #1-5",
+   "reason": "AIPT #1 review gives only the setup (Jeff and Ken want to watch TV; Mojoworld shows); plot and ending unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Jeff the Land Shark: Superstar #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "122": {
+   "name": "Punisher (2026) #6-10",
+   "reason": "Only the AIPT #6 review found (Detective Pluto, a new villain introduced); arc plot unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Punisher #6 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "127": {
+   "name": "Generation X-23 (2026) #6-10",
+   "reason": "No review of #6-10 found; AIPT has a #10 preview only.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "128": {
+   "name": "Rocket Raccoon: Rocket Rewind (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "130": {
+   "name": "Amazing Spider-Man (2025) #34-35",
+   "reason": "No review of #34-35 found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "131": {
+   "name": "X-Men of Apocalypse Omega (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "147": {
+   "name": "Spider-Man/Hulk: Fire and Brimstone (2026) #1-4",
+   "reason": "Only the AIPT #1 review found (Easter Mass opening, Spider-Man and Hulk vs. Mole Man's Manosphere); the rest of the story is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Spider-Man/Hulk: Fire and Brimstone #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "148": {
+   "name": "Thor (2026) #800-803",
+   "reason": "Only the AIPT #800 review found (jailed mortal Sigurd suffers through many lives as Odin and Loki watch); #801-803 unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Thor #800 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "149": {
+   "name": "Uncanny X-Men (2024) #34-39",
+   "reason": "Only the AIPT #39 review found (Mutina survives an attempted murder; a foe beneath Graymalkin targets the students); the arc's plot is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Uncanny X-Men #39 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "150": {
+   "name": "Tomb of Apocalypse (2026) #1-4",
+   "reason": "Only the AIPT #1 premise found (Jubilee and Wolverine tangled up with Apocalypse); plot and ending unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Tomb of Apocalypse #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "152": {
+   "name": "Daredevil (2026) #6-9",
+   "reason": "Only the AIPT #9 review found (Fear takes Matt's law class hostage, new fear gas traps him in his mind); #6-8 unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Daredevil #9 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "153": {
+   "name": "Spider-Woman 50th Anniversary Special (2026) #1",
+   "reason": "AIPT review read did not describe the stories' plots beyond a tale from Jessica Drew's recent past and a lead-in to her new series.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Spider-Woman 50th Anniversary Special #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "155": {
+   "name": "Marvel Gold '76 (2026) #1",
+   "reason": "AIPT review gives only that four 1976-debut characters, Bullseye among them, team up with the universe at stake; the others and the plot are unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Marvel Gold '76 #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "161": {
+   "name": "Amazing Spider-Man (2025) #1000-1004",
+   "reason": "Only part of the AIPT #1004 review read (Peter's personal drama, no fights); the arc's plot is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Amazing Spider-Man #1004 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "162": {
+   "name": "Black Cat (2025) #15-16",
+   "reason": "Only the AIPT #16 review found (Felicia crosses paths with Emma Frost); #15 and the plot are unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Black Cat #16 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "166": {
+   "name": "Nova: Return of the Rings (2026) #1",
+   "reason": "AIPT review read covered Sam Alexander's background and an essay, not the story's plot.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Nova: Return of the Rings #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
   }
  }
 }
