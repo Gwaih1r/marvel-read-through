@@ -905,6 +905,173 @@
    ],
    "attempts": 1,
    "last": "2026-12-29"
+  },
+  "33": {
+   "name": "Deadly Hands of K'un-Lun (2026) #1-5",
+   "reason": "Only an AIPT #1 review exists and was not yet read in depth; plot of #2-5 and ending unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Deadly Hands of Kun-Lun"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "34": {
+   "name": "Generation X-23 (2026) #1-5",
+   "reason": "Only an AIPT #1 review exists; plot of #2-5 and ending unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Generation X-23"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "35": {
+   "name": "It's Jeff Meets Daredevil (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Jeff Meets Daredevil"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "51": {
+   "name": "X-Men Annual (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: X-Men Annual"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "55": {
+   "name": "Sentry (2026) #1-4",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Sentry review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "56": {
+   "name": "Captain Marvel: Dark Past (2026) #1-5",
+   "reason": "AIPT #1 review gives only the opening (Carol reflects on her past over coffee with Tony Stark, flashback to her father's temper); the arc's plot is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Captain Marvel: Dark Past #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "58": {
+   "name": "Deadpool: April Pool's Day (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: April Pool"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "61": {
+   "name": "Uncanny X-Men Annual (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Uncanny X-Men Annual"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "63": {
+   "name": "Ghost-Spider: Broken Chords (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Broken Chords"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "64": {
+   "name": "Spider-Noir (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Spider-Noir 1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "65": {
+   "name": "Amazing Spider-Man 1000/Queen in Black CGD 2026 (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT search: Queen in Black CGD"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "66": {
+   "name": "Spidey & His Amazing Friends CGD 2026 (2026) #1",
+   "reason": "No review or synopsis found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "92": {
+   "name": "The Mortal Thor (2025) #10-13",
+   "reason": "No review of #10-13 found yet.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "93": {
+   "name": "Uncanny X-Men (2024) #28-33",
+   "reason": "Only the AIPT #28 review found (Corina Ellis and Scurvy thread at Graymalkin Prison, Outliers plot); the arc's resolution in #29-33 is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Uncanny X-Men #28 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "94": {
+   "name": "Wolverine (2024) #20-25",
+   "reason": "Only the AIPT #20 review found (Wolverine near death, Adamantine invading his mind, three watchers from elsewhere); how the fight and arc end is unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Wolverine #20 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "104": {
+   "name": "Spectacular Spider-Man: Brand New Day (2026) #1-6",
+   "reason": "AIPT #1 review gives only the setting (Brand New Day era, F.E.A.S.T., Mr. Negative); plot of the six issues unconfirmed.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews",
+    "AIPT Spectacular Spider-Man: Brand New Day #1 review"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
+  },
+  "107": {
+   "name": "Sorcerer Supreme (2026) #6-10",
+   "reason": "No review of #6-10 found yet; AIPT has only previews.",
+   "tried": [
+    "AIPT WP API slug lookup for issue reviews"
+   ],
+   "attempts": 1,
+   "last": "2026-12-29"
   }
  }
 }
