@@ -1250,6 +1250,17 @@
    ],
    "attempts": 1,
    "last": "2026-12-29"
+  },
+  "174": {
+   "name": "Iron Man: Racing Towards Doom (2026) #1",
+   "reason": "Only the solicit and user-review snippets found (Williams F1 drivers Carlos Sainz and Alex Albon, Doctor Doom sponsoring a team, Monaco); no source describing the story's plot was read.",
+   "tried": [
+    "AIPT and Comic Watch WP API searches (previews only)",
+    "Google: Iron Man Racing Towards Doom review",
+    "League of Comic Geeks issue page and MrChaos89 review (no plot)"
+   ],
+   "attempts": 1,
+   "last": "2026-12-30"
   }
  }
 }
