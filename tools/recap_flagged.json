@@ -25,83 +25,34 @@
    "attempts": 2,
    "last": "2026-12-29"
   },
-  "60": {
-   "name": "I Kissed a Squirrel and I Liked It",
-   "reason": "Only #10 is partly confirmed (Mole Man pesters Doreen for a date and Nancy sics squirrels on him, per Nancy Whitehead's Marvel Database page); #7-9, #11 and the Beats Up the Marvel Universe OGN are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Unbeatable Squirrel Girl Vol 2 6-14",
-    "Marvel Database Doreen Green and Nancy Whitehead pages",
-    "Retcon Punch search (no reviews of #7-14)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
-  "67": {
-   "name": "Cosmic Cuties",
-   "reason": "Lunella Lafayette's Marvel Database page covers #7-9 (body swaps with Devil Dinosaur, Captain Kree tries to haul her to trial, Ms. Marvel arrives) but #10-12 and the ending are unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Moon Girl and Devil Dinosaur Vol 1 7-12",
-    "Marvel Database Lunella Lafayette page"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
   "63": {
    "name": "Nova (2015) #7",
    "reason": "Nova (2015) #7 has only a solicit on Marvel Database and Sam Alexander's page does not cite it; plot unconfirmed.",
    "tried": [
     "Marvel Database issue pages via api.php (solicits only) Nova Vol 6 7",
     "Marvel Database Samuel Alexander page",
-    "AIPT WordPress API search (no review)"
+    "AIPT WordPress API search (no review)",
+    "Google: Nova #7 2016 review Sam Alexander (results only for Nova 2013 and 2016 volumes)"
    ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
-  "69": {
-   "name": "Temporary Insanitation",
-   "reason": "Only the AIPT preview solicit is found: Deadpool guards a banker who betrayed his cartel partners, who turn to ADA Matt Murdock, Luke Cage and Iron Fist; what happens is unconfirmed.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Deadpool Vol 6 13",
-    "Marvel Database Wade Wilson page",
-    "AIPT Deadpool #13 preview"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  },
-  "169": {
-   "name": "Deadpool 2099",
-   "reason": "Only the AIPT preview of Deadpool #25 (Wade's two daughters battle for his legacy) is found; Deadpool (2015) #19-20 and #25 pages are missing on Marvel Database under Vol 6, and #6 and #12 have solicits only.",
-   "tried": [
-    "Marvel Database issue pages via api.php (solicits only) Deadpool Vol 6 6, 12 (19, 20, 25 missing)",
-    "Marvel Database Warda Wilson (Earth-15513) page (missing)",
-    "AIPT Deadpool #25 preview"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
+   "attempts": 2,
+   "last": "2026-12-30"
   }
  },
- "117": {
-  "1": {
-   "name": "Harlem Burns",
-   "reason": "Power Man and Iron Fist (2016) #10-12: Mariah Dillard's Marvel Database page cites #10 only for a flashback about her old gang; the arc's plot and ending are unconfirmed.",
-   "tried": [
-    "Marvel Database character pages via api.php: Carl Lucas, Daniel Rand, Mariah Dillard",
-    "AIPT WordPress API search (no reviews)"
-   ],
-   "attempts": 1,
-   "last": "2026-12-09"
-  }
- },
+ "117": {},
  "118": {
   "106": {
    "name": "Girl-Moon",
-   "reason": "Only solicits found (first appearance of Girl-Moon, Lunella and Devil land in a new cosmos); no synopsis of #19-24 or ending.",
+   "reason": "Only #19 setup confirmed (Lunella and Devil reach Girl-Moon's world with the Doombot head in her lab); #20-24 plot and ending unconfirmed. Untried leads: Comicosity, ComicsVerse and Multiversity reviews of #22 linked from Comic Book RoundUp; Black Nerd Problems #24 (paywalled).",
    "tried": [
     "Marvel Database Moon Girl and Devil Dinosaur Vol 1 24",
-    "Google: Moon Girl and Devil Dinosaur Girl-Moon review Kree #24"
+    "Google: Moon Girl and Devil Dinosaur Girl-Moon review Kree #24",
+    "Comic Book RoundUp issue pages #19, #22, #24 (review links only)",
+    "AIPT Moon Girl and Devil Dinosaur #19 review (setup only: Doombot head, Girl-Moon's 1960s sci-fi terrain)",
+    "Geekery Magazine #24 review (site dead)",
+    "AIPT WP API search Girl-Moon (no later reviews)"
    ],
-   "attempts": 1,
-   "last": "2026-12-11"
+   "attempts": 2,
+   "last": "2026-12-30"
   },
   "115": {
    "name": "Girls' Night",
