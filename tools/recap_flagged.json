@@ -1144,5 +1144,25 @@
    "attempts": 1,
    "last": "2026-12-31"
   }
+ },
+ "301": {
+  "1": {
+   "name": "The High Republic Vol. 2 #1-10",
+   "reason": "Wookieepedia has full plot summaries only for issues 1-4 (Vildar Mac, Matty Cathley and Tey Sirrek investigate relic thefts on Jedha; the Path's Leveler triggers a pyrokinetic attack); issues 5-10 show only a {{Plot}} stub, so the arc's ending is unverified.",
+   "tried": [
+    "Wookieepedia api.php wikitext for The High Republic (2022) 1-10"
+   ],
+   "attempts": 1,
+   "last": "2027-01-01"
+  },
+  "3": {
+   "name": "The High Republic: Trail of Shadows #1-5",
+   "reason": "Wookieepedia has a full plot summary only for issue 1; issues 2-5 show a {{Plot}} stub, so the mystery's resolution is unverified.",
+   "tried": [
+    "Wookieepedia api.php wikitext for The High Republic: Trail of Shadows 1-5"
+   ],
+   "attempts": 1,
+   "last": "2027-01-01"
+  }
  }
 }
