@@ -78,15 +78,6 @@
    "attempts": 1,
    "last": "2026-12-16"
   },
-  "83": {
-   "name": "King Thor (2019) #1-4",
-   "reason": "King Thor #1 synopsis confirmed (Loki with the All-Black, Gorr returns); #4 has no synopsis and Wikipedia King Thor gives no ending.",
-   "tried": [
-    "Marvel Database King Thor Vol 1 1-4 via api.php; Wikipedia King Thor"
-   ],
-   "attempts": 1,
-   "last": "2026-12-16"
-  },
   "137": {
    "name": "The King of Hell",
    "reason": "Ghost Rider (2019) #1 and #3 synopses cover Johnny Blaze as King of Hell, Danny Ketch and the Hotel Inferno, but #2 and the arc's resolution are unconfirmed.",
