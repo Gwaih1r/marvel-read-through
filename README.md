@@ -35,7 +35,7 @@ Second volumes: when a series relaunched within a year of its first volume, the 
 
 ## Recaps (4.8, Dec. 26, 2026)
 
-A full recap has two parts split by a blank line: what happens, ending included, then how it fits the larger story using only what's been read by that point. It shows once every issue in the arc is read. Chapters done so far: 104 (Civil War), 105 (World War Hulk) and 106 (Secret Invasion). The others still have one-sentence recaps, which show as before.
+A full recap has two parts split by a blank line: what happens, ending included, then how it fits the larger story using only what's been read by that point. It shows once every issue in the arc is read. Chapters done so far: 104 (Civil War), 105 (World War Hulk), 106 (Secret Invasion) and 107 (Dark Reign). The others still have one-sentence recaps, which show as before.
 
 A scheduled task, "Longbox chapter recaps," works through the rest of the Modern chapters. `tools/recap_wip_<chapter>.json` holds a half-finished chapter between runs.
 
